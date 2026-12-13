@@ -214,6 +214,32 @@ attribution:
 translations:
   display_threshold: 0.5
   pivot_label: "über Englisch erschlossen"
+  # Source families: sources in one family count as ONE piece of evidence (max, not combined).
+  families:
+    fiwikt: [fiwikt, fiwikt_dump]
+    ses: [ses, ses_ssa_de]
+  # Base confidence of a single direct pair per family.
+  direct_base:
+    dewikt: 0.70
+    fiwikt: 0.70
+    wikidata: 0.60
+    apertium: 0.60
+    ses: 0.45        # SSA glosses: short, partly historical
+  # Apertium partly derives from Wiktionary: when combined with a Wiktionary family its
+  # contribution is scaled by this factor ("confirming, not fully independent").
+  apertium_dependency_factor: 0.5
+  pivot:
+    base: 0.55
+    per_extra_fi: 0.08     # long translation lists are less precise
+    per_extra_de: 0.08
+    per_extra_en_sense: 0.03
+    min_factor: 0.35
+  pos_mismatch_factor: 0.6
+  # German dialect / non-standard tags in English translation tables: skipped.
+  skip_de_tags: [Alemannic-German, Bavarian, Swiss-German, Low-German, Austrian-German-dialect,
+                 Palatine-German, Kölsch, Plautdietsch, East-Central-German, Silesian-German,
+                 Swabian, Hunsrik, Pennsylvania-German, Cimbrian, Mòcheno, Walser, Westphalian,
+                 obsolete, archaic, dated]
 
 forms:
   level: core   # core | all

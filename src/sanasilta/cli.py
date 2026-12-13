@@ -152,9 +152,30 @@ def crosscheck_fiwikt(n: Annotated[int, typer.Option("--n")] = 500) -> None:
 
 
 @app.command()
-def merge(exclude_source: ExcludeOpt = None, sample: SampleOpt = None) -> None:
-    """Build German translations (direct, Apertium, pivot) with confidence."""
-    _not_yet("phase 3")
+def merge(exclude_source: ExcludeOpt = None, sample: SampleOpt = None,
+          skip_pivot_extract: Annotated[bool, typer.Option("--skip-pivot-extract")] = False) -> None:
+    """Build German translations (direct, Apertium, pivot) with confidence; attach Kotus."""
+    from .db import connect
+    from .fetch import load_manifest, source_version
+    from .paths import PROJECT_ROOT, REPORTS_DIR, resolve
+    from .provenance import write_provenance_report
+    from .translations import attach_kotus, extract_pivot
+    from .translations import merge as do_merge
+
+    cfg = load_config()
+    enabled = set(enabled_sources(cfg, exclude_source))
+    con = connect()
+    if "enwikt" in enabled and not skip_pivot_extract:
+        en = next(resolve(f["path"]) for f in cfg["sources"]["enwikt"]["files"] if "English" in f["path"])
+        console.print("pivot: scanning English translation tables …")
+        st = extract_pivot(con, en, cfg, source_version(load_manifest(), "enwikt"), f"enwikt:{en.name}")
+        console.print(f"pivot {st}")
+    stats = do_merge(con, cfg, PROJECT_ROOT / "data" / "overrides.yaml", enabled)
+    console.print(f"merge {stats}")
+    if "kotus" in enabled:
+        console.print(f"kotus {attach_kotus(con)}")
+    path = write_provenance_report(con, cfg, merge_stats=stats)
+    console.print(f"provenance report: {path}")
 
 
 @app.command()

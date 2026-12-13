@@ -31,6 +31,31 @@ CREATE INDEX IF NOT EXISTS ix_form_form ON form(form);
 CREATE INDEX IF NOT EXISTS ix_form_lemma ON form(lemma_id);
 """
 
+# Phase 3: pivot tables and merged German translations.
+MERGE = f"""
+CREATE TABLE IF NOT EXISTS pivot_table (
+  id INTEGER PRIMARY KEY, en_word TEXT NOT NULL, en_pos TEXT, table_sense TEXT,
+  n_en_senses INTEGER, fi_json TEXT NOT NULL, de_json TEXT NOT NULL,
+  {PROVENANCE}
+);
+CREATE TABLE IF NOT EXISTS translation_de (
+  id INTEGER PRIMARY KEY, lemma_id INTEGER NOT NULL REFERENCES lemma(id), sense_id INTEGER,
+  de_term TEXT NOT NULL, de_gender TEXT, origin TEXT NOT NULL, confidence REAL NOT NULL,
+  evidence_json TEXT NOT NULL,
+  source_id TEXT NOT NULL, source_version TEXT NOT NULL, source_ref TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_tr_lemma ON translation_de(lemma_id);
+CREATE TABLE IF NOT EXISTS lemma_kotus (
+  lemma_id INTEGER NOT NULL REFERENCES lemma(id), kotus_type INTEGER, gradation TEXT,
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_lemma_kotus ON lemma_kotus(lemma_id);
+CREATE TABLE IF NOT EXISTS source (
+  source_id TEXT PRIMARY KEY, name TEXT, license TEXT, rights_holder TEXT, url TEXT,
+  version TEXT, sha256 TEXT, fetched_at TEXT
+);
+"""
+
 # Staging tables for fi.wiktionary (DBnary + own dump parser) and Wikidata lexemes.
 # Core tables (lemma, sense, form, translation_de, source) are added in phase 2/3.
 SCHEMA = f"""
@@ -132,6 +157,7 @@ def connect(path: Path | str = DB_PATH) -> sqlite3.Connection:
     con.execute("PRAGMA synchronous=NORMAL")
     con.executescript(CORE)
     con.executescript(SCHEMA)
+    con.executescript(MERGE)
     return con
 
 
