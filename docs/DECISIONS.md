@@ -2,12 +2,9 @@
 
 Format: Datum – Entscheidung – Begründung – Alternativen.
 
-## 2026-12-13 – fiwikt entfällt
-- **Entscheidung:** Quelle `fiwikt` bleibt in `config.yaml` definiert, aber `enabled: false`.
-- **Begründung:** kaikki.org bietet keinen Extrakt des finnischen Wiktionary an (HTTP 404); die
-  Liste der Editionen auf `rawdata.html` enthält kein `fi`.
-- **Alternativen:** eigenes Wiktextract auf dem fi-Dump (hoher Aufwand, Parser für fi.wiktionary
-  existiert nicht) – verworfen. Kann später aktiviert werden, falls kaikki.org ihn anbietet.
+## 2026-12-13 – fiwikt zunächst entfallen (überholt, siehe unten)
+- kaikki.org bietet keinen Extrakt des finnischen Wiktionary (HTTP 404). Durch die Ergänzung
+  „fiwikt über DBnary + eigenen Dump-Parser“ (Nutzervorgabe, Branch `feat/fiwikt-sources`) ersetzt.
 
 ## 2026-12-13 – Englisches Wiktionary: nachbearbeitete Sprachdateien statt Gesamt-Rohdaten
 - **Entscheidung:** `kaikki.org-dictionary-Finnish.jsonl.gz` (273 MB) und
@@ -40,6 +37,39 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   keine Wheels hat. `uv` per Homebrew installiert.
 - **zimcheck:** `zim-tools` gibt es nicht als Homebrew-Formel → Docker-Image
   `ghcr.io/openzim/zim-tools` (Docker ist vorhanden).
+
+## 2026-12-13 – fi.wiktionary über DBnary, eigener Dump-Parser als Gegenprobe
+- **Entscheidung:** `fiwikt` = DBnary (Turtle, Oxigraph, SPARQL in `queries/`); `fiwikt_dump` =
+  eigener Parser (`parse_fiwikt_dump.py`) auf dem Wikimedia-Dump 20261201. Beide Wege schreiben in
+  dieselben Staging-Tabellen (`fiwikt_*`, Spalte `path` = `dbnary` | `dump`) mit eigener `source_id`.
+  Bei der Konfidenz zählen sie als **eine** Quellfamilie `fiwikt`.
+- **Registerangaben:** DBnary übernimmt Vorlagen wie `{{yhteys|k=fi|slangia}}` nicht (nur 514 von
+  133 347 Bedeutungen haben eine Registerangabe, nur aus Klammern im Text). Register- und
+  Sachgebietsangaben kommen daher aus dem Dump-Parser, unabhängig davon, welcher Weg Hauptweg ist.
+- **Verklebte Terme:** DBnary fügt mehrere Links einer Übersetzungszeile teils zu einem Term zusammen
+  („Mutter Mutti“ aus `[[Mutter]] {{f}}; ''ark.'' [[Mutti]]`). Betroffen sind höchstens die 764
+  mehrteiligen Terme (4,5 %). Beim Zusammenführen wird ein mehrteiliger DBnary-Term
+  verworfen, wenn der Dump-Parser für dasselbe Wort genau seine Bestandteile als getrennte Terme
+  liefert (gezählt, nicht still).
+- **Hauptweg-Regel** (Nutzervorgabe): DBnary, außer DBnary verliert > 10 % der Dump-Paare oder die
+  DBnary-Grundlage ist > 6 Monate alt. Ergebnis: siehe `reports/fiwikt_crosscheck_*.md` und den
+  Nachtrag unten.
+- **Sachgebiete** (lääketiede, kasvitiede …) sind keine Registerangaben; sie bleiben roh in
+  `labels_json` und werden später ggf. auf Wiktextract-Themen-Tags abgebildet.
+
+## 2026-12-13 – Wikidata-Lexeme
+- Dump `wikidata-20261209-lexemes.json.bz2` statt des Abfragedienstes (Nutzervorgabe), gestreamt,
+  Vorfilter auf finnische (Q1412) und deutsche (Q188) Lexeme. Übersetzungen über P5972 auf
+  Bedeutungsebene in **beiden** Richtungen (fi→de und de→fi).
+- Merkmals-QIDs nur nach Prüfung gegen Wikidata-Labels zugeordnet; meine erste, aus dem Gedächtnis
+  geschriebene Liste enthielt mehrere falsche QIDs (z. B. Q2001757 ist eine Mottenart, nicht der Inessiv)
+  und wurde ersetzt. Unbekannte QIDs bleiben roh und werden gezählt.
+- Formen nur als Ergänzung zum Formenindex; Widersprüche zu Wiktionary-Formen werden in Phase 6
+  gezählt und berichtet, nicht übernommen.
+
+## 2026-12-13 – Darstellung finnischer Definitionen
+- Gespeichert als `fiwikt_sense.definition_fi` (Abschnitt „Selitys (fi.wiktionary)“). Die Anzeige wird
+  in H2 (Design) mit entschieden – das Design ist noch nicht festgelegt, daher kommt die Frage dort mit.
 
 ## Offene Optionen (Nutzerentscheidung)
 - LLM-Übersetzung der englischen Glossen ins Deutsche: nicht umgesetzt (CLAUDE.md: keine maschinellen

@@ -1,0 +1,29 @@
+# Golden reference cases. Phase 6 extends this to ~100 cases.
+# fiwikt: cases typically well covered by fi.wiktionary (checked against the merged/staging data).
+fiwikt:
+  - {word: talo, de: Haus}
+  - {word: voi, de: Butter}
+  - {word: kuusi, de: sechs}
+  - {word: kuusi, de: Fichte}
+  - {word: mutsi, de: Mama}
+  - {word: olla, de: sein}
+  - {word: kissa, de: Katze}
+  - {word: koira, de: Hund}
+  - {word: vesi, de: Wasser}
+  - {word: kirja, de: Buch}
+  - {word: äiti, de: Mutter}
+  - {word: isä, de: Vater}
+  - {word: syödä, de: essen}
+  - {word: juoda, de: trinken}
+  - {word: mennä, de: gehen}
+  - {word: tulla, de: kommen}
+  - {word: hyvä, de: gut}
+  - {word: pieni, de: klein}
+  - {word: kaupunki, de: Stadt}
+  - {word: järvi, de: See}
+fiwikt_register:
+  - {word: mutsi, tag: slang}        # {{yhteys|k=fi|slangia}} – only the dump parser sees this
+fiwikt_kotus:
+  - {word: talo, kotus_type: 1}
+  - {word: kauppa, kotus_type: 9, gradation: B}
+  - {word: mutsi, kotus_type: 5}

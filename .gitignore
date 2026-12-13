@@ -19,3 +19,6 @@ dist/
 reports/*.jsonl
 
 .DS_Store
+
+# logs
+reports/*_log.txt
