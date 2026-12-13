@@ -173,3 +173,25 @@ details>summary.block-title{margin:0}
 .notice-link:hover,.choice-item:hover,.fi-item:hover,.wotd-link:hover{text-decoration:none}
 .notice-link:hover b,.choice-item:hover b,.fi-item:hover b{text-decoration:underline}
 .gm,.lbl,.badge{text-decoration:none}
+
+/* --- fixes 2026-12-13 (WebKit / Kiwix) --------------------------------------------------- */
+/* marks: fixed height and centred, WebKit stretched the first flex item on baseline alignment */
+.sense-head{align-items:center}
+.lbl,.gm,.badge{flex:none;height:19px;line-height:13px;box-sizing:border-box;align-self:center}
+.kf dt .gm{height:19px}
+.tr .gm,.tr .lbl{height:17px;line-height:11px}
+
+/* tense/mood selector as a row of chips (same radius as the table of contents); the table
+   stands on its own below, no attached box */
+.seg{background:none;padding:0;border-radius:0;gap:var(--s2);margin:var(--s2) 0 var(--s3)}
+.seg>label{flex:0 0 auto;min-height:32px;padding:0 var(--s3);border-radius:16px;background:var(--fill);
+  color:var(--accent);font:var(--t-subhead);display:inline-flex;align-items:center;box-shadow:none}
+.seg>input:checked+label{background:var(--accent);color:#fff;box-shadow:none}
+.seg-panel{background:none;margin:var(--s1) 0 0;padding:0}
+.lbl,.gm,.badge{display:inline-flex;align-items:center;padding-top:0;padding-bottom:0;line-height:1}
+.tr .gm,.tr .lbl{line-height:1}
+/* conjugation: one tab per mood, simple and compound tense side by side on wide screens */
+.tense-grid{display:grid;grid-template-columns:1fr;gap:0 var(--s6)}
+@media (min-width:44rem){.tense-grid{grid-template-columns:1fr 1fr}}
+.infl-verb th .hint{display:block;font:var(--t-caption2);color:var(--fg-3)}
+.infl caption{font:var(--t-footnote);font-weight:600;color:var(--fg)}

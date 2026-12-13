@@ -193,6 +193,16 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - Links mit Marken (Auch eine Form von, Auswahlseiten, deutsche Seiten) unterstreichen beim Hover nur das Wort,
   nicht die Kasus-/Numerus-Marken (Nutzerhinweis).
 
+## 2026-12-13 – Konjugationstabellen nach Modus gegliedert
+- **Nutzerwunsch:** Reiter besser gliedern; Vorbild war die Gliederung der Redfox-Konjugationstabelle (nur der
+  Aufbau aus einem vom Nutzer bereitgestellten PDF; Redfox ist als Quelle ausgeschlossen, keine Inhalte übernommen).
+- **Umsetzung:** Reiter je Modus (Indikativ, Konditional, Potential, Imperativ, Infinite Formen); je Modus
+  einfache und zusammengesetzte Zeit nebeneinander (breit) bzw. untereinander (Handy); Zeilen minä … he + Passiv,
+  Spalten bejaht/verneint; infinite Formen als Tabellen Infinitive und Partizipien mit aktiv/passiv
+  (Passivformen über den Stamm des Passiv-Präsens-Partizips erkannt, z. B. ostett- / olt-).
+- **Weitere Korrekturen:** Auswahlreiter als Chips (gleicher Radius wie Inhaltsverzeichnis, keine angesetzte Box);
+  Marken mit fester Höhe, mittig ausgerichtet (WebKit/Kiwix streckte die erste Marke); Gebrauchsangaben nur umrandet.
+
 ## Offene Optionen (Nutzerentscheidung)
 - **SES (Suomen etymologinen sanakirja):** Lizenz CC BY 4.0 geklärt; wartet auf einen erlaubten
   Datenzugang (Export/Freigabe durch Kotus). Quelle `ses` vorbereitet, ausgeschaltet. Handgepflegte

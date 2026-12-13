@@ -45,3 +45,5 @@
 .toc .chip:hover{background:var(--fill-2)}
 .tabs>input:checked+label{background:var(--accent)}
 .choice-list.block{padding:var(--s1) 0}
+/* usage labels are outlined only (beats the tinted-mark rule's specificity) */
+.lbl.lbl-usage[class*="c-"]{background:transparent;border:1px solid var(--sep);color:var(--fg-2)}

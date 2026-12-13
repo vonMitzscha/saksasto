@@ -178,51 +178,73 @@ def noun_table(forms) -> list[dict] | None:
     return rows if len(rows) >= 6 else None
 
 
+PRONOUNS = [("first-person", "singular", "minä", "1. Sg."), ("second-person", "singular", "sinä", "2. Sg."),
+            ("third-person", "singular", "hän", "3. Sg."), ("first-person", "plural", "me", "1. Pl."),
+            ("second-person", "plural", "te", "2. Pl."), ("third-person", "plural", "he", "3. Pl.")]
+# Moods with their simple and compound tenses (layout after the usual Finnish conjugation tables)
+MOODS = [("Indikativ", [("Präsens", "indicative", "present"), ("Perfekt", "indicative", "perfect"),
+                         ("Imperfekt", "indicative", "past"), ("Plusquamperfekt", "indicative", "pluperfect")]),
+         ("Konditional", [("Präsens", "conditional", "present"), ("Perfekt", "conditional", "perfect")]),
+         ("Potential", [("Präsens", "potential", "present"), ("Perfekt", "potential", "perfect")]),
+         ("Imperativ", [("Präsens", "imperative", "present"), ("Perfekt", "imperative", "perfect")])]
+
+
+def _tense_rows(forms, mood: str, tense: str) -> list[dict]:
+    rows = []
+    for person, number, pron, abbr in PRONOUNS:
+        pos_ = _pick(forms, {mood, tense, person, number}, {"negative", "passive"})
+        neg = _pick(forms, {mood, tense, person, number, "negative"}, {"passive"})
+        rows.append({"label": pron, "hint": abbr, "pos": pos_, "neg": neg})
+    pas = _pick(forms, {mood, tense, "passive"}, {"negative", "participle"})
+    pas_neg = _pick(forms, {mood, tense, "passive", "negative"}, {"participle"})
+    rows.append({"label": "Passiv", "hint": "", "pos": pas, "neg": pas_neg})
+    return rows if any(r["pos"] or r["neg"] for r in rows) else []
+
+
 def verb_table(forms) -> dict | None:
-    blocks = []
-    for title, mood, tense in VERB_BLOCKS:
-        rows = []
-        for person, number, label in PERSONS:
-            pos_ = _pick(forms, {mood, tense, person, number}, {"negative", "passive"})
-            neg = _pick(forms, {mood, tense, person, number, "negative"}, {"passive"})
-            if pos_ or neg:
-                rows.append({"label": label, "pos": pos_, "neg": neg})
-        pas = _pick(forms, {mood, tense, "passive"}, {"negative", "participle"})
-        pas_neg = _pick(forms, {mood, tense, "passive", "negative"}, {"participle"})
-        if pas or pas_neg:
-            rows.append({"label": "Passiv", "pos": pas, "neg": pas_neg})
-        if rows:
-            blocks.append({"title": title, "short": VERB_SHORT.get(title, title), "rows": rows})
+    moods = []
+    for mood_title, tenses in MOODS:
+        tables = []
+        for title, mood, tense in tenses:
+            rows = _tense_rows(forms, mood, tense)
+            if rows:
+                tables.append({"title": title, "rows": rows})
+        if tables:
+            moods.append({"title": mood_title, "tables": tables})
     # Non-finite forms. Wiktextract shifts the headers of the Finnish nominal-forms table:
     # 'second-person' = 2nd infinitive, 'third-person' = 3rd infinitive, 'fourth-person' = 4th.
-    nominal = []
     act_pp, pas_pp = _past_participles(forms)
-    for label, want, forbid in [
-        ("1. Infinitiv", {"infinitive-i"}, {"infinitive-i-long"}),
-        ("2. Infinitiv Inessiv", {"inessive", "second-person"}, {"negative"}),
-        ("2. Infinitiv Instruktiv", {"instructive", "second-person"}, set()),
-        ("3. Infinitiv Inessiv", {"inessive", "third-person"}, set()),
-        ("3. Infinitiv Elativ", {"elative", "third-person"}, set()),
-        ("3. Infinitiv Illativ", {"illative", "third-person"}, set()),
-        ("3. Infinitiv Adessiv", {"adessive", "third-person"}, set()),
-        ("3. Infinitiv Abessiv", {"abessive", "third-person"}, set()),
-        ("4. Infinitiv", {"fourth-person", "noun-from-verb"}, set()),
-        ("Partizip Präs. akt.", {"participle", "present", "active"}, set()),
-        ("Partizip Präs. pass.", {"participle", "present", "passive"}, set()),
-        ("Partizip Perf. akt.", None, set()),
-        ("Partizip Perf. pass.", None, set()),
-        ("Agens-Partizip", {"agent"}, set()),
-        ("Negationspartizip", {"inessive", "negative", "second-person"}, set()),
-    ]:
-        if want is None:
-            hit = act_pp if "akt" in label else pas_pp
-        else:
-            hit = _pick(forms, want, forbid | ({"negative"} if "negative" not in want else set()))
+    pres_pas = _pick(forms, {"participle", "present", "passive"})
+    pass_stem = pres_pas[0][:-3] if pres_pas else None      # ostettava -> ostett, oltava -> olt
+
+    def split(hit):
+        if not pass_stem:
+            return hit, []
+        return [h for h in hit if not h.startswith(pass_stem)], [h for h in hit if h.startswith(pass_stem)]
+
+    infinitives = []
+    first = _pick(forms, {"infinitive-i"}, {"infinitive-i-long"})
+    if first:
+        infinitives.append({"label": "1. Infinitiv", "act": first[:1], "pas": []})
+    for label, want in [("2. Inf. Inessiv", {"inessive", "second-person"}), ("2. Inf. Instruktiv", {"instructive", "second-person"}),
+                        ("3. Inf. Inessiv", {"inessive", "third-person"}), ("3. Inf. Elativ", {"elative", "third-person"}),
+                        ("3. Inf. Illativ", {"illative", "third-person"}), ("3. Inf. Adessiv", {"adessive", "third-person"}),
+                        ("3. Inf. Abessiv", {"abessive", "third-person"}), ("3. Inf. Instruktiv", {"instructive", "third-person"}),
+                        ("4. Infinitiv", {"fourth-person", "noun-from-verb"})]:
+        hit = _pick(forms, want, {"negative"} if "fourth-person" not in want else set())
         if hit:
-            nominal.append({"label": label, "forms": hit[:2]})
-    if not blocks and not nominal:
+            act, pas = split(hit)
+            infinitives.append({"label": label, "act": act[:1], "pas": pas[:1]})
+    participles = []
+    for label, act, pas in [("Präsens", _pick(forms, {"participle", "present", "active"}), pres_pas),
+                            ("Perfekt", act_pp, pas_pp),
+                            ("Agens", _pick(forms, {"agent"}), []),
+                            ("Negation", _pick(forms, {"inessive", "negative", "second-person"}), [])]:
+        if act or pas:
+            participles.append({"label": label, "act": act[:1], "pas": pas[:1]})
+    if not moods and not infinitives and not participles:
         return None
-    return {"blocks": blocks, "nominal": nominal}
+    return {"moods": moods, "infinitives": infinitives, "participles": participles}
 
 
 class PageBuilder:

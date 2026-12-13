@@ -73,19 +73,34 @@
       </table></div>
       {% else %}
       <div class="seg" role="tablist">
-        {% for b in h.table.blocks %}<input type="radio" name="seg{{ hi }}" id="seg{{ hi }}-{{ loop.index }}" {% if loop.first %}checked{% endif %}><label for="seg{{ hi }}-{{ loop.index }}">{{ b.short }}</label>{% endfor %}
-        {% for b in h.table.blocks %}
-        <div class="seg-panel"><div class="table-scroll"><table class="infl infl-verb" lang="fi">
-          <caption lang="de">{{ b.title }}</caption>
-          <thead lang="de"><tr><th></th><th>{{ ui.affirmative }}</th><th>{{ ui.negative }}</th></tr></thead>
-          <tbody>{% for r in b.rows %}<tr><th scope="row" lang="de">{{ r.label }}</th><td>{{ r.pos|join(", ") }}</td><td>{{ r.neg|join(", ") }}</td></tr>{% endfor %}</tbody>
-        </table></div></div>
+        {% for m in h.table.moods %}<input type="radio" name="seg{{ hi }}" id="seg{{ hi }}-{{ loop.index }}" {% if loop.first %}checked{% endif %}><label for="seg{{ hi }}-{{ loop.index }}">{{ m.title }}</label>{% endfor %}
+        {% if h.table.infinitives or h.table.participles %}<input type="radio" name="seg{{ hi }}" id="seg{{ hi }}-nf"><label for="seg{{ hi }}-nf">{{ ui.nonfinite }}</label>{% endif %}
+        {% for m in h.table.moods %}
+        <div class="seg-panel"><div class="tense-grid">
+          {% for t in m.tables %}
+          <div class="table-scroll"><table class="infl infl-verb" lang="fi">
+            <caption lang="de">{{ m.title }} {{ t.title }}</caption>
+            <thead lang="de"><tr><th></th><th>{{ ui.affirmative }}</th><th>{{ ui.negative }}</th></tr></thead>
+            <tbody>{% for r in t.rows %}<tr><th scope="row">{{ r.label }}{% if r.hint %}<span class="hint" lang="de">{{ r.hint }}</span>{% endif %}</th><td>{{ r.pos|join(", ") or "–" }}</td><td>{{ r.neg|join(", ") or "–" }}</td></tr>{% endfor %}</tbody>
+          </table></div>
+          {% endfor %}
+        </div></div>
         {% endfor %}
+        {% if h.table.infinitives or h.table.participles %}
+        <div class="seg-panel"><div class="tense-grid">
+          {% if h.table.infinitives %}<div class="table-scroll"><table class="infl infl-verb" lang="fi">
+            <caption lang="de">Infinitive</caption>
+            <thead lang="de"><tr><th></th><th>aktiv</th><th>passiv</th></tr></thead>
+            <tbody>{% for r in h.table.infinitives %}<tr><th scope="row" lang="de">{{ r.label }}</th><td>{{ r.act|join(", ") or "–" }}</td><td>{{ r.pas|join(", ") or "–" }}</td></tr>{% endfor %}</tbody>
+          </table></div>{% endif %}
+          {% if h.table.participles %}<div class="table-scroll"><table class="infl infl-verb" lang="fi">
+            <caption lang="de">Partizipien</caption>
+            <thead lang="de"><tr><th></th><th>aktiv</th><th>passiv</th></tr></thead>
+            <tbody>{% for r in h.table.participles %}<tr><th scope="row" lang="de">{{ r.label }}</th><td>{{ r.act|join(", ") or "–" }}</td><td>{{ r.pas|join(", ") or "–" }}</td></tr>{% endfor %}</tbody>
+          </table></div>{% endif %}
+        </div></div>
+        {% endif %}
       </div>
-      {% if h.table.nominal %}
-      <h3 class="sub-title">{{ ui.nonfinite }}</h3>
-      <dl class="keyforms" lang="fi">{% for k in h.table.nominal %}<div class="kf"><dt lang="de">{{ k.label }}</dt><dd>{{ k.forms|join(", ") }}</dd></div>{% endfor %}</dl>
-      {% endif %}
       {% endif %}
     </details>
     {% endif %}
