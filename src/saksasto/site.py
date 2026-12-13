@@ -134,7 +134,7 @@ class Site:
         body = ['<article class="entry" lang="de"><h1 class="headword">Über / Lizenz</h1>',
                 f'<section class="block"><h2 class="block-title">Lizenz dieser Datei</h2><p>{html.escape(att["outbound"])}</p>',
                 f'<p><a href="{info["url"]}" class="ext">{html.escape(info["title"])}</a>'
-                + (' · <a href="gpl-3.0">Volltext GPL-3.0</a>' if att["license"] == "GPL-3.0" else '') + '</p></section>',
+                + (' · <a href="gpl-3.0">Volltext</a>' if att["license"] == "GPL-3.0" else ' · <a href="cc-by-sa-4.0">Volltext</a>') + '</p></section>',
                 f'<section class="block"><h2 class="block-title">Quellen und Namensnennung</h2><p>{html.escape(att["common"])}</p><ul>']
         body += [f"<li>{html.escape(s)}</li>" for s in att["sources"]]
         body += ['</ul></section><section class="block"><h2 class="block-title">Quelldateien (Manifest)</h2>',
@@ -145,10 +145,12 @@ class Site:
         body.append(f'</tbody></table></div><p class="src">Build: Saksasto, Commit {html.escape(commit)}.</p></section></article>')
         page = self.env.from_string('{% extends "base.html" %}{% block main %}' + "".join(body).replace("{", "&#123;").replace("}", "&#125;") + "{% endblock %}")
         out = [("info/lizenz", "Über / Lizenz", page.render(root="../", design=self.design, title="Über / Lizenz"))]
-        if att["license"] == "GPL-3.0":
-            gpl = (PROJECT_ROOT / "data/raw/apertium/COPYING").read_text(encoding="utf-8")
-            g = self.env.from_string('{% extends "base.html" %}{% block main %}<article class="entry" lang="en"><h1 class="headword">GNU GPL v3</h1><pre style="white-space:pre-wrap;font-size:.8rem">{{ t }}</pre></article>{% endblock %}')
-            out.append(("info/gpl-3.0", "GNU General Public License v3", g.render(root="../", design=self.design, title="GPL-3.0", t=gpl)))
+        text_spec = self.cfg.get("license_texts", {}).get(att["license"])
+        if text_spec and resolve(text_spec["path"]).exists():
+            text = resolve(text_spec["path"]).read_text(encoding="utf-8")
+            slug = "gpl-3.0" if att["license"] == "GPL-3.0" else "cc-by-sa-4.0"
+            g = self.env.from_string('{% extends "base.html" %}{% block main %}<article class="entry" lang="en"><h1 class="headword">{{ h }}</h1><pre style="white-space:pre-wrap;font-size:.8125rem">{{ t }}</pre></article>{% endblock %}')
+            out.append((f"info/{slug}", info["title"], g.render(root="../", design=self.design, title=info["title"], h=info["title"], t=text)))
         return out
 
 

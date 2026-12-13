@@ -143,6 +143,19 @@
       "rights_holder": "Kotimaisten kielten keskus (Kotus)",
       "manual": true
     },
+    "licenses:cc-by-sa-4.0-legalcode.txt": {
+      "source_id": "licenses",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "path": "data/raw/licenses/cc-by-sa-4.0-legalcode.txt",
+      "size": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "fetched_at": "2026-12-13T19:37:08+00:00",
+      "last_modified": null,
+      "version": "CC-BY-SA-4.0",
+      "license": "CC0-1.0 (licence text)",
+      "rights_holder": "Creative Commons",
+      "manual": false
+    },
     "omorfi:omorfi-hfst-models-0.9.12.tar.xz": {
       "source_id": "omorfi",
       "url": "https://github.com/flammie/omorfi/releases/download/v0.9.12/omorfi-hfst-models-0.9.12.tar.xz",

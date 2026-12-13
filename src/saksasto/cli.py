@@ -42,8 +42,11 @@ def fetch(
     """Download all sources into data/raw/ and update MANIFEST.json."""
     from .fetch import fetch_all
 
+    from .fetch import fetch_license_texts
+
     cfg = load_config()
     results = fetch_all(cfg, enabled_sources(cfg, exclude_source), force=force)
+    results += fetch_license_texts(cfg)
     failed = False
     for r in results:
         colour = {"downloaded": "green", "cached": "cyan"}.get(r.status, "red")
@@ -297,6 +300,7 @@ def build(
     sample: SampleOpt = None,
     design: Annotated[str, typer.Option("--design")] = "a",
     stardict: Annotated[bool, typer.Option("--stardict")] = False,
+    forms_level: Annotated[Optional[str], typer.Option("--forms-level", help="core | all (default: config)")] = None,
 ) -> None:
     """Build the ZIM file (license and file name derived from the sources)."""
     import json as _json
@@ -307,12 +311,16 @@ def build(
     from .paths import DIST_DIR, REPORTS_DIR
     from .site import Site
 
-    cfg = load_config()
+    import copy
+
+    cfg = copy.deepcopy(load_config())
+    if forms_level:
+        cfg["forms"]["level"] = forms_level
     con = connect()
     words = _sample_words(con, sample)
     site = Site(con, cfg, enabled_sources(cfg, exclude_source), words, design)
     tag = cfg["licenses"]["info"][site.edition.license]["file_tag"]
-    suffix = f"_sample{sample}" if sample else ""
+    suffix = (f"_sample{sample}" if sample else "") + ("_formsall" if forms_level == "all" else "")
     out = DIST_DIR / f"saksasto_fi-de_{tag}_{date.today():%Y-%m}{suffix}.zim"
     console.print(f"building {out.name} ({site.edition.license}; {len(words)} headwords) …")
     stats = build_zim(site, cfg, out)

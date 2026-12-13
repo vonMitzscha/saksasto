@@ -165,6 +165,30 @@ def fetch_all(cfg: dict[str, Any], source_ids: list[str], force: bool = False) -
     return results
 
 
+def fetch_license_texts(cfg: dict[str, Any]) -> list[FetchResult]:
+    """Licence texts are not data sources; they are fetched like files and listed under 'licenses'."""
+    manifest = load_manifest()
+    out = []
+    with Progress(TextColumn("{task.description}"), BarColumn(), DownloadColumn()) as progress:
+        for lic, spec in cfg.get("license_texts", {}).items():
+            if "url" not in spec:
+                continue
+            dest = resolve(spec["path"])
+            key = f"licenses:{dest.name}"
+            if not dest.exists():
+                _download(spec["url"], dest, progress)
+                out.append(FetchResult(key, "downloaded"))
+            else:
+                out.append(FetchResult(key, "cached"))
+            manifest["files"][key] = {"source_id": "licenses", "url": spec["url"],
+                                      "path": str(dest.relative_to(PROJECT_ROOT)), "size": dest.stat().st_size,
+                                      "sha256": file_hash(dest), "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                      "last_modified": None, "version": lic, "license": "CC0-1.0 (licence text)",
+                                      "rights_holder": "Creative Commons", "manual": False}
+            save_manifest(manifest, updated_key=key)
+    return out
+
+
 def source_version(manifest: dict[str, Any], source_id: str) -> str:
     """Manifest-derived version string for a source (used as source_version in the DB)."""
     vs = sorted(
