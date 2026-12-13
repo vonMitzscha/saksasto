@@ -1,0 +1,21 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.env
+
+# Data (reproducible from data/raw/MANIFEST.json + code)
+data/raw/*
+!data/raw/MANIFEST.json
+data/work/
+data/tmp/
+
+# Build outputs
+dist/
+
+# Large report artefacts
+reports/*.jsonl
+
+.DS_Store

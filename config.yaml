@@ -1,0 +1,141 @@
+# Sanasilta build configuration.
+# All paths are relative to the project root.
+
+project:
+  name: sanasilta
+  title: "Sanasilta – Suomi–Saksa / Finnisch–Deutsch"
+  publisher: "Sanasilta"
+  creator: "Wiktionary-Autor:innen; Sanasilta"
+  language: "fin,deu"
+  # Where the Corresponding Source (GPL edition) can be obtained.
+  # null -> the license page says the source package is distributed together with the file.
+  source_package_url: null
+
+# ---------------------------------------------------------------------------
+# Sources. Every source has a fixed source_id; every DB row carries it.
+# URLs were taken from kaikki.org/dictionary/rawdata.html, the language pages,
+# the Kotus download page and GitHub (verified 2026-12-13, see docs/LICENSES.md).
+# ---------------------------------------------------------------------------
+sources:
+  enwikt:
+    name: "English Wiktionary (via kaikki.org / Wiktextract)"
+    license: CC-BY-SA-4.0
+    rights_holder: "Wiktionary contributors"
+    homepage: https://en.wiktionary.org/
+    files:
+      # Finnish entries: senses, tags, forms, examples, etymology
+      - url: https://kaikki.org/dictionary/Finnish/kaikki.org-dictionary-Finnish.jsonl.gz
+        path: data/raw/enwikt/kaikki.org-dictionary-Finnish.jsonl.gz
+      # English entries: per-sense translation tables (pivot FI -> EN sense -> DE)
+      - url: https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz
+        path: data/raw/enwikt/kaikki.org-dictionary-English.jsonl.gz
+  dewikt:
+    name: "German Wiktionary (via kaikki.org / Wiktextract)"
+    license: CC-BY-SA-4.0
+    rights_holder: "Wiktionary-Autor:innen"
+    homepage: https://de.wiktionary.org/
+    files:
+      - url: https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz
+        path: data/raw/dewikt/raw-wiktextract-data.jsonl.gz
+  fiwikt:
+    # kaikki.org does not offer a fi.wiktionary extract (checked 2026-12-13, HTTP 404).
+    name: "Finnish Wiktionary (via kaikki.org)"
+    enabled: false
+    license: CC-BY-SA-4.0
+    rights_holder: "Wikisanakirjan tekijät"
+    homepage: https://fi.wiktionary.org/
+    files: []
+  kotus:
+    name: "Kotimaisten kielten keskus: Nykysuomen sanalista 2024"
+    license: CC-BY-4.0
+    rights_holder: "Kotimaisten kielten keskus (Kotus)"
+    homepage: https://kotus.fi/sanakirjat/kielitoimiston-sanakirja/nykysuomen-sana-aineistot/nykysuomen-sanalista/
+    files:
+      # The download is behind a browser check; place the file manually (see README).
+      - url: https://kaino.kotus.fi/lataa/nykysuomensanalista2024.txt
+        path: data/raw/kotus/nykysuomensanalista2024.txt
+        manual: true
+  apertium:
+    name: "Apertium apertium-fin-deu"
+    # Change to CC-BY-SA-4.0 if the rights holder grants an additional license;
+    # the output license is then recomputed automatically.
+    license: GPL-3.0
+    rights_holder: "Tommi A. (Flammie) Pirinen"
+    homepage: https://github.com/apertium/apertium-fin-deu
+    git_commit: 427758377b22eacf59006a872e3be431e79ac593
+    files:
+      - url: https://raw.githubusercontent.com/apertium/apertium-fin-deu/427758377b22eacf59006a872e3be431e79ac593/apertium-fin-deu.fin-deu.dix
+        path: data/raw/apertium/apertium-fin-deu.fin-deu.dix
+      - url: https://raw.githubusercontent.com/apertium/apertium-fin-deu/427758377b22eacf59006a872e3be431e79ac593/AUTHORS
+        path: data/raw/apertium/AUTHORS
+      - url: https://raw.githubusercontent.com/apertium/apertium-fin-deu/427758377b22eacf59006a872e3be431e79ac593/COPYING
+        path: data/raw/apertium/COPYING
+
+# ---------------------------------------------------------------------------
+# License rules. The output license is never set by hand: it is the most
+# preferred license that every included source permits as outbound license.
+# ---------------------------------------------------------------------------
+licenses:
+  # Outbound licenses each inbound license allows for the combined work.
+  compatible_outbound:
+    CC-BY-4.0: [CC-BY-SA-4.0, GPL-3.0]       # FSF: CC BY 4.0 compatible with all GPL versions
+    CC-BY-SA-4.0: [CC-BY-SA-4.0, GPL-3.0]    # CC 2015-10-08: one-way compatible with GPLv3
+    GPL-3.0: [GPL-3.0]
+  # Preference order when several outbound licenses are possible.
+  preference: [CC-BY-SA-4.0, GPL-3.0]
+  info:
+    GPL-3.0:
+      file_tag: gpl
+      title: "GNU General Public License, Version 3"
+      url: https://www.gnu.org/licenses/gpl-3.0.html
+      requires_corresponding_source: true
+    CC-BY-SA-4.0:
+      file_tag: ccbysa
+      title: "Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International"
+      url: https://creativecommons.org/licenses/by-sa/4.0/deed.de
+      requires_corresponding_source: false
+
+# Attribution text blocks (German UI). {placeholders} are filled at render time.
+attribution:
+  common: |
+    Diese Datei wurde aus freien Quellen erzeugt. Die Daten wurden extrahiert,
+    zusammengeführt, gefiltert und umformatiert (verändert gegenüber den Originalen).
+  per_source:
+    enwikt: >-
+      Englischsprachiges Wiktionary (https://en.wiktionary.org/), Wiktionary-Autor:innen,
+      Lizenz CC BY-SA 4.0 (ältere Beiträge ursprünglich CC BY-SA 3.0; zusätzlich GFDL),
+      maschinenlesbar aufbereitet von kaikki.org / Wiktextract (Tatu Ylönen). Verwendet werden
+      finnische Einträge sowie die Übersetzungstabellen englischer Einträge. Stand: {version}.
+    dewikt: >-
+      Deutschsprachiges Wiktionary (https://de.wiktionary.org/), Wiktionary-Autor:innen,
+      Lizenz CC BY-SA 4.0 (ältere Beiträge CC BY-SA 3.0), über kaikki.org / Wiktextract. Stand: {version}.
+    kotus: >-
+      Beugungstypen und Stufenwechsel: Nykysuomen sanalista 2024, Kotimaisten kielten keskus (Kotus),
+      Lizenz CC BY 4.0. Stand: {version}.
+    apertium: >-
+      Finnisch-deutsche Wortpaare: Apertium apertium-fin-deu, © Tommi A. (Flammie) Pirinen,
+      Lizenz GPL-3.0, Git-Commit {version}.
+  outbound:
+    GPL-3.0: >-
+      Diese Ausgabe als Ganzes steht unter der GNU General Public License, Version 3
+      (GPL-3.0). Die enthaltenen Wiktionary-Daten (CC BY-SA 4.0) werden auf Grundlage der
+      einseitigen Kompatibilität von CC BY-SA 4.0 mit GPLv3 unter GPL-3.0 weitergegeben.
+      Der vollständige Quelltext („Corresponding Source“: Build-Code, Konfiguration,
+      Quellmanifest, Datenbank-Export) ist {source_location}.
+    CC-BY-SA-4.0: >-
+      Diese Ausgabe als Ganzes steht unter der Lizenz Creative Commons Namensnennung –
+      Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-SA 4.0).
+  source_location_default: "als Quellpaket zusammen mit dieser Datei weitergegeben"
+
+# ---------------------------------------------------------------------------
+# Translation merge / confidence (tuned in phases 3 and 7)
+# ---------------------------------------------------------------------------
+translations:
+  display_threshold: 0.5
+  pivot_label: "über Englisch erschlossen"
+
+forms:
+  level: core   # core | all
+
+llm_review:
+  allow_api: false

@@ -1,0 +1,35 @@
+[project]
+name = "sanasilta"
+version = "0.1.0"
+description = "Finnish-German learner's dictionary built from openly licensed sources, packaged as ZIM for Kiwix"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+dependencies = [
+    "libzim>=3.4",
+    "jinja2>=3.1",
+    "lxml>=5.0",
+    "orjson>=3.9",
+    "typer>=0.12",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+stardict = ["pyglossary>=4.7"]
+
+[project.scripts]
+sanasilta = "sanasilta.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sanasilta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
