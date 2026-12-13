@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from sanasilta.db import connect
-from sanasilta.fi_register import clean_dbnary_text, extract_leading_labels, gender_from_usage
-from sanasilta.parse_fiwikt import build_store, extract
+from saksasto.db import connect
+from saksasto.fi_register import clean_dbnary_text, extract_leading_labels, gender_from_usage
+from saksasto.parse_fiwikt import build_store, extract
 
 FIXTURE = Path(__file__).parent / "fixtures" / "dbnary_fi_mini.ttl"
 

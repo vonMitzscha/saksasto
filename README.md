@@ -1,6 +1,6 @@
-# Sanasilta – Finnisch-Deutsch-Wörterbuch für offline (ZIM)
+# Saksasto – Finnisch-Deutsch-Wörterbuch für offline (ZIM)
 
-*Sanasilta* (finn. „Wortbrücke“) baut aus freien Quellen ein Finnisch-Deutsch-Lernwörterbuch als
+*Saksasto* baut aus freien Quellen ein Finnisch-Deutsch-Lernwörterbuch als
 **ZIM-Datei** für [Kiwix](https://kiwix.org) (Android, iOS, Windows, macOS, Linux), optional
 zusätzlich als StarDict-Wörterbuch.
 
@@ -30,11 +30,11 @@ Es entstehen **zwei Ausgaben**:
 
 | Datei | Quellen | Lizenz |
 |---|---|---|
-| `sanasilta_fi-de_gpl_<JJJJ-MM>.zim` | alle, inkl. Apertium | **GPL-3.0** |
-| `sanasilta_fi-de_ccbysa_<JJJJ-MM>.zim` | ohne Apertium | **CC BY-SA 4.0** |
+| `saksasto_fi-de_gpl_<JJJJ-MM>.zim` | alle, inkl. Apertium | **GPL-3.0** |
+| `saksasto_fi-de_ccbysa_<JJJJ-MM>.zim` | ohne Apertium | **CC BY-SA 4.0** |
 
 Die GPL-Ausgabe ist möglich, weil CC BY-SA 4.0 einseitig mit GPLv3 kompatibel ist. Wer sie
-weitergibt, muss das Quellpaket (`sanasilta_source_<JJJJ-MM>.tar.zst`: Build-Code, Konfiguration,
+weitergibt, muss das Quellpaket (`saksasto_source_<JJJJ-MM>.tar.zst`: Build-Code, Konfiguration,
 Datenbank-Export) mitliefern oder zugänglich machen. Die Begründung und die genauen
 Lizenzangaben jeder Quelle stehen in `docs/LICENSES.md`.
 Nicht verwendet werden dict.cc, Kielitoimiston sanakirja, RedFox und andere Wörterbücher ohne
@@ -70,7 +70,7 @@ und unverändert ablegen als `data/raw/kotus/nykysuomensanalista2024.txt`.
 
 ## Start in VS Code
 
-1. Einen leeren Ordner `sanasilta` anlegen und `CLAUDE.md` sowie diese `README.md` hineinlegen.
+1. Einen leeren Ordner `saksasto` anlegen und `CLAUDE.md` sowie diese `README.md` hineinlegen.
 2. Den Ordner in VS Code öffnen und Claude Code starten.
 3. Eingeben:
 
@@ -90,12 +90,12 @@ Bei einer Unterbrechung reicht in einer neuen Sitzung:
 
 ```bash
 uv sync                                 # Umgebung einrichten
-uv run sanasilta all                    # alles: fetch → parse → merge → render → build → check
-uv run sanasilta all --sample 3000      # schneller Probelauf
-uv run sanasilta fetch | parse | merge | render | build | check   # einzelne Schritte
-uv run sanasilta build --stardict       # zusätzlich StarDict ausgeben
-uv run sanasilta build --exclude-source apertium   # CC-BY-SA-Ausgabe ohne Apertium
-uv run sanasilta review-sample --n 300  # Stichprobe für die Nachkontrolle erzeugen
+uv run saksasto all                    # alles: fetch → parse → merge → render → build → check
+uv run saksasto all --sample 3000      # schneller Probelauf
+uv run saksasto fetch | parse | merge | render | build | check   # einzelne Schritte
+uv run saksasto build --stardict       # zusätzlich StarDict ausgeben
+uv run saksasto build --exclude-source apertium   # CC-BY-SA-Ausgabe ohne Apertium
+uv run saksasto review-sample --n 300  # Stichprobe für die Nachkontrolle erzeugen
 uv run pytest                           # Tests inkl. Referenzwörtern (tests/golden.yaml)
 ```
 
@@ -135,7 +135,7 @@ einem `.claude/`-Ordner ab.
 ## Projektaufbau
 
 ```
-src/sanasilta/   Pipeline (Abrufen, Einlesen, Zusammenführen, Rendern, Bauen, Prüfen)
+src/saksasto/   Pipeline (Abrufen, Einlesen, Zusammenführen, Rendern, Bauen, Prüfen)
 templates/ static/   HTML-Vorlagen, CSS, Icon
 tests/           Tests und Referenzwörter
 data/            Rohdaten und SQLite (nicht im Repo)

@@ -1,5 +1,5 @@
-from sanasilta.db import connect
-from sanasilta.parse_kotus import parse_inflection, parse_kotus
+from saksasto.db import connect
+from saksasto.parse_kotus import parse_inflection, parse_kotus
 
 
 def test_parse_inflection():

@@ -1,0 +1,5 @@
+<div class="table-scroll"><table class="infl infl-verb">
+  <caption lang="de">{{ b.title }}</caption>
+  <thead lang="de"><tr><th></th><th>bejaht</th><th>verneint</th></tr></thead>
+  <tbody>{% for r in b.rows %}<tr><th scope="row" lang="de">{{ r.label }}</th><td>{{ r.pos|join(", ") }}</td><td>{{ r.neg|join(", ") }}</td></tr>{% endfor %}</tbody>
+</table></div>

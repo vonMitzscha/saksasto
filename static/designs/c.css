@@ -1,0 +1,32 @@
+/* C – „Klarheit“: strict grid, high contrast, one red accent, numbered sense cards with the
+   translation first (sanakirja.fi idea); tables open as compact lists */
+:root{
+  --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-text:var(--font-ui);
+  --bg:#fff;--fg:#111;--fg-2:#5a5a5f;--fg-3:#b0b0b5;--sep:#dcdce0;--fill:#f0f0f2;
+  --accent:#d00000;--seg-on:#111;--seg-on-fg:#fff;--reg-fg:#fff;--reg-bg:#111;
+  --radius:4px;--radius-s:4px;--gap:1.25rem;--body-size:1rem;
+  --headword:800 2.25rem/1.1 var(--font-ui);--title:700 1rem/1.2 var(--font-ui);
+  --tr-font:700 1.125rem/1.2 var(--font-ui);--tr-small:500 .9375rem/1.35 var(--font-ui);
+  --gloss-font:400 1rem/1.45 var(--font-ui);--form-font:500 .9375rem/1.35 var(--font-ui);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b0b0c;--fg:#f4f4f5;--fg-2:#a6a6ad;--fg-3:#55555b;--sep:#2a2a2e;--fill:#1b1b1e;
+  --accent:#ff4d4d;--seg-on:#f4f4f5;--seg-on-fg:#000;--reg-fg:#000;--reg-bg:#f4f4f5;color-scheme:dark}}
+.headword{border-left:6px solid var(--accent);padding-left:.6rem}
+.block-title{display:flex;align-items:center;gap:.5rem}
+.block-title::before{content:"";width:.6rem;height:.6rem;background:var(--accent)}
+details>summary.block-title::before{display:inline-block}
+.block-tr .tr{background:var(--fg);color:var(--bg)}
+.block-tr .tr .tr-gender,.block-tr .tr .badge{color:var(--bg);border-color:var(--bg)}
+.block-tr .tr-list-pivot .tr{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+.block-tr .tr-list-pivot .tr .tr-gender,.block-tr .tr-list-pivot .badge{color:var(--fg-2);border-color:var(--fg-3)}
+.senses{list-style:none;padding:0;counter-reset:s}
+.sense{counter-increment:s;border:1px solid var(--sep);border-radius:var(--radius);padding:.7rem .8rem .7rem 2.6rem;position:relative}
+.sense::before{content:counter(s);position:absolute;left:.7rem;top:.7rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--fg);color:var(--bg);font:700 .75rem/1.4rem var(--font-ui);text-align:center}
+.sense-tr{order:-1;font-weight:700}
+.lbl-register{text-transform:uppercase;letter-spacing:.06em;font-size:.625rem}
+.lbl-usage{text-transform:uppercase;letter-spacing:.06em;font-size:.625rem}
+.ex{border-left:3px solid var(--accent)}
+.infl thead th{color:var(--fg)}
+.chip{border-radius:var(--radius);background:var(--fill)}

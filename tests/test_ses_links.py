@@ -1,7 +1,7 @@
 import pytest
 
-from sanasilta.paths import PROJECT_ROOT
-from sanasilta.ses_links import load_ses_links
+from saksasto.paths import PROJECT_ROOT
+from saksasto.ses_links import load_ses_links
 
 
 def test_shipped_file_is_empty():

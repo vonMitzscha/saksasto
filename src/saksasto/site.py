@@ -1,0 +1,134 @@
+"""Generate all pages (entries, choice pages, start page, license pages) as (path, title, html)."""
+
+from __future__ import annotations
+
+import html
+import json
+import random
+import sqlite3
+from typing import Any, Iterator
+
+from .config import load_config
+from .external_links import kielitoimisto_link  # noqa: F401
+from .fetch import load_manifest, source_version
+from .forms import build_form_index, classify
+from .licensing import attribution_texts, resolve_edition
+from .paths import PROJECT_ROOT, STATIC_DIR, resolve
+from .render import POS_DE, PageBuilder, de_path, describe_tags, href, make_env, page_path
+from .ses_links import load_ses_links
+
+SOURCE_NAMES = {"enwikt": "en.wiktionary", "dewikt": "de.wiktionary", "fiwikt": "fi.wiktionary (DBnary)",
+                "fiwikt_dump": "fi.wiktionary", "wikidata": "Wikidata", "kotus": "Kotus",
+                "apertium": "Apertium", "ses": "SES", "ses_ssa_de": "SES/SSA"}
+EXAMPLE_WORDS = ["talo", "olla", "kuusi", "voi", "mennä", "käydä", "mutsi", "kämppä", "kuin"]
+
+
+def style_css(design: str) -> str:
+    return (STATIC_DIR / "base.css").read_text(encoding="utf-8") + "\n" + \
+        (STATIC_DIR / "designs" / f"{design}.css").read_text(encoding="utf-8")
+
+
+class Site:
+    def __init__(self, con: sqlite3.Connection, cfg: dict[str, Any], sources: list[str],
+                 words: list[str], design: str = "a", link_suffix: str = ""):
+        self.con, self.cfg, self.design = con, cfg, design
+        self.edition = resolve_edition(cfg, sources)
+        self.enabled = set(self.edition.sources)
+        self.words = words
+        self.wordset = set(words)
+        self.env = make_env(design)
+        self.env.globals.update(pivot_label=cfg["translations"]["pivot_label"],
+                                source_names=SOURCE_NAMES, link_suffix=link_suffix)
+        level = cfg["forms"]["level"]
+        idx = build_form_index(con, level, self.wordset, include_wikidata="wikidata" in self.enabled)
+        self.forms = classify(idx, self.wordset)
+        ses_manual = load_ses_links(resolve(cfg["ses_links"]["path"]))
+        self.builder = PageBuilder(con, cfg, self.enabled, self.forms["also_form_of"], ses_manual)
+        self.builder.link_suffix = link_suffix
+        self.stats = dict(self.forms["stats"])
+        self.reverse: dict[str, dict] = {}   # German term -> {gender, items:[...]}
+
+    def _render(self, template: str, root: str = "", **kw) -> str:
+        return self.env.get_template(template).render(root=root, design=self.design, **kw)
+
+    def entries(self) -> Iterator[tuple[str, str, str, list[str]]]:
+        for w in self.words:
+            page = self.builder.build(w)
+            if page is None:
+                continue
+            for h in page["homographs"]:
+                for t in h["translations"]:
+                    r = self.reverse.setdefault(t["term"], {"gender": t["gender"], "items": [], "sources": set()})
+                    r["items"].append({"word": w, "pos_de": h["pos_de"], "pivot": t["pivot"],
+                                       "confidence": t["confidence"],
+                                       "gloss": h["senses"][0]["gloss"] if h["senses"] else ""})
+                    r["sources"].update(t["sources"])
+            yield page["path"], w, self._render("entry.html", title=w, page=page, sources=page["sources"]), page["sources"]
+
+    def first_translation(self, word: str) -> str | None:
+        page = self.builder.build(word)
+        for h in (page or {}).get("homographs", []):
+            for t in h["translations"]:
+                return t["term"]
+        return None
+
+    def choices(self) -> Iterator[tuple[str, str, str]]:
+        for form, targets in self.forms["choices"].items():
+            items = [{"word": w, "href": href(w), "desc": describe_tags(tagsets[0]),
+                      "tr": self.first_translation(w)} for w, tagsets in sorted(targets.items())]
+            yield page_path(form), form, self._render("choice.html", title=form, form=form, choices=items)
+
+    def redirects(self) -> Iterator[tuple[str, str, str]]:
+        for form, target in self.forms["redirects"].items():
+            yield page_path(form), form, page_path(target)
+
+    def index(self) -> str:
+        rng = random.Random(42)
+        cand = [w for w in self.words if " " not in w]
+        rng.shuffle(cand)
+        wotd = []
+        for w in cand:
+            t = self.first_translation(w)
+            if t:
+                wotd.append({"w": w, "t": t})
+            if len(wotd) >= 366:
+                break
+        examples = [w for w in EXAMPLE_WORDS if w in self.wordset]
+        return self._render("index.html", title="Saksasto", wotd=wotd or [{"w": "talo", "t": "Haus"}], examples=examples)
+
+    def license_pages(self, commit: str = "unbekannt") -> list[tuple[str, str, str]]:
+        manifest = load_manifest()
+        versions = {s: source_version(manifest, s) for s in self.cfg["sources"]}
+        att = attribution_texts(self.cfg, sorted(self.enabled), versions)
+        info = self.cfg["licenses"]["info"][att["license"]]
+        files = [f for f in manifest["files"].values() if f["source_id"] in self.enabled]
+        body = ['<article class="entry" lang="de"><h1 class="headword">Über / Lizenz</h1>',
+                f'<section class="block"><h2 class="block-title">Lizenz dieser Datei</h2><p>{html.escape(att["outbound"])}</p>',
+                f'<p><a href="{info["url"]}" class="ext">{html.escape(info["title"])}</a>'
+                + (' · <a href="gpl-3.0">Volltext GPL-3.0</a>' if att["license"] == "GPL-3.0" else '') + '</p></section>',
+                f'<section class="block"><h2 class="block-title">Quellen und Namensnennung</h2><p>{html.escape(att["common"])}</p><ul>']
+        body += [f"<li>{html.escape(s)}</li>" for s in att["sources"]]
+        body += ['</ul></section><section class="block"><h2 class="block-title">Quelldateien (Manifest)</h2>',
+                 '<div class="table-scroll"><table class="infl"><thead><tr><th>Quelle</th><th>Datei</th><th>Stand</th><th>SHA-256</th></tr></thead><tbody>']
+        for f in files:
+            body.append(f'<tr><td>{f["source_id"]}</td><td>{html.escape(f["path"].split("/")[-1])}</td>'
+                        f'<td>{html.escape(str(f.get("version") or ""))}</td><td><code>{f["sha256"][:16]}…</code></td></tr>')
+        body.append(f'</tbody></table></div><p class="src">Build: Saksasto, Commit {html.escape(commit)}.</p></section></article>')
+        page = self.env.from_string('{% extends "base.html" %}{% block main %}' + "".join(body).replace("{", "&#123;").replace("}", "&#125;") + "{% endblock %}")
+        out = [("info/lizenz", "Über / Lizenz", page.render(root="../", design=self.design, title="Über / Lizenz"))]
+        if att["license"] == "GPL-3.0":
+            gpl = (PROJECT_ROOT / "data/raw/apertium/COPYING").read_text(encoding="utf-8")
+            g = self.env.from_string('{% extends "base.html" %}{% block main %}<article class="entry" lang="en"><h1 class="headword">GNU GPL v3</h1><pre style="white-space:pre-wrap;font-size:.8rem">{{ t }}</pre></article>{% endblock %}')
+            out.append(("info/gpl-3.0", "GNU General Public License v3", g.render(root="../", design=self.design, title="GPL-3.0", t=gpl)))
+        return out
+
+
+    def german_pages(self) -> Iterator[tuple[str, str, str]]:
+        """German headword pages (call after entries()). Title gets ' (deutsch)' if a Finnish
+        headword has the same spelling, so both appear in the title search."""
+        for term, r in sorted(self.reverse.items()):
+            items = sorted(r["items"], key=lambda i: (i["pivot"], -i["confidence"], i["word"]))
+            title = f"{term} (deutsch)" if term in self.wordset else term
+            html_ = self._render("de_entry.html", root="../", title=title, term=term, gender=r["gender"],
+                                 items=items, sources=sorted(r["sources"]))
+            yield de_path(term), title, html_

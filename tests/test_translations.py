@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from sanasilta.config import load_config
-from sanasilta.db import connect
-from sanasilta.translations import best_origin, confidence, merge, norm
+from saksasto.config import load_config
+from saksasto.db import connect
+from saksasto.translations import best_origin, confidence, merge, norm
 
 CFG = load_config()
 
@@ -92,7 +92,7 @@ def test_merge(con, tmp_path):
 
 
 def test_provenance_report(con, tmp_path):
-    from sanasilta.provenance import write_provenance_report
+    from saksasto.provenance import write_provenance_report
 
     merge(con, CFG, tmp_path / "none.yaml", {"enwikt", "dewikt", "fiwikt", "fiwikt_dump", "apertium"})
     p = write_provenance_report(con, CFG, {"x": 1}, path=tmp_path / "prov.md")
@@ -109,3 +109,10 @@ def test_glued_dbnary_term_with_finnish_qualifier_dropped(con, tmp_path):
     assert "Haus ajoneuvo" not in terms and "Haus Gebäude" not in terms
     assert "Rad fahren" in terms
     assert stats["dbnary_glued_terms_dropped"] == 2
+
+
+def test_qualifier_is_split_off(con, tmp_path):
+    con.execute("INSERT INTO dewikt_pair(fi,de,pos,direction,source_id,source_version,source_ref) VALUES ('talo','(großes) Gebäude','noun','de_entry','dewikt','d','r')")
+    merge(con, CFG, tmp_path / "none.yaml", {"dewikt"})
+    row = con.execute("SELECT de_term, evidence_json FROM translation_de WHERE de_term='Gebäude'").fetchone()
+    assert row and "(großes) Gebäude" in row[1]

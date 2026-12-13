@@ -178,8 +178,9 @@
     "uninflected_99": 5764
   },
   "enwikt": {
-    "source_version": "Fri, 30 Oct 2026 23:18:40 GMT",
+    "source_version": "Fri, 30 Oct 2026 23:09:26 GMT+Fri, 30 Oct 2026 23:18:40 GMT",
     "lemmas": 181121,
+    "senses_with_extraction_error": 7496,
     "senses": 216299,
     "senses_with_register": 21240,
     "forms": 30853243,
@@ -188,116 +189,16 @@
     "senses_without_gloss": 7,
     "top_unmapped_labels": [
       [
-        "error-lua-exec",
-        7496
-      ],
-      [
-        "transitive",
-        6766
-      ],
-      [
-        "intransitive",
-        5973
-      ],
-      [
-        "alternative",
-        3830
-      ],
-      [
-        "not-comparable",
-        1584
-      ],
-      [
-        "in-plural",
-        1063
-      ],
-      [
-        "morpheme",
-        818
-      ],
-      [
-        "literally",
-        707
-      ],
-      [
-        "plural-normally",
-        613
-      ],
-      [
-        "in-compounds",
-        453
-      ],
-      [
-        "ellipsis",
-        374
-      ],
-      [
-        "broadly",
-        242
-      ],
-      [
-        "impersonal",
-        176
-      ],
-      [
-        "uncountable",
-        164
-      ],
-      [
-        "often",
-        146
-      ],
-      [
-        "usually",
-        139
-      ],
-      [
-        "front-vowel",
-        135
-      ],
-      [
         "locative",
         122
-      ],
-      [
-        "especially",
-        115
       ],
       [
         "particle",
         93
       ],
       [
-        "misspelling",
-        92
-      ],
-      [
-        "initialism",
-        91
-      ],
-      [
-        "with-partitive",
-        91
-      ],
-      [
-        "sometimes",
-        84
-      ],
-      [
-        "possibly",
-        82
-      ],
-      [
         "enclitic",
         74
-      ],
-      [
-        "with-genitive",
-        70
-      ],
-      [
-        "frequentative",
-        70
       ],
       [
         "letter",
@@ -308,44 +209,144 @@
         60
       ],
       [
-        "attributive",
-        55
-      ],
-      [
-        "contraction",
-        52
-      ],
-      [
-        "countable",
-        51
-      ],
-      [
-        "ambitransitive",
-        51
-      ],
-      [
-        "indeclinable",
-        49
-      ],
-      [
         "indefinite",
         46
       ],
       [
-        "clipping",
-        45
+        "masculine",
+        36
       ],
       [
-        "Finland",
-        43
+        "personal",
+        33
       ],
       [
-        "plural-only",
-        43
+        "uppercase",
+        32
       ],
       [
-        "collective",
-        41
+        "lowercase",
+        32
+      ],
+      [
+        "subordinating",
+        31
+      ],
+      [
+        "slur",
+        31
+      ],
+      [
+        "Tavastia",
+        29
+      ],
+      [
+        "ethnic",
+        29
+      ],
+      [
+        "temporal",
+        25
+      ],
+      [
+        "mildly",
+        25
+      ],
+      [
+        "coordinating",
+        24
+      ],
+      [
+        "pronunciation-spelling",
+        24
+      ],
+      [
+        "postpositional",
+        24
+      ],
+      [
+        "rhetoric",
+        23
+      ],
+      [
+        "Judaism",
+        21
+      ],
+      [
+        "feminine",
+        20
+      ],
+      [
+        "emphatic",
+        19
+      ],
+      [
+        "relative",
+        18
+      ],
+      [
+        "diminutive",
+        18
+      ],
+      [
+        "Marxism",
+        17
+      ],
+      [
+        "Central",
+        16
+      ],
+      [
+        "also",
+        16
+      ],
+      [
+        "reflexive",
+        16
+      ],
+      [
+        "misconstruction",
+        15
+      ],
+      [
+        "Anglicism",
+        14
+      ],
+      [
+        "repeated",
+        14
+      ],
+      [
+        "Roman",
+        13
+      ],
+      [
+        "interrogative",
+        13
+      ],
+      [
+        "reciprocal",
+        12
+      ],
+      [
+        "adverbial",
+        12
+      ],
+      [
+        "no-superlative",
+        12
+      ],
+      [
+        "predicative",
+        11
+      ],
+      [
+        "demonstrative",
+        10
+      ],
+      [
+        "Northern",
+        10
       ]
     ]
   },

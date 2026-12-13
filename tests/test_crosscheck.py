@@ -1,7 +1,7 @@
 from datetime import date
 
-from sanasilta.crosscheck import crosscheck, norm
-from sanasilta.db import connect
+from saksasto.crosscheck import crosscheck, norm
+from saksasto.db import connect
 
 
 def _ins(con, path, word, term):

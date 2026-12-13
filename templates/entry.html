@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% macro labels(ls) %}{% for l in ls %}<span class="lbl lbl-{{ l.kind }} c-{{ l.color }}">{{ l.text }}</span>{% endfor %}{% endmacro %}
+{% macro homograph(h, hi) %}
+  <nav class="toc" lang="de" aria-label="{{ ui.toc }}">
+    <a href="#h{{ hi }}-de" class="chip c-blue">{{ ui.german }}</a>
+    {% if h.senses %}<a href="#h{{ hi }}-bed" class="chip c-indigo">{{ ui.senses }}</a>{% endif %}
+    {% if h.fi_definitions %}<a href="#h{{ hi }}-fi" class="chip c-teal">{{ ui.fi_def }}</a>{% endif %}
+    {% if h.key_forms or h.table %}<a href="#h{{ hi }}-infl" class="chip c-green">{% if h.pos == "verb" %}{{ ui.conjugation }}{% else %}{{ ui.declension }}{% endif %}</a>{% endif %}
+    {% if h.etymology %}<a href="#h{{ hi }}-etym" class="chip c-brown">{{ ui.etymology }}</a>{% endif %}
+    <a href="#quellen" class="chip c-gray">{{ ui.sources }}</a>
+  </nav>
+
+  {# 1. Translations (clickable -> German headword page) #}
+  <section class="block block-tr" id="h{{ hi }}-de" lang="de">
+    <h2 class="block-title">{{ ui.german }} <span class="block-sub">{{ h.pos_de }}</span></h2>
+    {% set direct = h.translations|rejectattr("pivot")|list %}{% set pivot = h.translations|selectattr("pivot")|list %}
+    {% if direct %}<ul class="tr-list">{% for t in direct %}<li><a class="tr" href="{{ root }}{{ t.de_href }}"><span class="tr-term">{{ t.term }}</span>{% if t.gender %}<span class="gm c-{{ t.gender_color }}" title="{{ ui.gender }}">{{ t.gender }}</span>{% endif %}</a></li>{% endfor %}</ul>{% endif %}
+    {% if pivot %}
+      <p class="pivot-note"><span class="badge badge-pivot c-purple">EN</span> {{ pivot_label }}</p>
+      <ul class="tr-list tr-list-pivot">{% for t in pivot %}<li><a class="tr tr-pivot" href="{{ root }}{{ t.de_href }}"><span class="tr-term">{{ t.term }}</span>{% if t.gender %}<span class="gm c-{{ t.gender_color }}" title="{{ ui.gender }}">{{ t.gender }}</span>{% endif %}</a></li>{% endfor %}</ul>
+    {% endif %}
+    {% if not h.translations %}<p class="empty">{{ ui.no_translation }}</p>{% endif %}
+  </section>
+
+  {# 2. Senses (English glosses) #}
+  {% if h.senses %}
+  <section class="block block-senses" id="h{{ hi }}-bed">
+    <h2 class="block-title" lang="de">{{ ui.senses }} <span class="block-sub">{{ ui.senses_sub }}</span></h2>
+    <ol class="senses">
+    {% for s in h.senses %}
+      <li class="sense">
+        <div class="sense-head">{{ labels(s.labels) }}<span class="gloss" lang="en">{{ s.gloss }}</span></div>
+        {% if s.examples %}
+        <ul class="examples">{% for e in s.examples[:2] %}<li class="ex"><span class="ex-fi">{{ e.text }}</span>{% if e.translation %}<span class="ex-tr" lang="en">{{ e.translation }}</span>{% endif %}</li>{% endfor %}</ul>
+        {% if s.examples|length > 2 %}
+        <details class="more-ex"><summary lang="de">{{ ui.all_examples }} ({{ s.examples|length }})</summary>
+          <ul class="examples">{% for e in s.examples[2:] %}<li class="ex"><span class="ex-fi">{{ e.text }}</span>{% if e.translation %}<span class="ex-tr" lang="en">{{ e.translation }}</span>{% endif %}</li>{% endfor %}</ul>
+        </details>
+        {% endif %}
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {# 3. Finnish definitions (fi.wiktionary), collapsible #}
+  {% if h.fi_definitions %}
+  <details class="block block-fi" id="h{{ hi }}-fi" data-persist="fidef">
+    <summary class="block-title" lang="de">{{ ui.fi_def }} <span class="block-sub">{{ ui.fi_def_sub }}</span></summary>
+    <ol class="senses senses-fi">
+      {% for d in h.fi_definitions %}<li class="sense"><div class="sense-head">{{ labels(d.labels) }}<span class="gloss">{{ d.text }}</span></div>
+        {% if d.examples %}<ul class="examples">{% for e in d.examples %}<li class="ex"><span class="ex-fi">{{ e }}</span></li>{% endfor %}</ul>{% endif %}</li>{% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+
+  {# 4. Inflection: type + key forms always visible, full table on expand #}
+  {% if h.key_forms or h.table %}
+  <section class="block block-infl" id="h{{ hi }}-infl" lang="de">
+    <h2 class="block-title">{% if h.pos == "verb" %}{{ ui.conjugation }}{% else %}{{ ui.declension }}{% endif %}</h2>
+    {% if h.kotus_type %}<p class="infl-type">{{ ui.type }} {{ h.kotus_type }}{% if h.model %} <span lang="fi">({{ h.model }})</span>{% endif %}{% if h.gradation %} · {{ ui.gradation }} {{ h.gradation }}{% if h.gradation_desc %} <span lang="fi">({{ h.gradation_desc }})</span>{% endif %}{% endif %}</p>{% endif %}
+    {% if h.key_forms %}
+    <dl class="keyforms" lang="fi">{% for k in h.key_forms %}<div class="kf"><dt lang="de">{% if k.case %}<span class="gm c-{{ k.color }}">{{ k.case }}</span><span class="gm gm-num c-{{ k.num_color }}">{{ k.num }}</span>{% else %}{{ k.label }}{% endif %}</dt><dd>{{ k.forms|join(", ") }}</dd></div>{% endfor %}</dl>
+    {% endif %}
+    {% if h.table %}
+    <details class="all-forms" data-persist="infl">
+      <summary>{{ ui.all_forms }}</summary>
+      {% if h.table.kind == "noun" %}
+      <div class="table-scroll"><table class="infl infl-noun" lang="fi">
+        <thead lang="de"><tr><th></th><th><span class="gm gm-num c-blue">{{ ui.singular }}</span></th><th><span class="gm gm-num c-red">{{ ui.plural }}</span></th></tr></thead>
+        <tbody>{% for r in h.table.rows %}<tr{% if loop.changed(r.group) and not loop.first %} class="grp-start"{% endif %}><th scope="row" lang="de"><span class="gm c-{{ r.color }}">{{ r.case }}</span></th><td>{{ r.sg|join(", ") }}</td><td>{{ r.pl|join(", ") }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}
+      <div class="seg" role="tablist">
+        {% for b in h.table.blocks %}<input type="radio" name="seg{{ hi }}" id="seg{{ hi }}-{{ loop.index }}" {% if loop.first %}checked{% endif %}><label for="seg{{ hi }}-{{ loop.index }}">{{ b.short }}</label>{% endfor %}
+        {% for b in h.table.blocks %}
+        <div class="seg-panel"><div class="table-scroll"><table class="infl infl-verb" lang="fi">
+          <caption lang="de">{{ b.title }}</caption>
+          <thead lang="de"><tr><th></th><th>{{ ui.affirmative }}</th><th>{{ ui.negative }}</th></tr></thead>
+          <tbody>{% for r in b.rows %}<tr><th scope="row" lang="de">{{ r.label }}</th><td>{{ r.pos|join(", ") }}</td><td>{{ r.neg|join(", ") }}</td></tr>{% endfor %}</tbody>
+        </table></div></div>
+        {% endfor %}
+      </div>
+      {% if h.table.nominal %}
+      <h3 class="sub-title">{{ ui.nonfinite }}</h3>
+      <dl class="keyforms" lang="fi">{% for k in h.table.nominal %}<div class="kf"><dt lang="de">{{ k.label }}</dt><dd>{{ k.forms|join(", ") }}</dd></div>{% endfor %}</dl>
+      {% endif %}
+      {% endif %}
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {# 5. Etymology #}
+  {% if h.etymology %}
+  <details class="block block-etym" id="h{{ hi }}-etym">
+    <summary class="block-title" lang="de">{{ ui.etymology }} <span class="block-sub">{{ ui.etymology_sub }}</span></summary>
+    <p class="etym" lang="en">{{ h.etymology }}</p>
+  </details>
+  {% endif %}
+{% endmacro %}
+
+{% block main %}
+<article class="entry" lang="fi">
+  <h1 class="headword">{{ page.word }}</h1>
+
+  {% if page.also_form_of %}
+  <aside class="notice" lang="de">
+    <span class="notice-title">{{ ui.also_form_of }}</span>
+    {% for a in page.also_form_of %}<a href="{{ root }}{{ a.word|href }}" class="notice-link"><b lang="fi">{{ a.word }}</b> <span>{{ a.desc }}</span></a>{% endfor %}
+  </aside>
+  {% endif %}
+
+  {% if page.homographs|length > 1 %}
+  <div class="tabs">
+    {% for h in page.homographs %}<input type="radio" name="hg" id="hg{{ loop.index }}" {% if loop.first %}checked{% endif %}><label for="hg{{ loop.index }}" lang="de"><b>{{ h.tab_label }}</b><span>{{ h.pos_de }}</span></label>{% endfor %}
+    {% for h in page.homographs %}<section class="tab-panel homograph" id="h{{ loop.index }}">{{ homograph(h, loop.index) }}</section>{% endfor %}
+  </div>
+  {% else %}
+  <section class="homograph" id="h1">{{ homograph(page.homographs[0], 1) }}</section>
+  {% endif %}
+
+  <section class="block block-src" id="quellen" lang="de">
+    <h2 class="block-title">{{ ui.sources }}</h2>
+    <p class="src">{% for l in page.source_links %}<a href="{{ l.url }}" class="ext">{{ l.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% for s in page.sources if s not in ("enwikt","fiwikt","fiwikt_dump") %} · <span>{{ source_names[s] }}</span>{% endfor %}</p>
+    {% if page.links %}<p class="src">{% for l in page.links %}<a href="{{ l.url }}" class="ext">{{ l.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  </section>
+</article>
+{% endblock %}

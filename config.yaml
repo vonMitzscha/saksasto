@@ -1,11 +1,11 @@
-# Sanasilta build configuration.
+# Saksasto build configuration.
 # All paths are relative to the project root.
 
 project:
-  name: sanasilta
-  title: "Sanasilta – Suomi–Saksa / Finnisch–Deutsch"
-  publisher: "Sanasilta"
-  creator: "Wiktionary-Autor:innen; Sanasilta"
+  name: saksasto
+  title: "Saksasto – Suomi–Saksa / Finnisch–Deutsch"
+  publisher: "Saksasto"
+  creator: "Wiktionary-Autor:innen; Saksasto"
   language: "fin,deu"
   # Where the Corresponding Source (GPL edition) can be obtained.
   # null -> the license page says the source package is distributed together with the file.

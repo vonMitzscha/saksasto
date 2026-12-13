@@ -1,4 +1,4 @@
-from sanasilta.fetch import manifest_key, source_version
+from saksasto.fetch import manifest_key, source_version
 
 
 def test_manifest_key():

@@ -1,7 +1,7 @@
 import copy
 
-from sanasilta.config import load_config
-from sanasilta.external_links import kielitoimisto_link, ses_link
+from saksasto.config import load_config
+from saksasto.external_links import kielitoimisto_link, ses_link
 
 
 def test_kielitoimisto_link_default_on_and_encoded():

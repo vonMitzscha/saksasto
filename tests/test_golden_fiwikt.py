@@ -1,4 +1,4 @@
-"""Golden checks against the real staging data (skipped until `sanasilta parse` has run)."""
+"""Golden checks against the real staging data (skipped until `saksasto parse` has run)."""
 
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from sanasilta.paths import DB_PATH
+from saksasto.paths import DB_PATH
 
 GOLDEN = yaml.safe_load((Path(__file__).parent / "golden.yaml").read_text(encoding="utf-8"))
 

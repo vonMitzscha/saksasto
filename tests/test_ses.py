@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from sanasilta.db import connect
-from sanasilta.parse_ses import parse_article, write_article
+from saksasto.db import connect
+from saksasto.parse_ses import parse_article, write_article
 
 FIX = Path(__file__).parent / "fixtures" / "ses_ostaa.html"
 

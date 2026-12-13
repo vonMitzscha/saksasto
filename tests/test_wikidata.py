@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from sanasilta.db import connect
-from sanasilta.parse_wikidata import iter_lexemes, parse_lexemes
+from saksasto.db import connect
+from saksasto.parse_wikidata import iter_lexemes, parse_lexemes
 
 FIX = Path(__file__).parent / "fixtures" / "wikidata_lexemes_mini.json"
 

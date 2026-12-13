@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from sanasilta.db import connect
-from sanasilta.parse_fiwikt_dump import parse_page, write_entries
+from saksasto.db import connect
+from saksasto.parse_fiwikt_dump import parse_page, write_entries
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -51,6 +51,6 @@ def test_write_entries_provenance():
 
 
 def test_parenthesised_qualifier_is_not_a_term():
-    from sanasilta.parse_fiwikt_dump import parse_translation_line
+    from saksasto.parse_fiwikt_dump import parse_translation_line
 
     assert parse_translation_line("[[fahren]] (''[[ajoneuvo]]lla''), [[gehen]]") == [("fahren", None), ("gehen", None)]

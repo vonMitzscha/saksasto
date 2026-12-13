@@ -1,5 +1,5 @@
-from sanasilta.db import connect
-from sanasilta.parse_dewikt import parse_entries
+from saksasto.db import connect
+from saksasto.parse_dewikt import parse_entries
 
 HAUS = {"word": "Haus", "lang_code": "de", "pos": "noun", "senses": [{"tags": ["neuter"]}],
         "translations": [{"word": "talo", "lang_code": "fi", "sense_index": "1", "sense": "Gebäude"},

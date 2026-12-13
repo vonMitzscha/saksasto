@@ -1,4 +1,4 @@
-# CLAUDE.md – Projekt „Sanasilta“ (Finnisch → Deutsch, offline als ZIM)
+# CLAUDE.md – Projekt „Saksasto“ (Finnisch → Deutsch, offline als ZIM)
 
 Diese Datei steuert Claude Code in diesem Repository. Lies sie vollständig, bevor du etwas tust,
 und halte dich an die Phasen, Regeln und Haltepunkte unten.
@@ -16,7 +16,7 @@ Finnisch-Deutsch-Lernwörterbuch funktioniert:
   willkürliches Ziel.
 - Optional zusätzlich eine StarDict-Ausgabe aus derselben Datenbank (für Wörterbuch-Apps).
 
-Nebenziel: alles reproduzierbar mit **einem Befehl** (`sanasilta all`) neu bauen können.
+Nebenziel: alles reproduzierbar mit **einem Befehl** (`saksasto all`) neu bauen können.
 
 ## Arbeitsweise (wichtig)
 
@@ -115,7 +115,7 @@ Pflichten, die du umsetzen musst:
    ursprüngliche Lizenz CC BY-SA 4.0 bzw. ältere Beiträge CC BY-SA 3.0), Kotus, Apertium/Pirinen.
    Hinweis „verändert“ angeben (Daten wurden extrahiert, zusammengeführt, umformatiert).
 3. **„Corresponding Source“** bereitstellen: Build-Code, `config.yaml`, `data/raw/MANIFEST.json`
-   und ein Export der Zwischendatenbank (`dist/sanasilta_source_<JJJJ-MM>.tar.zst` mit SQLite-Datei
+   und ein Export der Zwischendatenbank (`dist/saksasto_source_<JJJJ-MM>.tar.zst` mit SQLite-Datei
    bzw. JSONL-Export). Die ZIM-Datei nennt auf der Lizenzseite, wo diese Quellen erhältlich sind
    (Platzhalter-URL in `config.yaml`, vom Nutzer später einzutragen; bis dahin den Hinweis
    „Quellpaket wird zusammen mit dieser Datei weitergegeben“ verwenden).
@@ -124,7 +124,7 @@ Pflichten, die du umsetzen musst:
    Commons und FSF. Diese Kette als „vertretbar, aber nicht völlig eindeutig“ kennzeichnen.
 
 **Zweite Ausgabe ohne Apertium:** Die Pipeline muss jederzeit eine Ausgabe **ohne** Apertium
-erzeugen können (`sanasilta build --exclude-source apertium`), die dann automatisch unter
+erzeugen können (`saksasto build --exclude-source apertium`), die dann automatisch unter
 **CC BY-SA 4.0** steht (Metadaten, Lizenzseite, Dateiname `…_ccbysa_….zim`). Das setzt die
 Herkunftsdokumentation unten voraus. Beide Ausgaben in den Tests bauen (Probelauf genügt).
 
@@ -143,7 +143,7 @@ Falls Pirinen später einer Zusatzlizenz CC BY-SA 4.0 zustimmt, genügt eine Än
   beteiligten Quellen in `evidence_json`; ein Paar bleibt nach dem Herausfiltern einer Quelle nur
   erhalten, wenn es auch ohne diese Quelle belegt ist (Konfidenz dann neu berechnen).
 - Jede Seite in der ZIM-Datei bekommt einen unsichtbaren Herkunftsblock
-  (`<meta name="sanasilta:sources" content="enwikt,apertium">`) und einen sichtbaren, dezenten
+  (`<meta name="saksasto:sources" content="enwikt,apertium">`) und einen sichtbaren, dezenten
   Quellenhinweis (Gestaltung in H2 klären).
 - Bericht `reports/provenance_<datum>.md` bei jedem Build: Anteil der Seiten, Übersetzungen und
   Formen je Quelle; wie viele Übersetzungen **nur** aus Apertium stammen; wie viele Seiten beim
@@ -163,7 +163,7 @@ festhalten (URL, Datum, Größe, Hash, Lizenz).
   `rich` (Fortschritt), `pyyaml`, `pytest`. Optional `pyglossary` (StarDict).
   Falls `libzim` unter Windows nicht installierbar ist: WSL verwenden und das im README vermerken.
 - Prüfwerkzeug: `zimcheck` aus *zim-tools* (apt/brew oder Docker-Image `ghcr.io/openzim/zim-tools`).
-- Zwischenspeicher: **SQLite** (`data/work/sanasilta.sqlite`). Große JSONL-Dateien immer
+- Zwischenspeicher: **SQLite** (`data/work/saksasto.sqlite`). Große JSONL-Dateien immer
   zeilenweise streamen, nie komplett in den Speicher laden.
 - Kein Netzwerkzugriff während Render/Build; alle Seiten offline-fähig, keine externen Fonts,
   Skripte oder Bilder. JavaScript nur sparsam und so, dass alles ohne JS lesbar bleibt.
@@ -171,9 +171,9 @@ festhalten (URL, Datum, Größe, Hash, Lizenz).
 ### Projektstruktur (anlegen, falls noch nicht vorhanden)
 
 ```
-sanasilta/
+saksasto/
 ├─ CLAUDE.md  README.md  pyproject.toml  config.yaml
-├─ src/sanasilta/
+├─ src/saksasto/
 │  ├─ cli.py           # typer: fetch, parse, merge, render, build, check, review-sample, all
 │  ├─ fetch.py         # Downloads + MANIFEST
 │  ├─ parse_kaikki.py  # JSONL → SQLite (lemmas, senses, tags, forms, examples, etym)
@@ -223,11 +223,11 @@ sanasilta/
    Namensnennungstexte für beide Fälle entwerfen.
 
 ### Phase 1 – Abrufen
-`sanasilta fetch` lädt alle Quellen nach `data/raw/`, fortsetzbar, mit Hash-Prüfung. Bereits
+`saksasto fetch` lädt alle Quellen nach `data/raw/`, fortsetzbar, mit Hash-Prüfung. Bereits
 vorhandene Dateien mit passendem Hash nicht erneut laden.
 
 ### Phase 2 – Einlesen
-`sanasilta parse` füllt SQLite. Wiktextract-Felder: `word`, `pos`, `senses[].glosses`, `tags`,
+`saksasto parse` füllt SQLite. Wiktextract-Felder: `word`, `pos`, `senses[].glosses`, `tags`,
 `raw_tags`, `examples`, `forms[]` (mit `tags`), `etymology_text`, `head_templates`,
 `inflection_templates`. Tags auf deutsche Anzeigebezeichnungen abbilden
 (`colloquial` → „umgangssprachlich“, `dated` → „veraltend“, `archaic` → „veraltet“,
@@ -236,7 +236,7 @@ vorhandene Dateien mit passendem Hash nicht erneut laden.
 `reports/unmapped_tags.md` auflisten; häufige ergänzen.
 
 ### Phase 3 – Deutsche Übersetzungen
-`sanasilta merge`:
+`saksasto merge`:
 - **Direkt**: Paare aus de.wiktionary (deutsch → finnisch), fi.wiktionary (finnisch → deutsch; DBnary
   als Hauptweg, eigener Dump-Parser als Gegenprobe, beide zusammen = eine Quelle) und Wikidata-Lexemen
   (P5972 auf Bedeutungsebene). Gleiche Paare in fiwikt und dewikt stärken sich (verschiedene Ausgaben).
@@ -274,22 +274,22 @@ vorhandene Dateien mit passendem Hash nicht erneut laden.
 4. Wünsche umsetzen, Entscheidung in `docs/DECISIONS.md`.
 
 ### Phase 5 – Rendern & Bauen
-- `sanasilta render` → HTML; `sanasilta build` → `dist/sanasilta_fi-de_gpl_<JJJJ-MM>.zim`;
-  `sanasilta build --exclude-source apertium` → `dist/sanasilta_fi-de_ccbysa_<JJJJ-MM>.zim`.
+- `saksasto render` → HTML; `saksasto build` → `dist/saksasto_fi-de_gpl_<JJJJ-MM>.zim`;
+  `saksasto build --exclude-source apertium` → `dist/saksasto_fi-de_ccbysa_<JJJJ-MM>.zim`.
 - Pfade: `A/<lemma>` bzw. eindeutige URL-sichere Pfade; Titel = Lemma.
 - Redirects für alle Formen (Umfang über `forms.level` in `config.yaml`: `core` = Kasus Sg/Pl,
   wichtige Verbformen; `all` = inkl. Possessivsuffixe/Klitika). Standard: `core`, danach Größe
   messen; `all` nur, wenn die Datei < 1 GB bleibt.
 - Mehrdeutige Formen → Auswahlseite mit kurzer Angabe, zu welchem Lemma/welcher Form sie gehört.
 - Volltextindex und Titelindex aktivieren. Pflicht-Metadaten: Name, Title, Description,
-  LongDescription, Language (`fin,deu`), Creator („Wiktionary-Autor:innen; Sanasilta“),
+  LongDescription, Language (`fin,deu`), Creator („Wiktionary-Autor:innen; Saksasto“),
   Publisher, Date, License, Source, Tags, Illustration_48x48@1.
 - Seite „Über / Lizenz“ mit Quellen, Versionen (aus MANIFEST), Lizenz, Namensnennung; jede
   Eintragsseite verlinkt ihre Wiktionary-Quellseite(n).
-- Optional `sanasilta build --stardict` (Formen als Synonyme).
+- Optional `saksasto build --stardict` (Formen als Synonyme).
 
 ### Phase 6 – Automatische Prüfungen
-`sanasilta check` schreibt `reports/check_<datum>.md` und bricht bei Fehlern ab:
+`saksasto check` schreibt `reports/check_<datum>.md` und bricht bei Fehlern ab:
 - `zimcheck` ohne Fehler.
 - Alle Redirect-Ziele existieren; keine leeren Seiten; HTML wohlgeformt.
 - Abdeckung: Anteil Lemmata mit ≥ 1 deutscher Übersetzung (gesamt und für die häufigsten
@@ -298,7 +298,7 @@ vorhandene Dateien mit passendem Hash nicht erneut laden.
   `menin`→mennä, `olen`→olla, `kävin`→käydä, `kuusi` mehrdeutig, `voi` mehrdeutig,
   Registertags bei typischen Umgangswörtern wie `mutsi`, `kämppä`).
 - Größe, Bauzeit, Anzahl Seiten/Redirects. Vergleich mit dem vorigen Lauf (Regressionen markieren).
-- Gegenprobe fi.wiktionary: `sanasilta crosscheck-fiwikt` → `reports/fiwikt_crosscheck_<datum>.md`
+- Gegenprobe fi.wiktionary: `saksasto crosscheck-fiwikt` → `reports/fiwikt_crosscheck_<datum>.md`
   (500 Wörter; Hauptwegregel: DBnary, außer > 10 % Verlust oder Grundlage > 6 Monate alt).
 - Widersprüche Wikidata-Formen vs. Wiktionary-Formen; Kotus-Typ aus fi.wiktionary-Kopfvorlage vs.
   Kotus-Liste (nur Gegenprobe).
@@ -306,7 +306,7 @@ vorhandene Dateien mit passendem Hash nicht erneut laden.
   Übersetzung bekommen.
 
 ### Phase 7 – LLM-Nachkontrolle (durch dich, Claude Code)
-`sanasilta review-sample --n 300` erzeugt `reports/review_input_<datum>.jsonl`, geschichtet:
+`saksasto review-sample --n 300` erzeugt `reports/review_input_<datum>.jsonl`, geschichtet:
 100 häufige Lemmata, 75 Pivot-Übersetzungen nahe am Schwellenwert, 50 mehrdeutige Formen,
 75 Zufall, zusätzlich 50 Einträge nur aus fiwikt/wikidata. Dann **prüfst du selbst** jeden Eintrag nach diesem Raster und schreibst
 `reports/review_<datum>.md`:
@@ -327,9 +327,9 @@ Optional (nur wenn `ANTHROPIC_API_KEY` gesetzt ist und der Nutzer es in `config.
 
 ### Phase 8 – Release (Haltepunkt H3)
 Vollbau, alle Prüfungen grün, dann in `dist/`:
-- `sanasilta_fi-de_gpl_<JJJJ-MM>.zim` (mit Apertium, GPL-3.0)
-- `sanasilta_fi-de_ccbysa_<JJJJ-MM>.zim` (ohne Apertium, CC BY-SA 4.0)
-- `sanasilta_source_<JJJJ-MM>.tar.zst` (Corresponding Source für die GPL-Ausgabe)
+- `saksasto_fi-de_gpl_<JJJJ-MM>.zim` (mit Apertium, GPL-3.0)
+- `saksasto_fi-de_ccbysa_<JJJJ-MM>.zim` (ohne Apertium, CC BY-SA 4.0)
+- `saksasto_source_<JJJJ-MM>.tar.zst` (Corresponding Source für die GPL-Ausgabe)
 - ggf. StarDict-Archive (je Lizenzvariante), `SHA256SUMS`,
 - `RELEASE_NOTES.md` (Quellen + Versionen, Lizenz je Datei, Kennzahlen je Quelle aus dem
   Herkunftsbericht, Unterschied zwischen beiden Ausgaben, bekannte Grenzen). Dem Nutzer

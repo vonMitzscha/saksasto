@@ -1,7 +1,7 @@
 import pytest
 
-from sanasilta.config import enabled_sources, load_config
-from sanasilta.licensing import (
+from saksasto.config import enabled_sources, load_config
+from saksasto.licensing import (
     LicenseConflict,
     resolve_edition,
     attribution_texts,

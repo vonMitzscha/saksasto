@@ -3,8 +3,8 @@
 ## Phase 0 – Einrichten & Lizenzen: abgeschlossen (2026-12-13)
 - Projektstruktur, `pyproject.toml`, `config.yaml`, `.gitignore`, Git (`main`).
 - Lizenzen verifiziert → `docs/LICENSES.md`; kein H1-Problem.
-- Lizenzregeln + Namensnennungstexte in `config.yaml`; `src/sanasilta/licensing.py` + Tests (grün).
-- `uv run sanasilta license-info [--exclude-source apertium]` → GPL-3.0 bzw. CC-BY-SA-4.0.
+- Lizenzregeln + Namensnennungstexte in `config.yaml`; `src/saksasto/licensing.py` + Tests (grün).
+- `uv run saksasto license-info [--exclude-source apertium]` → GPL-3.0 bzw. CC-BY-SA-4.0.
 
 ## Kotus
 - Datei vom Nutzer abgelegt (2026-12-13): `data/raw/kotus/nykysuomensanalista2024.txt`,
@@ -21,7 +21,7 @@
 - Tags: Register + Gebrauchsangaben (transitiv, mit Partitiv …) auf Deutsch; `reports/unmapped_tags.md`.
 
 ## Phase 3 – Zusammenführen: abgeschlossen (2026-12-13)
-- `sanasilta merge`: direkte Paare + Pivot (72 896 englische Tabellen), Konfidenz aus Belegen
+- `saksasto merge`: direkte Paare + Pivot (72 896 englische Tabellen), Konfidenz aus Belegen
   (`translations.confidence`, neu berechenbar bei `--exclude-source`), Overrides, Kotus-Zuordnung.
 - 158 277 Paare, 56 005 angezeigt; 37 368 Lemmata mit Übersetzung (20,6 % aller Lemmata,
   Anteil an den häufigsten 5 000 folgt in Phase 6); 1 536 Lemmata erst durch fi.wiktionary.
@@ -34,6 +34,20 @@
 - SES: CC BY 4.0, aber kein erlaubter Massenzugang (Cloudflare) → Quelle aus, Parser fertig.
   Wartet auf Export/Freigabe durch Kotus.
 - Kielitoimiston sanakirja: nur Link (config `external_links.kielitoimisto`); URL-Format von Hand prüfen.
+
+## Offener Auftrag (Nutzer, 2026-12-13): Formenindex verbreitern – nach H2-Vorlage umsetzen
+1. Formquelle je Datensatz: `enwikt`, `compound_enwikt` (abgeleitet), `omorfi`/`voikko` (generiert);
+   Herkunft + `--exclude-source` wie bei allen Quellen.
+2. Komposita ohne Tabelle: letztes Glied (Wiktionary-Bestandteile, sonst längstes bekanntes Lemma am
+   Wortende mit Fugenprüfung) → Formen übernehmen, Vorderteil voranstellen; unsichere Zerlegungen zählen,
+   nicht verwenden.
+3. Generator (Omorfi GPL-3.0-only oder Voikko GPL-3.0-or-later) nach Installierbarkeit/Qualität wählen,
+   DECISIONS.md; nur Lemmata mit Wortart; Generatorformen nur GPL-Ausgabe (Lizenzregel, CC-BY-SA schließt
+   automatisch aus).
+4. Gegenprobe 2 000 Lemmata mit Tabelle → `reports/forms_crosscheck_<datum>.md`; Wiktionary gilt;
+   < 95 % Übereinstimmung → Generator nur für Kernformen.
+5. `forms.level` core (Standard) / all (nur wenn ZIM < 1 GB): Größe + Weiterleitungen für beide messen.
+6. Auswahlseiten bleiben; Herkunftsbericht: zusätzliche suchbare Formen je Formquelle (gesamt / nur GPL).
 
 ## Nächster Schritt
 - Phase 4: Formenindex (core), Stichprobe 3000, Render + ZIM-Bau (beide Ausgaben), drei Designvorschläge

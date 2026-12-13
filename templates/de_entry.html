@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="entry entry-de" lang="de">
+  <h1 class="headword">{{ term }}{% if gender %} <span class="gm gm-hw c-{{ {'m':'blue','f':'pink','n':'green'}.get(gender, 'gray') }}">{{ gender }}</span>{% endif %}</h1>
+  <p class="hw-lang">{{ ui.de_to_fi }}</p>
+  <section class="block block-tr">
+    <h2 class="block-title">{{ ui.finnish }}</h2>
+    <ul class="fi-list">
+      {% for i in items %}<li><a class="fi-item" href="{{ root }}{{ i.word|href }}"><b lang="fi">{{ i.word }}</b>{% if i.pivot %} <span class="badge badge-pivot" title="{{ pivot_label }}">EN</span>{% endif %}<span class="fi-meta">{{ i.pos_de }}{% if i.gloss %} · <span lang="en">{{ i.gloss|truncate(70) }}</span>{% endif %}</span></a></li>{% endfor %}
+    </ul>
+  </section>
+</article>
+{% endblock %}

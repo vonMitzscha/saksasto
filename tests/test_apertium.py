@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from sanasilta.db import connect
-from sanasilta.parse_apertium import parse_dix
+from saksasto.db import connect
+from saksasto.parse_apertium import parse_dix
 
 FIX = Path(__file__).parent / "fixtures" / "apertium_mini.dix"
 

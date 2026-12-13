@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="entry choice" lang="fi">
+  <h1 class="headword">{{ form }}</h1>
+  <p class="choice-intro" lang="de">{{ ui.choice_intro.format(form=form) }}</p>
+  <ul class="choice-list">
+    {% for c in choices %}<li><a href="{{ c.word|href }}" class="choice-item"><b>{{ c.word }}</b><span class="choice-desc" lang="de">{{ c.desc }}</span>{% if c.tr %}<span class="choice-tr" lang="de">{{ c.tr }}</span>{% endif %}</a></li>{% endfor %}
+  </ul>
+</article>
+{% endblock %}

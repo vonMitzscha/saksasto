@@ -1,0 +1,199 @@
+/* Saksasto base: shared structure. Variant files only set tokens and character. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--body-size)/1.5 var(--font-text);
+  padding:0 max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+main{max-width:44rem;margin:0 auto}
+.topbar{max-width:44rem;margin:0 auto;display:flex;align-items:baseline;gap:.5rem;padding:max(12px,env(safe-area-inset-top)) 0 .5rem}
+.brand{font:600 1rem/1.2 var(--font-ui);color:var(--fg)}
+.brand-sub{font:400 .8125rem/1.2 var(--font-ui);color:var(--fg-2)}
+.foot{max-width:44rem;margin:2rem auto 0;font:400 .8125rem/1.4 var(--font-ui);color:var(--fg-2)}
+.foot a{color:var(--fg-2)}
+.headword{font:var(--headword);letter-spacing:-.01em;margin:.25rem 0 .5rem;overflow-wrap:anywhere}
+.ktype{font:600 .5em/1 var(--font-ui);color:var(--fg-2);margin-left:.15em;vertical-align:super}
+.kgrad{margin-left:.1em;font-weight:500}
+.toggle-all{font:500 .875rem/1 var(--font-ui);color:var(--accent);background:none;border:0;padding:.6rem 0;min-height:44px;cursor:pointer}
+.block{margin:0 0 var(--gap)}
+.block-title{font:var(--title);margin:0 0 .5rem;color:var(--fg)}
+.block-sub{font-weight:400;color:var(--fg-2);font-size:.85em}
+details>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:.4rem;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid var(--fg-3);border-bottom:2px solid var(--fg-3);transform:rotate(-45deg);margin-left:auto;transition:transform .15s}
+details[open]>summary::after{transform:rotate(45deg)}
+details>summary.block-title{margin:0}
+.formteil{font:400 .9375rem/1.4 var(--font-ui);margin:0 0 var(--gap)}
+.ft-row{display:flex;gap:.75rem;padding:.15rem 0}
+.ft-label{color:var(--fg-2);min-width:5.5rem}
+.hnum{display:inline-block;min-width:1.3em;text-align:center;border-radius:1em;background:var(--fill);font-size:.8em}
+.tr-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .5rem}
+.tr{display:inline-flex;align-items:baseline;gap:.3rem;padding:.35rem .7rem;border-radius:var(--radius-s);background:var(--fill);min-height:36px}
+.tr-term{font:var(--tr-font)}
+.tr-gender{font:italic 400 .875rem/1 var(--font-text);color:var(--fg-2)}
+.tr-list-pivot .tr{background:transparent;border:1px dashed var(--sep)}
+.pivot-note{font:400 .8125rem/1.3 var(--font-ui);color:var(--fg-2);margin:.75rem 0 .35rem}
+.badge{font:600 .625rem/1 var(--font-ui);letter-spacing:.04em;padding:.2rem .3rem;border-radius:.25rem;border:1px solid var(--fg-3);color:var(--fg-2);vertical-align:middle}
+.empty{color:var(--fg-2);font:italic 400 .9375rem/1.4 var(--font-text)}
+.keyforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.25rem 1rem;margin:.25rem 0 0}
+.kf{display:flex;flex-direction:column;padding:.3rem 0;border-bottom:1px solid var(--sep)}
+.kf dt{font:400 .75rem/1.2 var(--font-ui);color:var(--fg-2)}
+.kf dd{margin:0;font:var(--form-font)}
+.senses{margin:0;padding-left:1.6rem}
+.sense{margin:0 0 .85rem;padding-left:.15rem}
+.sense::marker{font:600 .9375rem var(--font-ui);color:var(--fg-2)}
+.gloss{font:var(--gloss-font)}
+.lbl{display:inline-block;font:500 .6875rem/1.2 var(--font-ui);letter-spacing:.02em;padding:.15rem .35rem;margin-right:.35rem;border-radius:.25rem;vertical-align:.1em}
+.lbl-register{color:var(--reg-fg);background:var(--reg-bg)}
+.lbl-usage{color:var(--fg-2);border:1px solid var(--sep)}
+.sense-tr{margin:.2rem 0;font:var(--tr-small)}
+.sense-tr .tr-term{font:inherit;font-weight:600}
+.sense-tr .tr-pivot{font-weight:400;font-style:italic}
+.examples{list-style:none;margin:.35rem 0 0;padding:0}
+.ex{border-left:2px solid var(--sep);padding:.1rem 0 .1rem .7rem;margin:.3rem 0}
+.ex-fi{display:block;font:italic 400 1rem/1.45 var(--font-text)}
+.ex-tr{display:block;font:400 .875rem/1.4 var(--font-ui);color:var(--fg-2)}
+.more-ex>summary{font:500 .8125rem var(--font-ui);color:var(--accent);min-height:36px}
+.more-ex>summary::after{display:none}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.25rem 0 .75rem}
+.infl{border-collapse:collapse;min-width:100%;font:var(--form-font)}
+.infl caption{text-align:left;font:600 .8125rem/1.3 var(--font-ui);color:var(--fg-2);padding:.5rem 0 .25rem}
+.infl th,.infl td{text-align:left;padding:.4rem .75rem .4rem 0;border-bottom:1px solid var(--sep);white-space:nowrap;vertical-align:top}
+.infl thead th{font:600 .75rem/1.2 var(--font-ui);color:var(--fg-2)}
+.infl tbody th{font:400 .875rem/1.3 var(--font-ui);color:var(--fg-2)}
+.infl tr.grp-start>*{border-top:1px solid var(--fg-3)}
+.sub-title{font:600 .8125rem/1.3 var(--font-ui);color:var(--fg-2);margin:1rem 0 .25rem}
+.etym{font:400 .9375rem/1.55 var(--font-text);margin:.25rem 0}
+.src{font:400 .8125rem/1.5 var(--font-ui);color:var(--fg-2);margin:.2rem 0}
+.src-note{font:400 .75rem/1.4 var(--font-ui);color:var(--fg-2)}
+.notice{display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:baseline;font:400 .875rem/1.4 var(--font-ui);padding:.6rem .8rem;border-radius:var(--radius-s);background:var(--fill);margin:0 0 var(--gap)}
+.notice-title{color:var(--fg-2)}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 .8rem;border-radius:999px;background:var(--fill);color:var(--fg);font:500 .875rem/1 var(--font-ui);margin:0 .4rem .4rem 0}
+.homograph-nav{margin:0 0 var(--gap)}
+.homograph+.homograph{border-top:1px solid var(--sep);padding-top:var(--gap)}
+.choice-list{list-style:none;padding:0;margin:0}
+.choice-item{display:flex;flex-direction:column;padding:.75rem 0;border-bottom:1px solid var(--sep);min-height:44px;color:var(--fg)}
+.choice-desc{font:400 .875rem var(--font-ui);color:var(--fg-2)}
+.choice-tr{font:400 .9375rem var(--font-text)}
+.home-title{font:var(--headword);margin:.5rem 0 .25rem}
+.home-lead{font:400 1.0625rem/1.5 var(--font-text);color:var(--fg-2);margin:0 0 var(--gap)}
+.howto{padding-left:1.2rem;font:400 .9375rem/1.5 var(--font-text)}
+.wotd-link{display:flex;gap:.6rem;align-items:baseline;font:400 1.125rem/1.4 var(--font-text);color:var(--fg)}
+.wotd-link b{font:var(--tr-font);font-weight:600}
+/* segmented control (CSS only, radio based) */
+.seg{display:flex;flex-wrap:wrap;gap:0}
+.seg>input{position:absolute;opacity:0;pointer-events:none}
+.seg>label{flex:1 0 auto;text-align:center;font:500 .8125rem/1 var(--font-ui);padding:.55rem .6rem;min-height:36px;background:var(--fill);color:var(--fg);cursor:pointer;border-right:1px solid var(--bg)}
+.seg>input:checked+label{background:var(--seg-on);color:var(--seg-on-fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg>input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-2px}
+.seg-panel{display:none;width:100%;order:99}
+.seg>input:nth-of-type(1):checked~.seg-panel:nth-of-type(1),
+.seg>input:nth-of-type(2):checked~.seg-panel:nth-of-type(2),
+.seg>input:nth-of-type(3):checked~.seg-panel:nth-of-type(3),
+.seg>input:nth-of-type(4):checked~.seg-panel:nth-of-type(4),
+.seg>input:nth-of-type(5):checked~.seg-panel:nth-of-type(5),
+.seg>input:nth-of-type(6):checked~.seg-panel:nth-of-type(6),
+.seg>input:nth-of-type(7):checked~.seg-panel:nth-of-type(7),
+.seg>input:nth-of-type(8):checked~.seg-panel:nth-of-type(8),
+.seg>input:nth-of-type(9):checked~.seg-panel:nth-of-type(9){display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{details>summary::after,.toggle-all{display:none}}
+/* entry structure v2 (design A chosen) */
+.toc{display:flex;gap:.4rem;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 var(--gap);padding-bottom:2px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc .chip{flex:0 0 auto;margin:0;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:0}
+.tabs>input{position:absolute;opacity:0;pointer-events:none}
+.tabs>label{flex:1 1 0;min-width:7rem;display:flex;flex-direction:column;gap:.1rem;padding:.55rem .8rem;min-height:44px;cursor:pointer;background:var(--fill);color:var(--fg);font:400 .75rem/1.2 var(--font-ui);border-radius:var(--radius-s);margin:0 .4rem .6rem 0}
+.tabs>label b{font:600 1rem/1.25 var(--font-ui)}
+.tabs>label span{color:var(--fg-2)}
+.tabs>input:checked+label{background:var(--accent);color:#fff}
+.tabs>input:checked+label span{color:rgba(255,255,255,.8)}
+.tabs>input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.tab-panel{display:none;width:100%;order:99}
+.tabs>input:nth-of-type(1):checked~.tab-panel:nth-of-type(1),
+.tabs>input:nth-of-type(2):checked~.tab-panel:nth-of-type(2),
+.tabs>input:nth-of-type(3):checked~.tab-panel:nth-of-type(3),
+.tabs>input:nth-of-type(4):checked~.tab-panel:nth-of-type(4),
+.tabs>input:nth-of-type(5):checked~.tab-panel:nth-of-type(5),
+.tabs>input:nth-of-type(6):checked~.tab-panel:nth-of-type(6){display:block}
+a.tr{color:var(--fg);text-decoration:none}
+a.tr:hover .tr-term{text-decoration:underline}
+a.tr .tr-term{color:var(--accent)}
+.infl-type{font:400 .875rem/1.4 var(--font-ui);color:var(--fg-2);margin:0 0 .4rem}
+.all-forms>summary{font:500 .9375rem var(--font-ui);color:var(--accent);margin-top:.5rem}
+.all-forms>summary::after{border-color:var(--accent)}
+.hw-gender{font:italic 400 .5em var(--font-text);color:var(--fg-2)}
+.hw-lang{font:400 .875rem var(--font-ui);color:var(--fg-2);margin:-.25rem 0 var(--gap)}
+.fi-list{list-style:none;margin:0;padding:0}
+.fi-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .5rem;padding:.6rem 0;border-bottom:1px solid var(--sep);min-height:44px;color:var(--fg)}
+.fi-item b{font:600 1.0625rem var(--font-ui);color:var(--accent)}
+.fi-meta{flex-basis:100%;font:400 .8125rem/1.35 var(--font-ui);color:var(--fg-2)}
+.block{scroll-margin-top:1rem}
+
+/* A – „iOS-Gruppen“: grouped inset sections, SF system font, iOS blue, segmented controls */
+:root{
+  --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-text:var(--font-ui);
+  --bg:#f2f2f7;--card:#fff;--fg:#000;--fg-2:#6c6c70;--fg-3:#c7c7cc;--sep:#e5e5ea;--fill:#f2f2f7;
+  --accent:#007aff;--seg-on:#fff;--seg-on-fg:#000;--reg-fg:#a33a00;--reg-bg:#fff0e5;
+  --radius:12px;--radius-s:10px;--gap:1rem;--body-size:1.0625rem;
+  --headword:700 2.125rem/1.15 var(--font-ui);--title:600 1.0625rem/1.3 var(--font-ui);
+  --tr-font:600 1.0625rem/1.2 var(--font-ui);--tr-small:400 .9375rem/1.35 var(--font-ui);
+  --gloss-font:400 1rem/1.45 var(--font-ui);--form-font:400 1rem/1.35 var(--font-ui);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--card:#1c1c1e;--fg:#fff;--fg-2:#98989f;--fg-3:#48484a;--sep:#38383a;--fill:#2c2c2e;
+  --accent:#0a84ff;--seg-on:#636366;--seg-on-fg:#fff;--reg-fg:#ffb07a;--reg-bg:#3a2414;color-scheme:dark}}
+.formteil,.block{background:var(--card);border-radius:var(--radius);padding:.75rem 1rem}
+.block-src{background:transparent;padding:0 1rem}
+.block-title{text-transform:none}
+.formteil .ft-row+.ft-row{border-top:1px solid var(--sep);padding-top:.4rem;margin-top:.25rem}
+.tr{background:var(--fill)}
+.seg{background:var(--fill);border-radius:9px;padding:2px;margin:.25rem 0 .5rem}
+.seg>label{background:transparent;border:0;border-radius:7px}
+.notice{background:var(--card)}
+.chip{background:var(--card)}
+.homograph+.homograph{border-top:0}
+/* Apple HIG system colours (light / dark variants). --c = colour, chips use a tint of it
+   as background and a darkened variant as text for contrast in light mode. */
+:root{
+  --red:#ff3b30;--orange:#ff9500;--yellow:#ffcc00;--green:#34c759;--mint:#00c7be;--teal:#30b0c7;
+  --cyan:#32ade6;--blue:#007aff;--indigo:#5856d6;--purple:#af52de;--pink:#ff2d55;--brown:#a2845e;--gray:#8e8e93;
+  --tint:14%;--ink:62%;
+}
+@media (prefers-color-scheme:dark){:root{
+  --red:#ff453a;--orange:#ff9f0a;--yellow:#ffd60a;--green:#30d158;--mint:#63e6e2;--teal:#40cbe0;
+  --cyan:#64d2ff;--blue:#0a84ff;--indigo:#5e5ce6;--purple:#bf5af2;--pink:#ff375f;--brown:#ac8e68;--gray:#98989d;
+  --tint:24%;--ink:100%}}
+.c-red{--c:var(--red)}.c-orange{--c:var(--orange)}.c-yellow{--c:var(--yellow)}.c-green{--c:var(--green)}
+.c-mint{--c:var(--mint)}.c-teal{--c:var(--teal)}.c-cyan{--c:var(--cyan)}.c-blue{--c:var(--blue)}
+.c-indigo{--c:var(--indigo)}.c-purple{--c:var(--purple)}.c-pink{--c:var(--pink)}.c-brown{--c:var(--brown)}.c-gray{--c:var(--gray)}
+/* fallback for readers without color-mix(): neutral fill, coloured text */
+.chip[class*="c-"],.lbl[class*="c-"],.gm[class*="c-"],.badge[class*="c-"]{background:var(--fill);color:var(--c)}
+@supports (color:color-mix(in srgb,red 50%,blue)){
+  .chip[class*="c-"],.lbl[class*="c-"],.gm[class*="c-"],.badge[class*="c-"]{
+    background:color-mix(in srgb,var(--c) var(--tint),var(--card));
+    color:color-mix(in srgb,var(--c) var(--ink),var(--fg))}
+}
+.lbl-usage[class*="c-"]{background:transparent;border:1px solid var(--sep);color:var(--fg-2)}
+.badge[class*="c-"]{border:0}
+.tabs>input:checked+label span{color:rgba(255,255,255,.85)}
+
+/* grammatical marks (gender, case, number) */
+.gm{display:inline-block;font:600 .6875rem/1 var(--font-ui);padding:.2rem .35rem;border-radius:.3rem;margin-right:.25rem;letter-spacing:.01em}
+.gm-num{background:transparent;color:var(--fg-2);border:1px solid var(--sep);font-weight:500}
+.gm-hw{font-size:.4em;vertical-align:middle}
+.tr .gm{margin:0 0 0 .15rem}
+.kf dt{display:flex;gap:.1rem;align-items:center;margin-bottom:.15rem}
+.infl tbody th .gm{font-size:.75rem}
+.tabs>input:checked+label{background:var(--accent);color:#fff}
+.tr-list-pivot .tr{border:1px dashed var(--sep);background:transparent}
+
+/* number marks: outlined in their colour (cases are filled) */
+.gm-num[class*="c-"]{background:transparent;color:var(--c);border:1.5px solid var(--c)}
+@supports (color:color-mix(in srgb,red 50%,blue)){
+  .gm-num[class*="c-"]{background:transparent;color:color-mix(in srgb,var(--c) var(--ink),var(--fg));border-color:color-mix(in srgb,var(--c) 70%,var(--card))}}
+/* yellow needs darker text in light mode */
+@media (prefers-color-scheme:light){.gm.c-yellow,.lbl.c-yellow{--ink:45%}}

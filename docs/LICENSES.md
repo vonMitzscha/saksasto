@@ -94,7 +94,7 @@ Geprüft am 2026-12-13 auf den Originalseiten. Zitate gekürzt auf je einen Satz
   „Sanalista julkaistaan lisenssillä Creative Commons Nimeä 4.0 Kansainvälinen (CC BY 4.0).“
 - Download: <https://kaino.kotus.fi/lataa/nykysuomensanalista2024.txt>. Der Server verlangt eine
   Browserprüfung (Cloudflare); die Datei wird daher **manuell** nach
-  `data/raw/kotus/nykysuomensanalista2024.txt` gelegt, `sanasilta fetch` prüft und verzeichnet sie.
+  `data/raw/kotus/nykysuomensanalista2024.txt` gelegt, `saksasto fetch` prüft und verzeichnet sie.
 - Hinweis: CLAUDE.md erwartete XML; die aktuelle Ausgabe ist TXT (UTF-8). Wir verwenden die aktuelle.
 - FSF (<https://www.gnu.org/licenses/license-list.html#ccby>): CC BY 4.0 „is compatible with all versions
   of the GNU GPL“; CC BY 4.0 ist zudem mit BY-SA 4.0 kombinierbar.
@@ -110,12 +110,12 @@ Geprüft am 2026-12-13 auf den Originalseiten. Zitate gekürzt auf je einen Satz
 ## Lizenz der Ausgaben
 
 Die Ausgabelizenz wird automatisch aus den enthaltenen Quellen bestimmt
-(`src/sanasilta/licensing.py`, Regeln in `config.yaml` → `licenses`):
+(`src/saksasto/licensing.py`, Regeln in `config.yaml` → `licenses`):
 
 | Quellen | Ausgabelizenz | Dateiname |
 |---|---|---|
-| enwikt, dewikt, fiwikt, fiwikt_dump, wikidata, kotus, apertium | **GPL-3.0** | `sanasilta_fi-de_gpl_<JJJJ-MM>.zim` |
-| dieselben ohne apertium (`--exclude-source apertium`) | **CC BY-SA 4.0** | `sanasilta_fi-de_ccbysa_<JJJJ-MM>.zim` |
+| enwikt, dewikt, fiwikt, fiwikt_dump, wikidata, kotus, apertium | **GPL-3.0** | `saksasto_fi-de_gpl_<JJJJ-MM>.zim` |
+| dieselben ohne apertium (`--exclude-source apertium`) | **CC BY-SA 4.0** | `saksasto_fi-de_ccbysa_<JJJJ-MM>.zim` |
 
 `wikidata` (CC0) und die beiden fi.wiktionary-Wege (CC BY-SA 4.0) ändern an keiner Ausgabe etwas.
 
@@ -152,7 +152,7 @@ Stimmt der Rechteinhaber von Apertium einer Zusatzlizenz CC BY-SA 4.0 zu, genüg
 1. Lizenzseite + vollständiger Lizenztext (GPL-3.0 bzw. Verweis/Volltext CC BY-SA 4.0) in der ZIM-Datei;
    Metadatum `License`.
 2. Namensnennung aller Quellen mit Hinweis „verändert“ (Texte in `config.yaml` → `attribution`).
-3. Corresponding Source `dist/sanasilta_source_<JJJJ-MM>.tar.zst` für die GPL-Ausgabe.
+3. Corresponding Source `dist/saksasto_source_<JJJJ-MM>.tar.zst` für die GPL-Ausgabe.
 4. Jede Eintragsseite verlinkt ihre Wiktionary-Quellseite(n).
 
 ## Ausgeschlossen

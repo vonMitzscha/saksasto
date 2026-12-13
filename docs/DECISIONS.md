@@ -84,7 +84,7 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - **Entscheidung (Nutzer):** keine Inhalte, keine automatisierten Abrufe (auch nicht zur Prüfung oder
   LLM-Nachkontrolle). Je Eintragsseite ein Link „Kielitoimiston sanakirja (online)“ auf
   `https://www.kielitoimistonsanakirja.fi/#/<lemma>` (URL-kodiert), abschaltbar über
-  `external_links.kielitoimisto.enabled` (Standard an). Umsetzung: `src/sanasilta/external_links.py`.
+  `external_links.kielitoimisto.enabled` (Standard an). Umsetzung: `src/saksasto/external_links.py`.
 - **Offen:** URL-Format einmal von Hand im Browser prüfen. Hinweis: Eine (auskommentierte) Stelle in
   der SES-Artikelseite verwendet die Form `https://www.kielitoimistonsanakirja.fi/ostaa` ohne `#/` –
   bitte beide Formen im Browser testen; Änderung nur in `config.yaml`.
@@ -119,6 +119,39 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - **Umsetzung:** `external_links.ses` – zuerst handgepflegte Links aus `data/ses_links.yaml`, sonst eine
   URL-Vorlage, falls eine stabile Such-URL von Hand im Browser gefunden wird (`url_template`, derzeit leer).
   Parser und Quellen `ses`/`ses_ssa_de` bleiben vorbereitet und ausgeschaltet.
+
+## 2026-12-13 – H2: Design A („iOS-Gruppen“) mit Nutzerwünschen
+- **Wahl (Nutzer):** Variante A, Grundlage Apple Human Interface Guidelines (Systemschrift, große Titel,
+  gruppierte Abschnitte, Segmented Controls, 44-pt-Tippflächen, Hell/Dunkel). Vorbilder: DWDS (Gliederung),
+  Kielitoimiston sanakirja (Stammformen, Beispiele mit Linie), sanakirja.fi (Übersetzung zuerst) – nur als
+  Gestaltungsprinzipien (Screenshots vom Nutzer, DWDS-ZIM lokal); keine Inhalte/CSS übernommen, keine Abrufe.
+- **Umgesetzt nach Nutzerwunsch:**
+  - Reiter oben bei mehreren Wortarten, beschriftet mit Hauptübersetzung + Wortart (kuusi: „sechs“ | „Fichte, Tanne“).
+  - Inhaltsverzeichnis je Artikel (Chips); Sprung öffnet zugeklappte Abschnitte und wählt den Reiter (JS, ohne JS
+    funktionieren die Anker weiterhin).
+  - Keine Dopplungen: kein hochgestellter Kotus-Typ, kein Formteil-Block, keine Übersetzungen an den Bedeutungen.
+    Beugungstyp (+ Musterwort, Stufenwechsel) steht nur im Abschnitt Deklination/Konjugation; dort immer die
+    Stammformen, „Alle Formen“ klappt die vollständige Tabelle auf (Verben: Segmented Control je Tempus/Modus).
+  - Übersetzungen sind anklickbar → deutsche Stichwortseite (`de/<Wort>`) mit allen finnischen Entsprechungen.
+    Damit funktioniert auch die Titelsuche zweisprachig. Gleich geschriebene Titel bekommen „(deutsch)“.
+  - Farben: Apple-HIG-Systemfarben mit Hell-/Dunkelvarianten, semantisch: Stilangaben (umgangssprachlich orange,
+    Slang pink, veraltet braun, abwertend rot, gehoben indigo, mundartlich teal, fachsprachlich cyan, scherzhaft gelb …),
+    Abschnitte im Inhaltsverzeichnis, Wortarten in den Reitern, Übersetzungen blau, über Englisch lila (gestrichelt).
+    Getönte Flächen via `color-mix()`, Fallback ohne `color-mix()` vorhanden.
+  - Finnische Erklärungen (fi.wiktionary) als zuklappbarer Abschnitt „Selitys“ unter den englischen Bedeutungen.
+- **Farben grammatischer Marken (Nutzer):** Nominativ rot, Genitiv grün, Partitiv gelb, innere Lokalfälle
+  orange, äußere Lokalfälle gelb, Essiv mint, Translativ türkis, Instruktiv lila, Abessiv indigo, Komitativ
+  cyan, Akkusativ braun (ergänzt); Singular blau, Plural rot. Kasus gefüllt, Numerus umrandet, damit gleiche
+  Farben (rot, gelb) unterscheidbar bleiben. Reiter und Übersetzungs-Chips neutral (Korrektur des Nutzers:
+  „mehr Farben“ meinte die grammatischen Marken, nicht die Reiter). Genus: m blau, f pink, n grün.
+- **Name:** Die App heißt **saksasto** (Arbeitsname war „Sanasilta“) – Paket, Befehl, ZIM-Titel und Dateinamen umbenannt.
+- **Bediensprache:** durchgehend Deutsch (Texte zentral in `ui_strings.py`; „Erklärung (finnisch)“ statt
+  „Selitys“). Zweisprachige Oberfläche bewusst nicht: Zielgruppe sind Deutschsprachige; eine finnische
+  Oberfläche wäre später über `UI["fi"]` möglich.
+- **Reihenfolge der Abschnitte:** Deutsch → Bedeutungen → Selitys → Deklination/Konjugation → Herkunft → Quellen.
+- **Startseite:** Kurzanleitung, Wort des Tages (aus eingebetteter Liste, ohne JS fester Eintrag), Beispielwörter.
+- Varianten B und C bleiben als Dokumentation in `docs/design/` (nicht weiterentwickelt).
+- Screenshots: Playwright mit Brave (Chromium; der mitgelieferte Headless-Chromium stürzt unter macOS 27 ab).
 
 ## Offene Optionen (Nutzerentscheidung)
 - **SES (Suomen etymologinen sanakirja):** Lizenz CC BY 4.0 geklärt; wartet auf einen erlaubten

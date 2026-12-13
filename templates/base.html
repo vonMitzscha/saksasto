@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ lang|default('de') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{{ title }}</title>
+{% if sources %}<meta name="saksasto:sources" content="{{ sources|join(',') }}">{% endif %}
+<link rel="stylesheet" href="{{ root }}-/style.css">
+</head>
+<body class="d-{{ design }}" data-expand="{{ ui.expand_all }}" data-collapse="{{ ui.collapse_all }}">
+<header class="topbar">
+  <a class="brand" href="{{ root }}index{{ link_suffix }}">{{ ui.brand }}</a>
+  <span class="brand-sub">{{ ui.brand_sub }}</span>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <a href="{{ root }}info/lizenz{{ link_suffix }}">{{ ui.about }}</a>
+</footer>
+<script src="{{ root }}-/app.js" defer></script>
+</body>
+</html>
