@@ -41,20 +41,17 @@ def export_db(out: Path, level: str = "core") -> dict:
     return counts
 
 
-def git_files() -> list[str]:
-    r = subprocess.run(["git", "ls-files"], cwd=PROJECT_ROOT, capture_output=True, text=True, check=True)
-    return [f for f in r.stdout.splitlines() if f and not f.startswith("docs/design/")]
-
-
-def source_package(stamp: str) -> tuple[Path, dict]:
+def source_package(stamp: str, commit: str) -> tuple[Path, dict]:
+    """Code exactly at the build commit (git archive) + database export."""
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     db = TMP_DIR / f"saksasto_db_{stamp}.sqlite"
     counts = export_db(db)
     tar_path = TMP_DIR / f"saksasto_source_{stamp}.tar"
-    with tarfile.open(tar_path, "w") as t:
-        for f in git_files():
-            t.add(PROJECT_ROOT / f, arcname=f"saksasto_source_{stamp}/{f}")
-        t.add(db, arcname=f"saksasto_source_{stamp}/data/saksasto_db_{stamp}.sqlite")
+    prefix = f"saksasto_source_{stamp}/"
+    subprocess.run(["git", "archive", "--format=tar", f"--prefix={prefix}", "-o", str(tar_path), commit],
+                   cwd=PROJECT_ROOT, check=True)
+    with tarfile.open(tar_path, "a") as t:
+        t.add(db, arcname=f"{prefix}data/saksasto_db_{stamp}.sqlite")
     out = DIST_DIR / f"saksasto_source_{stamp}.tar.zst"
     subprocess.run(["zstd", "-19", "-T0", "-f", "-q", str(tar_path), "-o", str(out)], check=True)
     tar_path.unlink()

@@ -387,7 +387,7 @@ def release(tag: Annotated[Optional[str], typer.Option("--tag")] = None) -> None
         raise typer.Exit(1)
     commit = commits.pop()
     tag = tag or f"v{date.today():%Y.%m}"
-    src, counts = source_package(stamp)
+    src, counts = source_package(stamp, commit)
     files = zims + [src]
     notes = release_notes(cfg, commit, tag, files, counts)
     sums = sha256sums(files + [notes])
