@@ -364,6 +364,37 @@ def review_sample(n: Annotated[int, typer.Option("--n")] = 300, seed: Annotated[
     console.print(f"review sample -> {path}")
 
 
+@app.command()
+def release(tag: Annotated[Optional[str], typer.Option("--tag")] = None) -> None:
+    """Phase 8: source package, SHA256SUMS, RELEASE_NOTES.md and git tag for the built ZIM files."""
+    import json as _json
+    import subprocess
+    from datetime import date
+
+    from .paths import DIST_DIR, PROJECT_ROOT, REPORTS_DIR
+    from .release import release_notes, sha256sums, source_package
+
+    cfg = load_config()
+    stamp = f"{date.today():%Y-%m}"
+    zims = sorted(p for p in DIST_DIR.glob(f"saksasto_fi-de_*_{stamp}.zim"))
+    if len(zims) != 2:
+        console.print(f"[red]expected 2 ZIM files for {stamp}, found {[z.name for z in zims]}[/red]")
+        raise typer.Exit(1)
+    builds = _json.loads((REPORTS_DIR / "build_stats.json").read_text())
+    commits = {builds.get(z.name, {}).get("commit") for z in zims}
+    if len(commits) != 1 or None in commits:
+        console.print(f"[red]ZIM files were built from different/unknown commits: {commits}[/red]")
+        raise typer.Exit(1)
+    commit = commits.pop()
+    tag = tag or f"v{date.today():%Y.%m}"
+    src, counts = source_package(stamp)
+    files = zims + [src]
+    notes = release_notes(cfg, commit, tag, files, counts)
+    sums = sha256sums(files + [notes])
+    subprocess.run(["git", "tag", "-a", tag, commit, "-m", f"Saksasto release {tag}"], cwd=PROJECT_ROOT, check=True)
+    console.print(f"release {tag} @ {commit}: {[f.name for f in files]} + {notes.name}, {sums.name}")
+
+
 @app.command("all")
 def all_(exclude_source: ExcludeOpt = None, sample: SampleOpt = None) -> None:
     """fetch -> parse -> merge -> render -> build -> check"""

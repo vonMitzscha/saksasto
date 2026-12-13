@@ -136,5 +136,40 @@
       "only_from_wikidata": 915
     },
     "file": "saksasto_fi-de_ccbysa_2026-12.zim"
+  },
+  "saksasto_fi-de_gpl_2026-12_formsall.zim": {
+    "entries": 177920,
+    "choices": 163807,
+    "redirects": 24872865,
+    "german_pages": 40411,
+    "seconds": 570.3,
+    "size_bytes": 1160326888,
+    "license": "GPL-3.0",
+    "sources": [
+      "apertium",
+      "compound_enwikt",
+      "dewikt",
+      "enwikt",
+      "fiwikt",
+      "fiwikt_dump",
+      "kotus",
+      "omorfi",
+      "wikidata"
+    ],
+    "auto_excluded": [],
+    "form_index": {
+      "forms_enwikt_rows": 29338769,
+      "form_unique": 24872865,
+      "headword_unique": 154662,
+      "form_ambiguous": 163807,
+      "headword_ambiguous": 12353,
+      "redirects": 24872865,
+      "choice_pages": 163807,
+      "only_from_compound_enwikt": 15103,
+      "only_from_enwikt": 24995840,
+      "only_from_omorfi": 2654,
+      "only_from_wikidata": 541
+    },
+    "file": "saksasto_fi-de_gpl_2026-12_formsall.zim"
   }
 }

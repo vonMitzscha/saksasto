@@ -97,6 +97,7 @@ def build(site: Site, cfg: dict[str, Any], out: Path) -> dict:
     stats["seconds"] = round(time.time() - t0, 1)
     stats["size_bytes"] = out.stat().st_size
     stats["license"] = lic
+    stats["commit"] = commit
     stats["sources"] = sorted(site.enabled)
     stats["auto_excluded"] = site.edition.auto_excluded
     return stats
