@@ -1,0 +1,16 @@
+# Senses of Finnish entries: number, Finnish definition (may contain register in parentheses).
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX dbnary:  <http://kaiko.getalp.org/dbnary#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX lexvo:   <http://lexvo.org/id/iso639-3/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?entry ?sense ?senseNumber ?definition
+WHERE {
+  ?entry a ontolex:LexicalEntry ;
+         dcterms:language lexvo:fin ;
+         ontolex:sense ?sense .
+  OPTIONAL { ?sense dbnary:senseNumber ?senseNumber }
+  OPTIONAL { ?sense skos:definition/rdf:value ?definition }
+}

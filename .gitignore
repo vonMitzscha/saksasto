@@ -19,3 +19,8 @@ dist/
 reports/*.jsonl
 
 .DS_Store
+
+# logs
+reports/*_log.txt
+!data/ses_links.yaml
+!data/overrides.yaml

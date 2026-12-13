@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+
+<!-- Tämän pitäisi auttaa sivua skaalautumaan paremmin puhelimissa -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ostaa - Suomen etymologinen sanakirja</title>
+
+<!-- faviconit ja muut kuvakkeet / 19.10.2022 OL -->
+<link rel="icon" type="image/png" href="./pub/img/favicons/favicon-32x32.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="./pub/img/favicons/favicon-16x16.png" sizes="16x16" />
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="./pub/img/favicons/apple-touch-icon.png" />
+<link href="./pub/img/favicons/safari-pinned-tab.svg" rel="mask-icon" color="#5bbad5" />
+<meta name="theme-color" content="#ffffff" />
+<link href="./pub/img/favicons/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+
+<!-- Metatiedot -->
+<meta name="description" content="ostaa - Suomen etymologinen sanakirja">
+<!-- Open Graph -->
+<meta property="og:title" content="ostaa - Suomen etymologinen sanakirja" />
+<meta property="og:description" content="ostaa - Suomen etymologinen sanakirja"/>
+<meta property="og:url" content="https://kaino.kotus.fi/ses/?p=qs-article&etym_id=ETYM_d24de3ddf9b4b58a89545ce702ce88d2&list_id=1&keyword=ostaa&word=ostaa" />
+<meta property="og:image" content="./pub/img/ses-jakokuva.png" />
+<meta property="og:site_name" content="ostaa - Suomen etymologinen sanakirja" />
+
+<!-- Tyylisivut -->
+<!-- YHTEISET -->
+<link rel="stylesheet" type="text/css" media="all" href="/css/GoogleFonts.css" />
+<link rel="stylesheet" type="text/css" media="all" href="/css/style.css?cache=no" />
+<!-- SANAKIRJAKOHTAISET -->
+<link rel="stylesheet" type="text/css" media="all" href="pub/css/dict_style.css?cache=no" />
+<link rel="stylesheet" type="text/css" media="all" href="pub/css/article.css?cache=no" />
+<link rel="stylesheet" type="text/css" media="all" href="pub/css/sses.css?cache=no" />
+<!-- Tulostus -->
+<link rel="stylesheet" type="text/css" media="print" href="/css/print.css" />
+
+
+<!-- Javascript -->
+<!-- YHTEISET -->
+<script type="text/javascript" src="/js/julkaisumalli.js"></script>
+
+<script type="text/javascript" src="pub/js/leftbar.js"></script>
+
+<!-- Google Analytics script / 24.10.2016 OL -->
+<script>
+  
+  /* Matomo tracking code */
+  var _paq = window._paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(["setDomains", ["*.kaino.kotus.fi","*.kotus.fi"]]);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+  		var u="https://kotus.matomo.cloud/";
+  		_paq.push(['setTrackerUrl', u+'matomo.php']);
+  		_paq.push(['setSiteId', '2']);
+  		var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+  		g.async=true; g.src='//cdn.matomo.cloud/kotus.matomo.cloud/matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+
+</script>
+
+
+</head>
+
+<body>
+
+
+<nav class="hyppylinkki"><a href="#alkuun">Suoraan sisältöön</a></nav>
+<!-- Yläpalkki -->
+<header class="ylapalkki">
+
+<nav class="kielinavigointi" aria-label="kielivalinta">
+<!-- Kielivalinnat, jos on 
+-->
+</nav>
+
+<!-- Suurennuslasi- ja sämpylävalikot -->
+<div class="valikot">
+
+<!-- UUSI hakusivu = tarkennetun haun lomake + sivupalkki / 9.6.2020 OL -->
+<!-- Tekstilliset navinappulat / 24.11.2020 OL -->
+<nav class="navigointi" aria-label="haku">
+<a href="./?p=advsearchform" class="tekstimenubutton"><img src="/img/suurennuslasi.svg" alt=""/>&#160;Haku</a>
+</nav>
+
+<nav class="navigointi" aria-label="valikko">
+<button id="paanavi_open" class="tekstimenubutton"><img src="/img/sampyla.svg" alt=""/>&#160;Valikko</button>
+<div id="paanavi" class="navivalikko">
+<button id="paanavi_close" name="navilistan_sulku" class="tekstimenubutton">
+<img src="/img/rasti_valkoinen.svg" alt=""/>&#160;Sulje</button>
+<ul>
+<li><a href="./?p=main">Etusivu</a></li>
+<li><a href="./?p=help">Hakuohjeet</a></li>
+<li><a href="./?p=help&sp=2">Lukuohjeet</a></li>
+<li><a href="./?p=abbreviations">Lyhenteet</a></li>
+<li><a href="./?p=references">Lähteet</a></li>
+<li><a href="./?p=background">Taustatietoa</a></li>
+<li><a onclick="return closeThisToo('paanavi')"
+                href="https://kotus.fi/palaute-suomen-etymologisesta-sanakirjasta/" target="_blank"
+                aria-label="Palaute, avautuu uuteen ikkunaan">Palaute</a>
+</li>
+</ul>
+</div>
+</nav>
+
+</div>
+
+</header>
+<div class="palstat">
+<aside class="sivupalkki hakulista">
+
+<header class="logo">
+	<a href="./?p=main">
+		<img src="/img/logot/etym-logo.png" alt="Suomen etymologinen sanakirja" width="285" height="124" />
+	</a>
+	<div class="nimeke1">Suomen etymologinen sanakirja</div>
+</header>
+
+<!-- Hakuruutu aina näkyvissä / 2.6.2020 OL -->
+<form autocomplete="off" class="hakuruutu" action="./?p=searchresults" method="post">
+<div class="hakuehdotus" aria-live="polite">
+<input type="text" name="keyword"  
+placeholder="Kirjoita hakusana" id="hakuinput" /><button type="reset" aria-label="Tyhjennä">&nbsp;</button><button type="submit" aria-label="Hae">&nbsp;</button>
+</div>
+</form>
+
+<!-- 2.6.2020 OL -->
+<details id="hakutuloslista">
+    <!-- Siirretty hakuinfon sisältö summaryyn / 12.6.2020 OL -->
+    <summary>
+        Hakutulokset (1 kpl): ostaa     </summary>
+	<div class="hakuosa">
+
+		<!-- uusi listatoteutus / 7.7.2020 OL-->
+		<div class="hakemisto" id="hlista" 
+			onscroll="skrollaa(this, 
+			'ostaa', 
+			false, 
+			'1')" 
+			style=""></div>
+
+	</div>
+</details>
+
+
+<!-- Päivitetään hakusanalistan kohta nykyisellä artikkelilla / 19.7.2019 OL -->
+<script type="text/javascript">
+
+	// uusi listatoteutus / 7.7.2020 OL
+	haeHakusanatListaan(1, "ostaa", false);
+
+	// Lisätään details-elementille kuuntelija, joka tuhoaa itsensä ensimmäisen käytön jälkeen (kai?)
+	document.getElementById("hakutuloslista").addEventListener('toggle', detailsUpdate);
+</script>
+
+</aside>
+
+<main id="alkuun">
+
+<article>
+
+	<div class="hakusanantiedot">
+		<h1 class="hakusana">ostaa</h1>
+<!--
+		<span>&nbsp;<a 
+			target="_blank" title="Kielitoimiston sanakirja" class="KS" 
+			href="https://www.kielitoimistonsanakirja.fi/ostaa">KS</a>
+	    </span>
+-->
+	</div>
+	<hr class="display-para">
+
+	<div class="selite">
+		hankkia jotakin suorittamalla siitä maksu	</div>
+	<p>&nbsp;</p>
+
+	<!-- Etymologinen täydennysosa -->
+	
+	<!-- SSA:n artikkeli(t) ja niiden kommentit -->
+			<details open>
+			<summary>Suomen sanojen alkuperä</summary>
+			<div style="margin-top:1rem; margin-bottom:2rem; margin-left: 1rem;">
+			<div class="entry"><div class="kappale"><span class="hakusanalohko"><span class="hakusana" id="SSA_ostaa/ostaa">ostaa</span> <span class="wordinfo"> (<span class="attestation"><span class="lahde" title="Mikael Agricola (n. 1510–1557)">Agr</span></span>; <span class="levikki">yl.</span>)</span>  <span class="selite" lang="de">’kaufen’</span></span>, <span class="derivationblock"><span class="derivation" id="SSA_ostaa%2Fosto">osto</span>, <span class="derivation" id="SSA_ostaa%2Fostos">ostos</span>, <span class="derivation" id="SSA_ostaa%2Fostella">ostella</span></span>
+ <span class="cognateblock"><span class="kommentti">~</span> 
+<span class="cognate"><span class="kieli" title="inkeroinen">ink</span> <span class="sanantiedot"><span class="sana">ostā</span></span>, <span class="sanantiedot"><span class="sana">osto</span></span>, <span class="sanantiedot"><span class="sana">ossos</span>  <span class="selite" lang="">’ostos’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="karjala(n kieli)">ka</span> <span class="sanantiedot"><span class="sana">ostoa</span>  <span class="selite" lang="">’ostaa’</span></span>, <span class="sanantiedot"><span class="sana">osto</span></span>, <span class="sanantiedot"><span class="sana">ossos</span></span>, <span class="sanantiedot"><span class="sana">ossella</span>  <span class="selite" lang="">’ostella’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="lyydi">ly</span> <span class="sanantiedot"><span class="sana">ostada</span>  <span class="selite" lang="">’ostaa’</span></span>, <span class="sanantiedot"><span class="sana">ostelda</span>  <span class="selite" lang="">’ostaa, ostella’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="vepsä">ve</span> <span class="sanantiedot"><span class="sana">ostta</span>  <span class="selite" lang="">’ostaa’</span></span>, <span class="sanantiedot"><span class="sana">ostōda</span> <span class="note"> (prs. <span class="sana">ostle̮n</span>)</span>  <span class="selite" lang="">’ostella’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="vatja">va</span> <span class="sanantiedot"><span class="sana">e̮ssā</span>  <span class="selite" lang="">’ostaa’</span></span>, <span class="sanantiedot"><span class="sana">e̮sso</span>  <span class="selite" lang="">’osto(s)’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="viro">vi</span> <span class="sanantiedot"><span class="sana">osta</span>  <span class="selite" lang="">’ostaa’</span></span>, <span class="sanantiedot"><span class="sana">ost</span> <span class="note"> (g. <span class="sana">‑u</span>)</span>  <span class="selite" lang="">’osto(s)’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="liivi">li</span> <span class="sanantiedot"><span class="sana">vostə</span>  <span class="selite" lang="">’ostaa’</span></span></span>
+</span>
+</div><div class="kappale"><span class="cognateblock"><span class="kommentti">=</span> 
+<span class="cognate"><span class="kieli" title="saame (lappi)">lp</span> <span class="sanantiedot"><span class="sana">oasˈtet</span>  <span class="selite">id.</span></span><span class="note">, ellei tämä &lt; <span class="kieli" title="itämerensuomi, -suomalainen">ims</span></span>;</span> 
+ | <span class="cognate">tämän <span class="kieli" title="itämerensuomi, -suomalainen">ims</span>(-<span class="kieli" title="saame (lappi)">lp</span>?) johdoksen kantavartaloa *<span class="sana">(v)osa-</span> edustavat <span class="kieli" title="luulajansaame (luulajanlappi)">lp</span><span class="alue" title="luulajansaame (luulajanlappi)">Lu</span> <span class="sanantiedot"><span class="sana">å̄sēs</span> <span class="note"> (<span class="alue" title="eteläsaame (etelälappi)">E</span> <span class="alue" title="piitimensaame (piitimenlappi)">Pi</span>)</span>  <span class="selite" lang="">’(kauppa)tavara; (Lu myös:) kauppa, kaupankäynti’</span></span>, <span class="sanantiedot"><span class="sana">å̄sēstit</span> <span class="note"> (<span class="alue" title="eteläsaame (etelälappi)">E</span> <span class="alue" title="piitimensaame (piitimenlappi)">Pi</span>)</span>  <span class="selite" lang="">’käydä kauppaa’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="mari (tšeremissi)">tšer</span> <span class="sanantiedot"><span class="sana">uža</span>  <span class="selite" lang="">’hinta’</span></span>, <span class="alue" title="länsimari (länsitšeremissi)">L</span> <span class="sanantiedot"><span class="sana">wə̑žalem</span></span>, <span class="alue" title="itämari (itätšeremissi)">I</span> <span class="sanantiedot"><span class="sana">užalem</span>  <span class="selite" lang="">’myydä’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="udmurtti (votjakki)">votj</span> <span class="sanantiedot"><span class="sana">vuz</span>  <span class="selite" lang="">’tavara; kauppa’</span></span>, <span class="sanantiedot"><span class="sana">vuzàni̮</span>  <span class="selite" lang="">’myydä’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="komi (syrjääni)">syrj</span> <span class="sanantiedot"><span class="sana">vuze̮s</span>  <span class="selite" lang="">’myytävä tavara; kaupankäynti’</span></span>, <span class="sanantiedot"><span class="sana">vuzalni̮</span>  <span class="selite" lang="">’myydä’</span></span></span>
+ | <span class="cognate"><span class="kieli" title="etelämansi (etelävoguli)">vog</span><span class="alue" title="etelämansi (etelävoguli)">E</span> <span class="sanantiedot"><span class="sana">wɛ̮tā</span></span>, <span class="alue" title="itämansi (itävoguli)">I</span> <span class="sanantiedot"><span class="sana">wē̮tə-kum</span></span>, <span class="alue" title="länsimansi (länsivoguli)">L</span> <span class="sanantiedot"><span class="sana">wāta-kum</span></span>, <span class="alue" title="pohjoismansi (pohjoisvoguli)">P</span> <span class="sanantiedot"><span class="sana">wāta-χum</span>  <span class="selite" lang="">’kauppias’</span> <span class="note"> (<span class="sana">kum</span>, <span class="sana">χum</span>  <span class="selite" lang="">’mies’</span>)</span></span>, <span class="alue" title="etelämansi (etelävoguli)">E</span> <span class="sanantiedot"><span class="sana">wɛ̮tāl-</span></span>, <span class="alue" title="itämansi (itävoguli)">I</span> <span class="sanantiedot"><span class="sana">wē̮təl-</span></span>, <span class="alue" title="länsimansi (länsivoguli)">L</span> <span class="sanantiedot"><span class="sana">wātəl-</span></span>, <span class="alue" title="pohjoismansi (pohjoisvoguli)">P</span> <span class="sanantiedot"><span class="sana">wātal-</span>  <span class="selite" lang="">’käydä kauppaa’</span></span></span>
+</span>
+</div><div class="kappale"><span class="etymologyblock"><span class="etym_loan">ilm. &lt; <span class="kieli" title="indoeurooppalainen">ieur</span> *<span class="sana">u̯os-</span> ~ *<span class="sana">u̯es-</span>  <span class="selite" lang="">’ostaa’</span>, vrt. <span class="kieli" title="heetti">heet</span> <span class="sana">waš</span>  <span class="selite" lang="">’ostaa’</span>, <span class="kieli" title="muinaisintia">m-int</span> <span class="sana">vasná-m</span>  <span class="selite" lang="">’kauppahinta, arvo’</span>.</span></span></div><details class="kirjallisuusluettelo"><summary>Kirjallisuusluettelo</summary><ul class="referencelist">
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_Lindahl__Öhrling_1780_LL"><span class="dc_creator">Lindahl &amp; Öhrling</span> <span class="dc_date">1780</span></a></span> <span class="dc_title">LL</span> <span class="SRC_LocationWithinHost">579–80</span><span class="note"> (sm ~ lpR <span class="korostus">åstet</span>)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_Ganander_1786/1787_NFL"><span class="dc_creator">Ganander</span> <span class="dc_date">1787</span></a></span> <span class="dc_title">NFL</span> <span class="SRC_LocationWithinHost">2 298</span><span class="note"> (+ vi)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_SbAW"><span class="dc_creator">Boller</span> <span class="dc_date">1853</span></a></span> <span class="dc_title">SbAW</span> <span class="SRC_LocationWithinHost">10 301</span><span class="note"> (+ syrj)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_Ahlqvist_1856_WotGr"><span class="dc_creator">Ahlqvist</span> <span class="dc_date">1856</span></a></span> <span class="dc_title">WotGr</span> <span class="SRC_LocationWithinHost">141</span><span class="note"> (+ va)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_NyK"><span class="dc_creator">Budenz</span> <span class="dc_date">1867</span></a></span> <span class="dc_title">NyK</span> <span class="SRC_LocationWithinHost">6 475</span><span class="note"> (+ li)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_NyK"><span class="dc_creator">Budenz</span> <span class="dc_date">1886–87</span></a></span> <span class="dc_title">NyK</span> <span class="SRC_LocationWithinHost">20 294</span><span class="note"> (+ ka)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_SUST"><span class="dc_creator">Wiklund</span> <span class="dc_date">1896</span></a></span> <span class="dc_title">SUST</span> <span class="SRC_LocationWithinHost">10 67</span><span class="note"> (lp)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_TS"><span class="dc_creator">Setälä</span> <span class="dc_date">1917</span></a></span> <span class="dc_title">TS</span> <span class="SRC_LocationWithinHost">9 302</span><span class="note"> (? &lt; ieur kantak. *<span class="korostus">u̯osno-</span>)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_UJ"><span class="dc_creator">Setälä</span> <span class="dc_date">1927</span></a></span> <span class="dc_title">UJ</span> <span class="SRC_LocationWithinHost">7 182–83</span><span class="note"> (+ lp <span class="korostus">oases</span>, ve tšer votj vog; sgr *<span class="korostus">u̯os(a)</span> &lt; esiarj t. ieur kantak.)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_IF"><span class="dc_creator">Jacobsohn</span> <span class="dc_date">1927</span></a></span> <span class="dc_title">IF</span> <span class="SRC_LocationWithinHost">46 336–37</span><span class="note"> (&lt; k-ir)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_Fenno-Ugrica"><span class="dc_creator">Mark</span> <span class="dc_date">1936</span></a></span> <span class="dc_title">Fenno-Ugrica</span> <span class="SRC_LocationWithinHost">5 5–6</span><span class="note"> (sgr; ? ~ <span class="korostus">osa</span>)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_FUF"><span class="dc_creator">E. Itkonen</span> <span class="dc_date">1953–54</span></a></span> <span class="dc_title">FUF</span> <span class="SRC_LocationWithinHost">31 162</span><span class="note"> (~ lp <span class="korostus">oasˈtet</span>, <span class="korostus">oases</span>, tšer votj syrj)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_FUV"><span class="dc_creator">FUV</span> <span class="dc_date">1955</span></a></span> <span class="SRC_LocationWithinHost">104</span><span class="note"> (? sm, lpLu <span class="korostus">oases</span>, ? tšer votj syrj vog)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_FUFA"><span class="dc_creator">Joki</span> <span class="dc_date">1956</span></a></span> <span class="dc_title">FUFA</span> <span class="SRC_LocationWithinHost">32 52</span><span class="note"> (sm tähän)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_SKES"><span class="dc_creator">SKES</span> <span class="dc_date">1958</span></a></span> <span class="SRC_LocationWithinHost">441</span><span class="note"> (+ ly; lp <span class="korostus">oasˈtet</span> ? &lt; ims; sgr)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_JuhlakHakulinen"><span class="dc_creator">Joki</span> <span class="dc_date">1959</span></a></span> <span class="dc_title">JuhlakHakulinen</span> <span class="SRC_LocationWithinHost">54</span><span class="note"> (&lt; ieur)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_SUST"><span class="dc_creator">Joki</span> <span class="dc_date">1973</span></a></span> <span class="dc_title">SUST</span> <span class="SRC_LocationWithinHost">151 298–99</span><span class="note"> (&lt; varh.-arj t. ieur)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_SbÖAW"><span class="dc_creator">Rédei</span> <span class="dc_date">1986</span></a></span> <span class="dc_title">SbÖAW</span> <span class="SRC_LocationWithinHost">468 48</span><span class="note"> (? lp <span class="korostus">oasˈte-</span>; &lt; esiarj t. varh.-k-arj)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_Häkkinen_1987_ES"><span class="dc_creator">Häkkinen</span> <span class="dc_date">1987</span></a></span> <span class="dc_title">ES</span> <span class="SRC_LocationWithinHost">219</span><span class="note"> (ilm. &lt; arj t. ieur)</span></li>
+<li class="reference"><span class="sses_sourceref" title="(Linkki kirjallisuusluetteloon)"><a class="sses_link" href="./?p=references#SSA_bib_UEW"><span class="dc_creator">UEW</span> <span class="dc_date">1988</span></a></span> <span class="SRC_LocationWithinHost">585</span><span class="note"> (? &lt; ieur)</span></li>
+</ul></details></div><div class="lahdeviite">SSA 1992–2000</div>			</div>
+		</details>
+	
+	<!-- Slangisanakirjan artikkeli -->
+	
+	<!-- UKK-linkki -->
+	
+
+<div class="jaalinkit">
+	<span aria-hidden="true">Linkki artikkeliin:</span>
+	<a href="./?p=article&amp;etym_id=ETYM_d24de3ddf9b4b58a89545ce702ce88d2&amp;word=ostaa" target="_blank" 
+	title="Artikkeli avautuu uuteen ikkunaan"
+	aria-label="Artikkeli avautuu uuteen ikkunaan">
+	<img alt="" src="/img/link.svg"></a>
+</div>
+
+</article>
+
+</main></div>
+<!-- KIVIJALKA -->
+
+<footer class="kivijalka">
+
+<div>
+<img src="/img/kotus-suomi-valkoinen.png" alt="Kotimaisten kielten keskus" width="285" height="50" />
+<p>
+© Kotimaisten kielten keskus (<a target="_blank" href="https://kotus.fi/" 
+aria-label="https://kotus.fi/ avautuu uuteen ikkunaan">kotus.fi</a>)<br />
+Kotimaisten kielten keskus on osa Opetushallitusta.<br />
+Opetushallitus (<a target="_blank" href="https://oph.fi/fi" 
+aria-label="https://oph.fi/fi avautuu uuteen ikkunaan">oph.fi</a>)
+</p>
+<p>
+<a target="_blank" href="/tietoja/evasteet.html" 
+ title="Evästekäytäntö avautuu uuteen ikkunaan" 
+ aria-label="Evästekäytäntö avautuu uuteen ikkunaan">Evästekäytäntö</a><br />
+<a target="_blank" href="/tietoja/saavutettavuus.html" 
+ title="Saavutettavuusseloste avautuu uuteen ikkunaan"
+ aria-label="Saavutettavuusseloste avautuu uuteen ikkunaan">Saavutettavuusseloste</a><br />
+</p>
+</div>
+
+<div>
+<p><strong>Bibliografiatiedot</strong><br />
+Kotimaisten kielten keskuksen verkkojulkaisuja 72.<br />
+URN:NBN:fi:kotus-202259<br />
+ISSN 2323-3370</p>
+<p>
+Viimeksi päivitetty 19.2.2026</p>
+<p>
+<a rel="license" target="_blank" href="https://creativecommons.org/licenses/by/4.0/deed.fi" 
+ title="Creative Commons -lisenssi avautuu uuteen ikkunaan" 
+ aria-label="Creative Commons -lisenssi avautuu uuteen ikkunaan">
+<img alt="Creative Commons -lisenssi" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/80x15.png" /></a><br />
+Aineisto on julkaistu 
+<a target="_blank" rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.fi" 
+ title="Creative Commons Nimeä 4.0 Kansainvälinen avautuu uuteen ikkunaan"
+ aria-label="Creative Commons Nimeä 4.0 Kansainvälinen avautuu uuteen ikkunaan">
+Creative Commons Nimeä 4.0 Kansainvälinen</a> -lisenssillä.
+<br />
+</p>
+</div>
+
+</footer>
+
+<script>
+/* Korvaava toiminto  window.onload-eventille. Näitä voi olla useampia päinvastoin kuin window.onload:ia,
+   toimii myös IE:llä (mutta ei muinaisilla versioilla)  */
+window.addEventListener("load", function() {
+    navimenu("paanavi");
+	piilodetails("hakutuloslista");
+});
+
+/* Valikon sulkeminen. Käytetään linkitettäessä uudelle välilehdelle avautuvaan sivuun. / 8.12.2020 OL */
+function closeThisToo(divId) {
+        document.getElementById(divId).style.display = "none";
+        document.getElementById("navimenu_overlay").style.display = "none";
+        return true;
+}
+</script>
+
+<!-- Pikahaun ehdotusten toiminta -->
+<script type="text/javascript" src="pub/js/ajaxautocomplete.js"></script>
+
+</body>
+</html>
+

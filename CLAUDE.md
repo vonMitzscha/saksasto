@@ -77,13 +77,30 @@ Nebenziel: alles reproduzierbar mit **einem Befehl** (`sanasilta all`) neu bauen
 | kaikki.org, Finnisch aus dem **englischen** Wiktionary (Wiktextract-JSONL) | Bedeutungen, Tags, Formen, Beispiele, Etymologie | CC BY-SA 4.0 (+ GFDL) | Kern |
 | kaikki.org, **englische** Einträge des englischen Wiktionary | Übersetzungstabellen je Bedeutung (fi + de nebeneinander) | CC BY-SA 4.0 | Pivot FI→EN-Sinn→DE |
 | kaikki.org-Extrakt des **deutschen** Wiktionary (falls angeboten) | deutsche Einträge mit finnischen Übersetzungen | CC BY-SA 4.0 | direkte DE↔FI-Paare |
-| kaikki.org-Extrakt des **finnischen** Wiktionary (falls angeboten) | finnische Einträge mit deutschen Übersetzungen | CC BY-SA 4.0 | direkte FI↔DE-Paare |
-| Kotus *Nykysuomen sanalista* (XML) | Beugungstyp (1–78), Stufenwechsel (A–M …) | offen; genaue Lizenz verifizieren | Zusatzangaben |
+| **DBnary**-Auszug des **finnischen** Wiktionary (`fiwikt`, Turtle von kaiko.getalp.org) | finnische Einträge, Bedeutungen, Beispiele, deutsche Übersetzungen | CC BY-SA 4.0 | direkte FI↔DE-Paare (Hauptweg) |
+| Wikimedia-Dump des **finnischen** Wiktionary (`fiwikt_dump`) | wie oben + Registervorlagen, Kotus-Kopfvorlagen | CC BY-SA 4.0 | Gegenprobe, Ausweichweg, Registerangaben |
+| **Wikidata-Lexeme** (`wikidata`, Lexem-Dump, nur fi/de) | Formen mit Merkmalen, Bedeutungen, Übersetzungen (P5972) | CC0 | direkte Paare, Ergänzung Formenindex (abschaltbar) |
+| Kotus *Nykysuomen sanalista* (TXT 2024, manuell geladen) | Beugungstyp (1–78), Stufenwechsel (A–M …) | offen; genaue Lizenz verifizieren | Zusatzangaben |
 | Apertium **apertium-fin-deu** (GitHub, `apertium-fin-deu.fin-deu.dix`) | ca. 20 000 handgepflegte FI↔DE-Wortpaare mit Wortart, Genus | GPL-3.0 (Rechteinhaber laut `AUTHORS`: Tommi/Flammie A. Pirinen) | direkte FI↔DE-Paare |
 
 **Ausgeschlossen:** dict.cc (keine Weitergabe erlaubt), Kielitoimiston sanakirja, RedFox,
 MOT/sanakirja.fi, Glosbe und alles andere ohne offene Lizenz. Auch keine „Inspiration“ durch
 Abfragen dieser Seiten.
+
+**Kielitoimiston sanakirja** (kielitoimistonsanakirja.fi) ist urheberrechtlich geschützt, ohne
+offene Lizenz:
+- keine Inhalte übernehmen, keine automatisierten Abrufe – auch nicht zur Prüfung oder für die
+  LLM-Nachkontrolle;
+- erlaubt ist nur **ein Link je Eintragsseite**: „Kielitoimiston sanakirja (online)“ →
+  `https://www.kielitoimistonsanakirja.fi/#/<lemma>` (URL-kodiert; Format einmal von Hand im
+  Browser prüfen, nicht per Skript). Abschaltbar über `config.yaml` → `external_links.kielitoimisto`
+  (Standard: an).
+
+**SES** (Suomen etymologinen sanakirja, Kotus) steht unter CC BY 4.0 (Fußzeile der Artikelseiten),
+ist aber nur über kaino.kotus.fi erreichbar, das automatische Clients mit einer
+Cloudflare-Browserprüfung abweist. Diese Prüfung wird nicht umgangen (keine Browser-Cookies,
+kein Headless-Browser, kein vorgetäuschter User-Agent). Quelle `ses` bleibt aus, bis Artikel auf
+erlaubtem Weg vorliegen (z. B. Export von Kotus).
 
 ### Lizenzmodell: Gesamtausgabe unter GPL-3.0 (Entscheidung des Nutzers)
 
@@ -116,7 +133,8 @@ Falls Pirinen später einer Zusatzlizenz CC BY-SA 4.0 zustimmt, genügt eine Än
 
 ### Herkunftsdokumentation (Pflicht, Grundlage für späteres Herausfiltern)
 
-- Jede Quelle hat eine feste **Quell-ID** (`enwikt`, `dewikt`, `fiwikt`, `kotus`, `apertium`) und
+- Jede Quelle hat eine feste **Quell-ID** (`enwikt`, `dewikt`, `fiwikt`, `fiwikt_dump`, `wikidata`,
+  `kotus`, `apertium`; `fiwikt` + `fiwikt_dump` bilden für die Konfidenz eine Quellfamilie) und
   einen Eintrag in `data/raw/MANIFEST.json` (URL bzw. Git-Commit, Abrufdatum, Größe, SHA-256,
   Lizenz, Rechteinhaber).
 - **Jeder Datensatz** in der Datenbank trägt `source_id` und `source_version` (Manifest-Schlüssel),
@@ -159,13 +177,18 @@ sanasilta/
 │  ├─ cli.py           # typer: fetch, parse, merge, render, build, check, review-sample, all
 │  ├─ fetch.py         # Downloads + MANIFEST
 │  ├─ parse_kaikki.py  # JSONL → SQLite (lemmas, senses, tags, forms, examples, etym)
-│  ├─ parse_kotus.py   # XML → SQLite (inflection type, gradation)
+│  ├─ parse_kotus.py   # TXT → SQLite (inflection type, gradation)
+│  ├─ parse_fiwikt.py  # DBnary Turtle → Oxigraph → SPARQL (queries/*.rq) → SQLite
+│  ├─ parse_fiwikt_dump.py  # eigener fi.wiktionary-Dump-Parser (Gegenprobe)
+│  ├─ parse_wikidata.py     # Wikidata-Lexem-Dump (fi/de)
+│  ├─ crosscheck.py    # DBnary vs. Dump-Parser
 │  ├─ translations.py  # direkte Paare + Pivot, Konfidenz
 │  ├─ forms.py         # Formenindex, Mehrdeutigkeiten
 │  ├─ render.py        # Jinja2 → HTML
 │  ├─ build_zim.py     # libzim Creator, Redirects, Metadaten
 │  ├─ build_stardict.py
 │  └─ checks.py        # automatische Prüfungen
+├─ queries/  (SPARQL für DBnary, versioniert)
 ├─ templates/  static/ (CSS, Icon 48×48 PNG)
 ├─ tests/  (inkl. tests/golden.yaml)
 ├─ data/raw/  data/work/      # in .gitignore
@@ -180,7 +203,10 @@ sanasilta/
 - `sense(id, lemma_id, gloss_en, tags_json, raw_tags_json, examples_json, order)`
 - `form(form, lemma_id, tags_json)` – Index für Suche/Redirects
 - `translation_de(id, lemma_id, sense_id NULL, de_term, de_gender, origin, confidence, evidence_json)`
-  - `origin` ∈ `dewikt_direct`, `fiwikt_direct`, `enwikt_pivot`, `apertium_direct`
+  - `origin` ∈ `dewikt_direct`, `fiwikt_direct`, `wikidata_direct`, `enwikt_pivot`, `apertium_direct`
+- Staging (Phase 2, je Quelle, mit Herkunft): `fiwikt_entry/sense/translation` (Spalte `path` =
+  `dbnary` | `dump`; Sense mit `definition_fi`, `labels_json`, `tags_json`), `wikidata_lexeme/form/
+  sense/translation`. Finnische Definitionen = Abschnitt „Selitys (fi.wiktionary)“.
 - `source(source_id, name, license, rights_holder, url, version, sha256, fetched_at)`
 - Alle Tabellen: Spalten `source_id`, `source_version`, `source_ref` (Seitentitel, URL oder
   Dateizeile). Keine Zeile ohne Herkunft.
@@ -211,7 +237,11 @@ vorhandene Dateien mit passendem Hash nicht erneut laden.
 
 ### Phase 3 – Deutsche Übersetzungen
 `sanasilta merge`:
-- **Direkt**: Paare aus de.wiktionary (deutsch → finnisch) und fi.wiktionary (finnisch → deutsch).
+- **Direkt**: Paare aus de.wiktionary (deutsch → finnisch), fi.wiktionary (finnisch → deutsch; DBnary
+  als Hauptweg, eigener Dump-Parser als Gegenprobe, beide zusammen = eine Quelle) und Wikidata-Lexemen
+  (P5972 auf Bedeutungsebene). Gleiche Paare in fiwikt und dewikt stärken sich (verschiedene Ausgaben).
+  Mehrteilige DBnary-Terme, die der Dump-Parser in Einzelterme zerlegt, werden verworfen (gezählt).
+  Wikidata-Formen nur als Ergänzung zum Formenindex; Widersprüche zählen, nicht übernehmen.
 - **Apertium**: `apertium-fin-deu.fin-deu.dix` mit `lxml` einlesen (`<e>` mit `<l>` = Finnisch,
   `<r>` = Deutsch; `<s n="…"/>` für Wortart und Genus; Richtungsbeschränkungen `r="LR"`/`r="RL"`
   beachten; mehrere Übersetzungen eines Lemmas behalten). Wortarten auf das Wiktionary-Schema
@@ -268,11 +298,17 @@ vorhandene Dateien mit passendem Hash nicht erneut laden.
   `menin`→mennä, `olen`→olla, `kävin`→käydä, `kuusi` mehrdeutig, `voi` mehrdeutig,
   Registertags bei typischen Umgangswörtern wie `mutsi`, `kämppä`).
 - Größe, Bauzeit, Anzahl Seiten/Redirects. Vergleich mit dem vorigen Lauf (Regressionen markieren).
+- Gegenprobe fi.wiktionary: `sanasilta crosscheck-fiwikt` → `reports/fiwikt_crosscheck_<datum>.md`
+  (500 Wörter; Hauptwegregel: DBnary, außer > 10 % Verlust oder Grundlage > 6 Monate alt).
+- Widersprüche Wikidata-Formen vs. Wiktionary-Formen; Kotus-Typ aus fi.wiktionary-Kopfvorlage vs.
+  Kotus-Liste (nur Gegenprobe).
+- Herkunftsbericht zusätzlich: Anteil fiwikt/wikidata; Lemmata, die erst durch sie eine deutsche
+  Übersetzung bekommen.
 
 ### Phase 7 – LLM-Nachkontrolle (durch dich, Claude Code)
 `sanasilta review-sample --n 300` erzeugt `reports/review_input_<datum>.jsonl`, geschichtet:
 100 häufige Lemmata, 75 Pivot-Übersetzungen nahe am Schwellenwert, 50 mehrdeutige Formen,
-75 Zufall. Dann **prüfst du selbst** jeden Eintrag nach diesem Raster und schreibst
+75 Zufall, zusätzlich 50 Einträge nur aus fiwikt/wikidata. Dann **prüfst du selbst** jeden Eintrag nach diesem Raster und schreibst
 `reports/review_<datum>.md`:
 - Deutsche Übersetzung passt zur Bedeutung? (ok / zweifelhaft / falsch)
 - Registerangabe korrekt dargestellt?

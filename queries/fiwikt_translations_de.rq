@@ -1,0 +1,22 @@
+# German translations of Finnish entries, with translation-table gloss and,
+# where DBnary's enhancement step disambiguated it, the target sense.
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX dbnary:  <http://kaiko.getalp.org/dbnary#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX lexvo:   <http://lexvo.org/id/iso639-3/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?tr ?entry ?sense ?term ?usage ?gloss ?glossSenseNumber
+WHERE {
+  ?tr a dbnary:Translation ;
+      dbnary:targetLanguage lexvo:deu ;
+      dbnary:writtenForm ?term ;
+      dbnary:isTranslationOf ?entry .
+  ?entry a ontolex:LexicalEntry ;
+         dcterms:language lexvo:fin .
+  OPTIONAL { ?tr dbnary:isTranslationOf ?sense . ?sense a ontolex:LexicalSense }
+  OPTIONAL { ?tr dbnary:usage ?usage }
+  OPTIONAL { ?tr dbnary:gloss ?g .
+             OPTIONAL { ?g rdf:value ?gloss }
+             OPTIONAL { ?g dbnary:senseNumber ?glossSenseNumber } }
+}

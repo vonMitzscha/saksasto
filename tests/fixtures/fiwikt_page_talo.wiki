@@ -1,0 +1,26 @@
+==Suomi==
+===Substantiivi===
+{{fi-subs|1}}
+# {{yhteys|arkkitehtuuri|k=fi}} asumista varten tehty [[asuinrakennus]]
+#:''Talo on punainen.''
+# (''arkikieltä'') [[työpaikka]] tai yritys
+
+====Taivutus====
+{{fi-subs-valo|tal}}
+
+====Käännökset====
+{{kohta|1|asuinrakennus|
+*englanti: {{käännös|en|house}}
+*saksa: {{käännös|de|Haus|suku=n}}
+*saksanalasaksa: {{käännös|nds-de|Huus|suku=n}}
+|loppu}}
+
+{{kohta|2|työpaikka|
+*saksa: [[Firma]] {{f}}, [[Betrieb]] {{m}}
+|loppu}}
+
+==Viro==
+===Substantiivi===
+# talo
+====Käännökset====
+*saksa: [[Bauernhof]]

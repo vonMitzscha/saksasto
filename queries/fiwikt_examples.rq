@@ -1,0 +1,10 @@
+# Usage examples attached to senses.
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?sense ?example
+WHERE {
+  ?sense a ontolex:LexicalSense ;
+         skos:example/rdf:value ?example .
+}

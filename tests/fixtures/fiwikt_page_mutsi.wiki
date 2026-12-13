@@ -1,0 +1,10 @@
+==Suomi==
+===Substantiivi===
+{{fi-subs|5}}
+# {{yhteys|k=fi|slangia}} [[äiti]]
+
+====Taivutus====
+{{fi-subs-risti|muts}}
+
+====Käännökset====
+*{{de}}: [[Mama]] {{f}}

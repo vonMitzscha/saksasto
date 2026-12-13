@@ -38,16 +38,53 @@ sources:
       - url: https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz
         path: data/raw/dewikt/raw-wiktextract-data.jsonl.gz
   fiwikt:
-    # kaikki.org does not offer a fi.wiktionary extract (checked 2026-12-13, HTTP 404).
-    name: "Finnish Wiktionary (via kaikki.org)"
-    enabled: false
+    # Finnish Wiktionary via DBnary (kaikki.org has no fi extract). DBnary is the primary
+    # path; the own dump parser (fiwikt_dump) is the cross-check / fallback. Pairs from both
+    # paths count as ONE source (fiwikt) for confidence.
+    name: "Finnish Wiktionary (Wikisanakirja) via DBnary"
     license: CC-BY-SA-4.0
-    rights_holder: "Wikisanakirjan tekijät"
+    rights_holder: "Wikisanakirjan tekijät (Wiktionary contributors); DBnary extraction by Gilles Sérasset, GETALP"
+    homepage: https://kaiko.getalp.org/about-dbnary/
+    version: "dbnary-2026-12-01 (fiwiktionary dump 20261201)"
+    wiktionary_dump_version: "20261201"
+    files:
+      - url: https://kaiko.getalp.org/static/ontolex/fi/fi_dbnary_ontolex_2026-12-01.ttl.bz2
+        path: data/raw/fiwikt/fi_dbnary_ontolex_2026-12-01.ttl.bz2
+      - url: https://kaiko.getalp.org/static/ontolex/fi/fi_dbnary_enhancement_2026-12-01.ttl.bz2
+        path: data/raw/fiwikt/fi_dbnary_enhancement_2026-12-01.ttl.bz2
+      - url: https://kaiko.getalp.org/static/ontolex/fi/fi_dbnary_statistics_2026-12-01.ttl.bz2
+        path: data/raw/fiwikt/fi_dbnary_statistics_2026-12-01.ttl.bz2
+  fiwikt_dump:
+    # Official Wikimedia dump: cross-check for DBnary and fallback path.
+    name: "Finnish Wiktionary (Wikisanakirja), Wikimedia dump"
+    license: CC-BY-SA-4.0
+    rights_holder: "Wikisanakirjan tekijät (Wiktionary contributors)"
     homepage: https://fi.wiktionary.org/
-    files: []
+    version: "20261201"
+    files:
+      - url: https://dumps.wikimedia.org/fiwiktionary/20261201/fiwiktionary-20261201-pages-articles.xml.bz2
+        path: data/raw/fiwikt_dump/fiwiktionary-20261201-pages-articles.xml.bz2
+        sha1: 44efc7b161d846223471b0f8e67cd5acab9f21fc
+  wikidata:
+    # Wikidata lexemes (dump, not the query service); only Finnish lexemes are used.
+    name: "Wikidata Lexemes"
+    enabled: true
+    license: CC0-1.0
+    rights_holder: "Wikidata contributors"
+    homepage: https://www.wikidata.org/wiki/Wikidata:Lexicographical_data
+    version: "20261209"
+    files:
+      - url: https://dumps.wikimedia.org/wikidatawiki/entities/20261209/wikidata-20261209-lexemes.json.bz2
+        path: data/raw/wikidata/wikidata-20261209-lexemes.json.bz2
   kotus:
     name: "Kotimaisten kielten keskus: Nykysuomen sanalista 2024"
+    # Clarified 2026-12-13: Kotus "Aineistot verkossa" lists "Nykysuomen sanalista (lisenssi
+    # CC BY 4.0)" and the 2024 download page says CC BY 4.0; the LGPL/EUPL/CC BY-ND triple
+    # applied to the old 2007 list ("Aiemmin Kotus on käyttänyt myös GNU- ja EUPL-lisenssejä").
+    # To fall back to the interim rule: license: LGPL (then auto-excluded from CC BY-SA edition).
     license: CC-BY-4.0
+    license_note: "2024 list: CC BY 4.0 (kotus.fi/kotus/kieliaineistot/aineistot-verkossa/); 2007 list: LGPL/EUPL-1.1/CC BY-ND 3.0"
+    auto_exclude_if_incompatible: true
     rights_holder: "Kotimaisten kielten keskus (Kotus)"
     homepage: https://kotus.fi/sanakirjat/kielitoimiston-sanakirja/nykysuomen-sana-aineistot/nykysuomen-sanalista/
     files:
@@ -57,6 +94,30 @@ sources:
         manual: true
         version: "2024 (updated 2025-04-11)"
         sha256: bfa3d6a630fdff100d7765ee057f55f9b5b0c25045dbdfa809d3e4d1b4473cb3
+  ses:
+    # Suomen etymologinen sanakirja (kaino.kotus.fi/ses). License verified on the article page
+    # footer (2026-12-13): "Aineisto on julkaistu Creative Commons Nimeä 4.0 Kansainvälinen
+    # -lisenssillä." Disabled because there is no permitted bulk access yet: kaino.kotus.fi
+    # answers automated clients (incl. robots.txt) with a Cloudflare browser challenge, which we
+    # do not circumvent, and Kotus offers no SES download package. Enable once articles are
+    # available under data/raw/ses/articles/ (e.g. via an export from Kotus).
+    name: "Kotus: Suomen etymologinen sanakirja (SES)"
+    enabled: false
+    license: CC-BY-4.0
+    citation: "Suomen etymologinen sanakirja. Kotimaisten kielten keskuksen verkkojulkaisuja 72. URN:NBN:fi:kotus-202259"
+    rights_holder: "Kotimaisten kielten keskus (Kotus)"
+    homepage: https://kaino.kotus.fi/ses/
+    files: []
+  ses_ssa_de:
+    # German glosses from SSA articles inside SES (selite lang="de"): origin ses_direct.
+    # Short and partly historical -> shown marked; same family as ses.
+    name: "SES / SSA German glosses"
+    enabled: false
+    family: ses
+    license: CC-BY-4.0
+    rights_holder: "Kotimaisten kielten keskus (Kotus)"
+    homepage: https://kaino.kotus.fi/ses/
+    files: []
   apertium:
     name: "Apertium apertium-fin-deu"
     # Change to CC-BY-SA-4.0 if the rights holder grants an additional license;
@@ -80,6 +141,8 @@ sources:
 licenses:
   # Outbound licenses each inbound license allows for the combined work.
   compatible_outbound:
+    CC0-1.0: [CC-BY-SA-4.0, GPL-3.0]         # public domain dedication
+    LGPL: [GPL-3.0]                          # LGPL 2.1 §3 / LGPL 3 -> GPL-3.0; not CC BY-SA
     CC-BY-4.0: [CC-BY-SA-4.0, GPL-3.0]       # FSF: CC BY 4.0 compatible with all GPL versions
     CC-BY-SA-4.0: [CC-BY-SA-4.0, GPL-3.0]    # CC 2015-10-08: one-way compatible with GPLv3
     GPL-3.0: [GPL-3.0]
@@ -111,9 +174,25 @@ attribution:
     dewikt: >-
       Deutschsprachiges Wiktionary (https://de.wiktionary.org/), Wiktionary-Autor:innen,
       Lizenz CC BY-SA 4.0 (ältere Beiträge CC BY-SA 3.0), über kaikki.org / Wiktextract. Stand: {version}.
+    fiwikt: >-
+      Finnischsprachiges Wiktionary / Wikisanakirja (https://fi.wiktionary.org/),
+      Wiktionary-Autor:innen, Lizenz CC BY-SA 4.0 (ältere Beiträge CC BY-SA 3.0), maschinenlesbar
+      aufbereitet von DBnary (Gilles Sérasset, GETALP, Université Grenoble Alpes). Stand: {version}.
+    fiwikt_dump: >-
+      Finnischsprachiges Wiktionary, offizieller Wikimedia-Dump (Gegenprobe), Wiktionary-Autor:innen,
+      Lizenz CC BY-SA 4.0. Stand: {version}.
+    wikidata: >-
+      Wikidata-Lexeme (https://www.wikidata.org/), Wikidata-Mitwirkende, gemeinfrei (CC0 1.0).
+      Stand: {version}.
     kotus: >-
       Beugungstypen und Stufenwechsel: Nykysuomen sanalista 2024, Kotimaisten kielten keskus (Kotus),
-      Lizenz CC BY 4.0. Stand: {version}.
+      Lizenz CC BY 4.0, umformatiert. Stand: {version}.
+    ses: >-
+      Suomen etymologinen sanakirja. Kotimaisten kielten keskuksen verkkojulkaisuja 72.
+      URN:NBN:fi:kotus-202259. CC BY 4.0. Umformatiert. Stand: {version}.
+    ses_ssa_de: >-
+      Deutsche Kurzglossen aus „Suomen sanojen alkuperä“ (SSA) in: Suomen etymologinen sanakirja,
+      Kotus, CC BY 4.0. Umformatiert. Stand: {version}.
     apertium: >-
       Finnisch-deutsche Wortpaare: Apertium apertium-fin-deu, © Tommi A. (Flammie) Pirinen,
       Lizenz GPL-3.0, Git-Commit {version}.
@@ -138,6 +217,20 @@ translations:
 
 forms:
   level: core   # core | all
+
+# Outbound links on entry pages (links only, never content, never fetched by scripts).
+external_links:
+  kielitoimisto:
+    enabled: true
+    label: "Kielitoimiston sanakirja (online)"
+    # Format to be checked once by hand in a browser (not by script).
+    url_template: "https://www.kielitoimistonsanakirja.fi/#/{lemma}"
+
+# Hand-maintained links (lemma -> SES URL) shown as "Etymologie bei Kotus (SES, online)".
+# Only URLs, no SES content. File stays empty until the user fills it.
+ses_links:
+  enabled: true
+  path: data/ses_links.yaml
 
 llm_review:
   allow_api: false

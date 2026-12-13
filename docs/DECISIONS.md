@@ -2,12 +2,9 @@
 
 Format: Datum – Entscheidung – Begründung – Alternativen.
 
-## 2026-12-13 – fiwikt entfällt
-- **Entscheidung:** Quelle `fiwikt` bleibt in `config.yaml` definiert, aber `enabled: false`.
-- **Begründung:** kaikki.org bietet keinen Extrakt des finnischen Wiktionary an (HTTP 404); die
-  Liste der Editionen auf `rawdata.html` enthält kein `fi`.
-- **Alternativen:** eigenes Wiktextract auf dem fi-Dump (hoher Aufwand, Parser für fi.wiktionary
-  existiert nicht) – verworfen. Kann später aktiviert werden, falls kaikki.org ihn anbietet.
+## 2026-12-13 – fiwikt zunächst entfallen (überholt, siehe unten)
+- kaikki.org bietet keinen Extrakt des finnischen Wiktionary (HTTP 404). Durch die Ergänzung
+  „fiwikt über DBnary + eigenen Dump-Parser“ (Nutzervorgabe, Branch `feat/fiwikt-sources`) ersetzt.
 
 ## 2026-12-13 – Englisches Wiktionary: nachbearbeitete Sprachdateien statt Gesamt-Rohdaten
 - **Entscheidung:** `kaikki.org-dictionary-Finnish.jsonl.gz` (273 MB) und
@@ -41,6 +38,84 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - **zimcheck:** `zim-tools` gibt es nicht als Homebrew-Formel → Docker-Image
   `ghcr.io/openzim/zim-tools` (Docker ist vorhanden).
 
+## 2026-12-13 – fi.wiktionary über DBnary, eigener Dump-Parser als Gegenprobe
+- **Entscheidung:** `fiwikt` = DBnary (Turtle, Oxigraph, SPARQL in `queries/`); `fiwikt_dump` =
+  eigener Parser (`parse_fiwikt_dump.py`) auf dem Wikimedia-Dump 20261201. Beide Wege schreiben in
+  dieselben Staging-Tabellen (`fiwikt_*`, Spalte `path` = `dbnary` | `dump`) mit eigener `source_id`.
+  Bei der Konfidenz zählen sie als **eine** Quellfamilie `fiwikt`.
+- **Registerangaben:** DBnary übernimmt Vorlagen wie `{{yhteys|k=fi|slangia}}` nicht (nur 514 von
+  133 347 Bedeutungen haben eine Registerangabe, nur aus Klammern im Text). Register- und
+  Sachgebietsangaben kommen daher aus dem Dump-Parser, unabhängig davon, welcher Weg Hauptweg ist.
+- **Verklebte Terme:** DBnary fügt mehrere Links einer Übersetzungszeile teils zu einem Term zusammen
+  („Mutter Mutti“ aus `[[Mutter]] {{f}}; ''ark.'' [[Mutti]]`). Betroffen sind höchstens die 764
+  mehrteiligen Terme (4,5 %). Beim Zusammenführen wird ein mehrteiliger DBnary-Term
+  verworfen, wenn der Dump-Parser für dasselbe Wort genau seine Bestandteile als getrennte Terme
+  liefert (gezählt, nicht still).
+- **Hauptweg-Regel** (Nutzervorgabe): DBnary, außer DBnary verliert > 10 % der Dump-Paare oder die
+  DBnary-Grundlage ist > 6 Monate alt. Ergebnis: siehe `reports/fiwikt_crosscheck_*.md` und den
+  Nachtrag unten.
+- **Sachgebiete** (lääketiede, kasvitiede …) sind keine Registerangaben; sie bleiben roh in
+  `labels_json` und werden später ggf. auf Wiktextract-Themen-Tags abgebildet.
+
+## 2026-12-13 – Wikidata-Lexeme
+- Dump `wikidata-20261209-lexemes.json.bz2` statt des Abfragedienstes (Nutzervorgabe), gestreamt,
+  Vorfilter auf finnische (Q1412) und deutsche (Q188) Lexeme. Übersetzungen über P5972 auf
+  Bedeutungsebene in **beiden** Richtungen (fi→de und de→fi).
+- Merkmals-QIDs nur nach Prüfung gegen Wikidata-Labels zugeordnet; meine erste, aus dem Gedächtnis
+  geschriebene Liste enthielt mehrere falsche QIDs (z. B. Q2001757 ist eine Mottenart, nicht der Inessiv)
+  und wurde ersetzt. Unbekannte QIDs bleiben roh und werden gezählt.
+- Formen nur als Ergänzung zum Formenindex; Widersprüche zu Wiktionary-Formen werden in Phase 6
+  gezählt und berichtet, nicht übernommen.
+
+## 2026-12-13 – Darstellung finnischer Definitionen
+- Gespeichert als `fiwikt_sense.definition_fi` (Abschnitt „Selitys (fi.wiktionary)“). Die Anzeige wird
+  in H2 (Design) mit entschieden – das Design ist noch nicht festgelegt, daher kommt die Frage dort mit.
+
+## 2026-12-13 – Kotus-Wortliste vorläufig unter LGPL, nur GPL-Ausgabe
+- **Entscheidung (Nutzer):** bis zur Klärung `kotus` über die LGPL, nur GPL-Ausgabe; die CC-BY-SA-Ausgabe
+  schließt `kotus` automatisch aus. Umgesetzt über `auto_exclude_if_incompatible`: Die Lizenz wird aus
+  den übrigen Quellen bestimmt, flexible Quellen bleiben nur, wenn sie mit dieser Lizenz vereinbar sind.
+- **Befund:** Downloadseite 2024 nennt CC BY 4.0, Datei selbst nennt nichts, die zitierte
+  Open-Data-Seite ist heute 404. → Klärung bei Kotus empfohlen.
+- **Folge für die CC-BY-SA-Ausgabe:** keine Kotus-Beugungstypen/Stufenwechsel; es bleiben die
+  Angaben aus enwikt (Klasse „9/kala“ u. ä.) und fi.wiktionary-Kopfvorlagen. Umfang im Herkunftsbericht.
+
+## 2026-12-13 – Kielitoimiston sanakirja: nur Link
+- **Entscheidung (Nutzer):** keine Inhalte, keine automatisierten Abrufe (auch nicht zur Prüfung oder
+  LLM-Nachkontrolle). Je Eintragsseite ein Link „Kielitoimiston sanakirja (online)“ auf
+  `https://www.kielitoimistonsanakirja.fi/#/<lemma>` (URL-kodiert), abschaltbar über
+  `external_links.kielitoimisto.enabled` (Standard an). Umsetzung: `src/sanasilta/external_links.py`.
+- **Offen:** URL-Format einmal von Hand im Browser prüfen. Hinweis: Eine (auskommentierte) Stelle in
+  der SES-Artikelseite verwendet die Form `https://www.kielitoimistonsanakirja.fi/ostaa` ohne `#/` –
+  bitte beide Formen im Browser testen; Änderung nur in `config.yaml`.
+
+## 2026-12-13 – Kotus-Wortliste: CC BY 4.0 (Übergangsregel aufgehoben)
+- **Befund:** Die offizielle Kotus-Übersicht „Aineistot verkossa“
+  (<https://kotus.fi/kotus/kieliaineistot/aineistot-verkossa/>) nennt „Nykysuomen sanalista (lisenssi
+  CC BY 4.0)“ und erklärt: „Aiemmin Kotus on käyttänyt myös GNU- ja EUPL-lisenssejä.“ Die Downloadseite
+  2024 nennt ebenfalls CC BY 4.0. LGPL/EUPL/CC BY-ND 3.0 betraf die alte Liste von 2007.
+- **Entscheidung:** Damit ist die Klärung erfolgt, die die Übergangsregel vorsah → `kotus` = CC BY 4.0, in
+  **beiden** Ausgaben. Der Mechanismus `auto_exclude_if_incompatible` bleibt; Rückkehr zur Übergangsregel
+  mit `sources.kotus.license: LGPL` (Test vorhanden).
+
+## 2026-12-13 – SES: Lizenz geklärt, Abruf blockiert
+- **Lizenz:** CC BY 4.0 laut Fußzeile jeder Artikelseite („Aineisto on julkaistu Creative Commons Nimeä 4.0
+  Kansainvälinen -lisenssillä“, „Viimeksi päivitetty 19.2.2026“).
+- **Abruf:** kaino.kotus.fi antwortet automatischen Clients – auch auf `/robots.txt` und `/ses/` – mit einer
+  Cloudflare-Browserprüfung (HTTP 403 „Just a moment…“). Der Betreiber schließt damit automatisierte Zugriffe
+  aus; wir umgehen das nicht (keine Cookies aus der HAR-Datei, kein Headless-Browser, kein vorgetäuschter
+  Browser-User-Agent). Kotus bietet für SES – anders als für Álgu, VKS, SMS u. a. – kein Download-Paket an.
+- **Stand:** Parser (`parse_ses.py`, Tabellen `ses_entry`, `ses_section`, `ses_abbreviation`) und Quellen
+  `ses` / `ses_ssa_de` (origin `ses_direct`) sind fertig und getestet (Fixture `ses_ostaa.html` aus der HAR,
+  ohne Cookies), aber ausgeschaltet. Indexgröße, Artikelzahl und Anteil deutscher Glossen können erst
+  ermittelt werden, wenn Daten auf erlaubtem Weg vorliegen.
+- **Weg nach vorn:** Kotus um einen Export bitten (z. B. XML wie bei den anderen Wörterbüchern) oder um eine
+  Freigabe für einen gedrosselten Abruf mit Kontaktadresse; Kontakt laut Kotus-Seite:
+  <https://kotus.fi/palaute-suomen-etymologisesta-sanakirjasta/>.
+
 ## Offene Optionen (Nutzerentscheidung)
+- **SES (Suomen etymologinen sanakirja):** Lizenz CC BY 4.0 geklärt; wartet auf einen erlaubten
+  Datenzugang (Export/Freigabe durch Kotus). Quelle `ses` vorbereitet, ausgeschaltet. Handgepflegte
+  Links in `data/ses_links.yaml` möglich (leer).
 - LLM-Übersetzung der englischen Glossen ins Deutsche: nicht umgesetzt (CLAUDE.md: keine maschinellen
   Übersetzungen in die Daten). Nur auf ausdrücklichen Wunsch, dann gekennzeichnet und abschaltbar.

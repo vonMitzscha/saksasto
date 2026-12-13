@@ -17,9 +17,14 @@ Weil die Datei weitergegeben werden soll, stammen alle Daten aus Quellen mit off
 | Quelle | Verwendung |
 |---|---|
 | Englisches Wiktionary über kaikki.org (Wiktextract) | Bedeutungen, Stilangaben, Formen, Beispiele, Etymologie, Übersetzungstabellen |
-| Deutsches und finnisches Wiktionary (über kaikki.org, soweit verfügbar) | direkte Finnisch-Deutsch-Paare |
+| Deutsches Wiktionary (über kaikki.org) | direkte Finnisch-Deutsch-Paare |
+| Finnisches Wiktionary (über DBnary, Gegenprobe mit eigenem Parser auf dem Wikimedia-Dump) | direkte Paare, finnische Erklärungen, Stilangaben |
+| Wikidata-Lexeme (CC0) | direkte Paare, zusätzliche Wortformen |
 | Kotus: *Nykysuomen sanalista* | Beugungstyp und Stufenwechsel |
 | Apertium *apertium-fin-deu* (Tommi/Flammie A. Pirinen) | rund 20 000 handgepflegte Finnisch-Deutsch-Wortpaare |
+
+Namensnennung: Wiktionary-Autor:innen (en, de, fi), kaikki.org/Wiktextract (Tatu Ylönen),
+DBnary (Gilles Sérasset, GETALP), Wikidata-Mitwirkende, Kotus, Tommi A. (Flammie) Pirinen (Apertium).
 
 Es entstehen **zwei Ausgaben**:
 
@@ -40,8 +45,8 @@ nennt ihre Quellen. Eine Quelle lässt sich daher jederzeit herausfiltern
 (`--exclude-source <id>`), und die Lizenz der Ausgabe wird dabei automatisch angepasst.
 Bei jedem Build zeigt `reports/provenance_*.md`, wie viel jede Quelle beiträgt.
 
-**Wie die deutschen Übersetzungen entstehen:** Direkte Paare aus Apertium sowie dem deutschen
-und finnischen Wiktionary werden ergänzt durch Paare „über Englisch“. Das sind finnische und deutsche Wörter, die
+**Wie die deutschen Übersetzungen entstehen:** Direkte Paare aus Apertium, dem deutschen
+und finnischen Wiktionary sowie Wikidata werden ergänzt durch Paare „über Englisch“. Das sind finnische und deutsche Wörter, die
 im englischen Wiktionary in derselben Übersetzungstabelle für dieselbe Bedeutung stehen. Jedes
 Paar hat einen Konfidenzwert. Paare über Englisch werden in der Anzeige gekennzeichnet; unsichere
 Paare werden nicht angezeigt.

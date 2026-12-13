@@ -1,0 +1,7 @@
+[
+{"type":"lexeme","id":"L1","language":"Q1412","lexicalCategory":"Q1084","lemmas":{"fi":{"language":"fi","value":"talo"}},"forms":[{"id":"L1-F1","representations":{"fi":{"language":"fi","value":"talossa"}},"grammaticalFeatures":["Q110786","Q282031"]}],"senses":[{"id":"L1-S1","glosses":{"en":{"language":"en","value":"house"}},"claims":{"P5972":[{"mainsnak":{"datavalue":{"value":{"id":"L2-S1"}}}}]}}]},
+{"type":"lexeme","id":"L2","language":"Q188","lexicalCategory":"Q1084","lemmas":{"de":{"language":"de","value":"Haus"}},"claims":{"P5185":[{"mainsnak":{"datavalue":{"value":{"id":"Q1775461"}}}}]},"senses":[{"id":"L2-S1","glosses":{}}]},
+{"type":"lexeme","id":"L3","language":"Q1412","lexicalCategory":"Q24905","lemmas":{"fi":{"language":"fi","value":"mennä"}},"forms":[],"senses":[{"id":"L3-S1","glosses":{"fi":{"language":"fi","value":"liikkua"}}}]},
+{"type":"lexeme","id":"L4","language":"Q188","lexicalCategory":"Q24905","lemmas":{"de":{"language":"de","value":"gehen"}},"senses":[{"id":"L4-S1","claims":{"P5972":[{"mainsnak":{"datavalue":{"value":{"id":"L3-S1"}}}}]}}]},
+{"type":"lexeme","id":"L5","language":"Q1860","lexicalCategory":"Q1084","lemmas":{"en":{"language":"en","value":"house"}},"senses":[]}
+]

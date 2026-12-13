@@ -1,0 +1,6 @@
+==Suomi==
+===Substantiivi===
+{{fi-subs|9|B}}
+# [[yritys]], jossa myydään tavaroita
+====Taivutus====
+{{fi-subs-kala|kau|pp|p}}
