@@ -56,7 +56,11 @@
 
 ## Phase 6 – Prüfungen: implementiert (`saksasto check`), Probelauf grün
 ## Phase 7 – Nachkontrolle: abgeschlossen (2 Runden), reports/review_2026-12-13.md; Upstream-Issue apertium-fin-deu#3
-## Phase 8 – Release: final GPL + CC builds → check → `saksasto release` (Tag v2026.12)
+## Phase 8 – Release: abgeschlossen (2026-12-13), Tag v2026.12 @ 30d22cf
+- dist/: saksasto_fi-de_gpl_2026-12.zim (315,8 MB), saksasto_fi-de_ccbysa_2026-12.zim (315,4 MB),
+  saksasto_source_2026-12.tar.zst (110,4 MB), RELEASE_NOTES.md, SHA256SUMS. Alle Prüfungen grün.
+- Offen/optional: StarDict-Ausgabe; URL für das Quellpaket in config.yaml (project.source_package_url);
+  SES-Links (data/ses_links.yaml) von Hand.
 ## Phase 5 – Vollbau: Messläufe (gestartet 2026-12-13 ~20:40)
 - Kette im Hintergrund, Log `reports/fullbuild_log.txt`: GPL core → CC BY-SA core → GPL all (Größenmessung).
 - Bei Abbruch: einzeln neu starten mit `uv run saksasto build [--exclude-source apertium] [--forms-level all]`.
