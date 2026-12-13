@@ -100,6 +100,10 @@ def parse(
 
             console.print("wikidata: streaming lexeme dump …")
             stats, unmapped = parse_lexemes(con, iter_lexemes(files[0]), sv), None
+        elif sid == "kotus":
+            from .parse_kotus import parse_kotus
+
+            stats, unmapped = parse_kotus(con, files[0], sv), None
         else:
             console.print(f"[yellow]{sid}: parser not implemented yet (phase 2)[/yellow]")
             continue

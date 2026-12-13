@@ -169,5 +169,12 @@
         17
       ]
     ]
+  },
+  "kotus": {
+    "source_version": "2024 (updated 2025-04-11)",
+    "unparsed_alternatives": 2,
+    "words": 104743,
+    "with_type": 48258,
+    "uninflected_99": 5764
   }
 }

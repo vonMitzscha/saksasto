@@ -12,6 +12,19 @@
       "license": "CC-BY-SA-4.0",
       "rights_holder": "Wiktionary contributors",
       "manual": false
+    },
+    "kotus:nykysuomensanalista2024.txt": {
+      "source_id": "kotus",
+      "url": "https://kaino.kotus.fi/lataa/nykysuomensanalista2024.txt",
+      "path": "data/raw/kotus/nykysuomensanalista2024.txt",
+      "size": 2855930,
+      "sha256": "bfa3d6a630fdff100d7765ee057f55f9b5b0c25045dbdfa809d3e4d1b4473cb3",
+      "fetched_at": "2026-12-13T18:07:29+00:00",
+      "last_modified": null,
+      "version": "2024 (updated 2025-04-11)",
+      "license": "CC-BY-4.0",
+      "rights_holder": "Kotimaisten kielten keskus (Kotus)",
+      "manual": true
     }
   }
 }

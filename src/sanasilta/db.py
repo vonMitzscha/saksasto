@@ -58,6 +58,14 @@ CREATE TABLE IF NOT EXISTS wikidata_translation (
   {PROVENANCE}
 );
 CREATE INDEX IF NOT EXISTS ix_wd_tr_lemma ON wikidata_translation(lemma);
+CREATE TABLE IF NOT EXISTS kotus_word (
+  id INTEGER PRIMARY KEY,
+  word TEXT NOT NULL, homonym INTEGER, pos_fi TEXT,
+  kotus_type INTEGER, gradation TEXT, type_optional INTEGER, gradation_optional INTEGER,
+  alternatives_json TEXT, raw TEXT,
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_kotus_word ON kotus_word(word);
 """
 
 
