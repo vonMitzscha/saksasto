@@ -31,6 +31,38 @@
       "inflecting_with_kotus_type_pct": 24.0,
       "inflecting_with_any_type_pct": 77.0,
       "shown_pairs_without_remaining_evidence": 0
+    },
+    "saksasto_fi-de_ccbysa_2026-12.zim": {
+      "size_mb": 315.4,
+      "seconds": 290.1,
+      "entries": 177920,
+      "german_pages": 40151,
+      "redirects": 4281458,
+      "html_pages": 250576,
+      "headwords": 177921,
+      "with_translation_pct": 19.7,
+      "top5000_with_translation_pct": 98.1,
+      "inflecting_with_table_pct": 98.6,
+      "top5000_with_table_pct": 99.5,
+      "inflecting_with_kotus_type_pct": 24.0,
+      "inflecting_with_any_type_pct": 77.0,
+      "shown_pairs_without_remaining_evidence": 0
+    },
+    "saksasto_fi-de_gpl_2026-12.zim": {
+      "size_mb": 315.8,
+      "seconds": 335.6,
+      "entries": 177920,
+      "german_pages": 40670,
+      "redirects": 4283955,
+      "html_pages": 251255,
+      "headwords": 177921,
+      "with_translation_pct": 20.0,
+      "top5000_with_translation_pct": 98.2,
+      "inflecting_with_table_pct": 98.7,
+      "top5000_with_table_pct": 99.5,
+      "inflecting_with_kotus_type_pct": 24.0,
+      "inflecting_with_any_type_pct": 77.0,
+      "shown_pairs_without_remaining_evidence": 0
     }
   }
 }

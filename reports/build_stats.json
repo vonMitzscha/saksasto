@@ -69,13 +69,14 @@
     "file": "saksasto_fi-de_ccbysa_2026-12_sample3000.zim"
   },
   "saksasto_fi-de_gpl_2026-12.zim": {
-    "entries": 177921,
+    "entries": 177920,
     "choices": 32662,
     "redirects": 4283954,
-    "german_pages": 43093,
-    "seconds": 330.8,
-    "size_bytes": 316748011,
+    "german_pages": 40670,
+    "seconds": 335.6,
+    "size_bytes": 315775281,
     "license": "GPL-3.0",
+    "commit": "30d22cf",
     "sources": [
       "apertium",
       "compound_enwikt",
@@ -104,13 +105,14 @@
     "file": "saksasto_fi-de_gpl_2026-12.zim"
   },
   "saksasto_fi-de_ccbysa_2026-12.zim": {
-    "entries": 177921,
+    "entries": 177920,
     "choices": 32502,
     "redirects": 4281457,
-    "german_pages": 39894,
-    "seconds": 297.8,
-    "size_bytes": 315263784,
+    "german_pages": 40151,
+    "seconds": 290.1,
+    "size_bytes": 315351665,
     "license": "CC-BY-SA-4.0",
+    "commit": "30d22cf",
     "sources": [
       "compound_enwikt",
       "dewikt",

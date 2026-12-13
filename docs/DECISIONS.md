@@ -176,6 +176,12 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   werden gestreamt. Beitrag je Formquelle („nur durch diese Quelle suchbar“) steht in `reports/build_stats.json`
   und im Build-Bericht.
 
+## 2026-12-13 – Formenstufe: core (gemessen)
+- **Messung (GPL-Ausgabe, voller Datenbestand):** `core` 4 281 457 Weiterleitungen, 316,7 MB, 5 min;
+  `all` (inkl. Possessivsuffixe/Klitika) 24 872 865 Weiterleitungen, **1 160,3 MB**, 9,5 min.
+- **Entscheidung:** `all` überschreitet 1 GB → Standard bleibt `core` (Regel aus CLAUDE.md). `all` ist weiter
+  mit `saksasto build --forms-level all` baubar (Datei `…_formsall.zim`).
+
 ## Offene Optionen (Nutzerentscheidung)
 - **SES (Suomen etymologinen sanakirja):** Lizenz CC BY 4.0 geklärt; wartet auf einen erlaubten
   Datenzugang (Export/Freigabe durch Kotus). Quelle `ses` vorbereitet, ausgeschaltet. Handgepflegte
