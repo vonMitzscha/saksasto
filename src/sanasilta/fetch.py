@@ -1,1 +1,165 @@
-"""Placeholder; implemented in a later phase."""
+"""Download sources into data/raw/ (resumable) and record them in MANIFEST.json."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from rich.progress import (
+    BarColumn,
+    DownloadColumn,
+    Progress,
+    TextColumn,
+    TimeRemainingColumn,
+    TransferSpeedColumn,
+)
+
+from .paths import MANIFEST_PATH, PROJECT_ROOT, resolve
+
+USER_AGENT = "sanasilta-build/0.1 (offline dictionary builder; python-urllib)"
+CHUNK = 1 << 20
+
+
+@dataclass
+class FetchResult:
+    key: str
+    status: str  # downloaded | cached | missing_manual | error
+    detail: str = ""
+
+
+def manifest_key(source_id: str, path: str) -> str:
+    return f"{source_id}:{Path(path).name}"
+
+
+def load_manifest() -> dict[str, Any]:
+    if MANIFEST_PATH.exists():
+        return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    return {"files": {}}
+
+
+def save_manifest(manifest: dict[str, Any]) -> None:
+    MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    manifest["files"] = dict(sorted(manifest["files"].items()))
+    MANIFEST_PATH.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def file_hash(path: Path, algo: str = "sha256") -> str:
+    h = hashlib.new(algo)
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(CHUNK), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _head(url: str) -> dict[str, str]:
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return {k.lower(): v for k, v in r.headers.items()}
+
+
+def _download(url: str, dest: Path, progress: Progress) -> dict[str, str]:
+    """Download url to dest, resuming from dest.part if present."""
+    part = dest.with_name(dest.name + ".part")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    headers = _head(url)
+    total = int(headers.get("content-length", 0)) or None
+    start = part.stat().st_size if part.exists() else 0
+    if total is not None and start > total:
+        part.unlink()
+        start = 0
+    req_headers = {"User-Agent": USER_AGENT}
+    if start:
+        req_headers["Range"] = f"bytes={start}-"
+    task = progress.add_task(dest.name, total=total, completed=start)
+    req = urllib.request.Request(url, headers=req_headers)
+    with urllib.request.urlopen(req, timeout=120) as r:
+        mode = "ab" if start and r.status == 206 else "wb"
+        if mode == "wb":
+            progress.update(task, completed=0)
+        with part.open(mode) as f:
+            for chunk in iter(lambda: r.read(CHUNK), b""):
+                f.write(chunk)
+                progress.advance(task, len(chunk))
+    if total is not None and part.stat().st_size != total:
+        raise IOError(f"size mismatch: got {part.stat().st_size}, expected {total}")
+    part.replace(dest)
+    return headers
+
+
+def fetch_all(cfg: dict[str, Any], source_ids: list[str], force: bool = False) -> list[FetchResult]:
+    manifest = load_manifest()
+    results: list[FetchResult] = []
+    progress = Progress(
+        TextColumn("{task.description}"),
+        BarColumn(),
+        DownloadColumn(),
+        TransferSpeedColumn(),
+        TimeRemainingColumn(),
+    )
+    with progress:
+        for sid in source_ids:
+            src = cfg["sources"][sid]
+            for spec in src.get("files", []):
+                key = manifest_key(sid, spec["path"])
+                dest = resolve(spec["path"])
+                entry = manifest["files"].get(key)
+                try:
+                    if dest.exists() and entry and not force:
+                        if dest.stat().st_size == entry["size"] and file_hash(dest) == entry["sha256"]:
+                            results.append(FetchResult(key, "cached"))
+                            continue
+                    headers: dict[str, str] = {}
+                    if not dest.exists() or force:
+                        if spec.get("manual"):
+                            results.append(
+                                FetchResult(key, "missing_manual", f"place file at {spec['path']} (download: {spec['url']})")
+                            )
+                            continue
+                        headers = _download(spec["url"], dest, progress)
+                        status = "downloaded"
+                    else:
+                        status = "cached"  # present (e.g. placed manually) but not yet in manifest
+                    sha256 = file_hash(dest)
+                    if spec.get("sha1") and file_hash(dest, "sha1") != spec["sha1"]:
+                        raise IOError("sha1 mismatch against published checksum")
+                    if spec.get("sha256") and sha256 != spec["sha256"]:
+                        raise IOError("sha256 mismatch against expected checksum")
+                    manifest["files"][key] = {
+                        "source_id": sid,
+                        "url": spec["url"],
+                        "path": str(dest.relative_to(PROJECT_ROOT)),
+                        "size": dest.stat().st_size,
+                        "sha256": sha256,
+                        "fetched_at": (entry or {}).get("fetched_at")
+                        if status == "cached" and entry
+                        else datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                        "last_modified": headers.get("last-modified", (entry or {}).get("last_modified")),
+                        "version": spec.get("version")
+                        or src.get("version")
+                        or src.get("git_commit")
+                        or headers.get("last-modified", (entry or {}).get("last_modified")),
+                        "license": src["license"],
+                        "rights_holder": src["rights_holder"],
+                        "manual": bool(spec.get("manual")),
+                    }
+                    save_manifest(manifest)
+                    results.append(FetchResult(key, status))
+                except (urllib.error.URLError, IOError, OSError) as e:
+                    results.append(FetchResult(key, "error", str(e)))
+    return results
+
+
+def source_version(manifest: dict[str, Any], source_id: str) -> str:
+    """Manifest-derived version string for a source (used as source_version in the DB)."""
+    vs = sorted(
+        {f["version"] or f["sha256"][:12] for f in manifest["files"].values() if f["source_id"] == source_id}
+    )
+    return "+".join(vs) if vs else "unknown"

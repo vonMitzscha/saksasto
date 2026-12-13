@@ -55,6 +55,8 @@ sources:
       - url: https://kaino.kotus.fi/lataa/nykysuomensanalista2024.txt
         path: data/raw/kotus/nykysuomensanalista2024.txt
         manual: true
+        version: "2024 (updated 2025-04-11)"
+        sha256: bfa3d6a630fdff100d7765ee057f55f9b5b0c25045dbdfa809d3e4d1b4473cb3
   apertium:
     name: "Apertium apertium-fin-deu"
     # Change to CC-BY-SA-4.0 if the rights holder grants an additional license;

@@ -34,9 +34,22 @@ def license_info(exclude_source: ExcludeOpt = None) -> None:
 
 
 @app.command()
-def fetch() -> None:
+def fetch(
+    exclude_source: ExcludeOpt = None,
+    force: Annotated[bool, typer.Option("--force", help="Re-download even if cached")] = False,
+) -> None:
     """Download all sources into data/raw/ and update MANIFEST.json."""
-    _not_yet("phase 1")
+    from .fetch import fetch_all
+
+    cfg = load_config()
+    results = fetch_all(cfg, enabled_sources(cfg, exclude_source), force=force)
+    failed = False
+    for r in results:
+        colour = {"downloaded": "green", "cached": "cyan"}.get(r.status, "red")
+        console.print(f"[{colour}]{r.status:15}[/{colour}] {r.key} {r.detail}")
+        failed |= r.status in ("error", "missing_manual")
+    if failed:
+        raise typer.Exit(code=1)
 
 
 @app.command()
