@@ -1,0 +1,17 @@
+# Finnish lexical entries with part of speech and source page.
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX dbnary:  <http://kaiko.getalp.org/dbnary#>
+PREFIX lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX lexvo:   <http://lexvo.org/id/iso639-3/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?entry ?word ?pos ?dbnaryPos ?page
+WHERE {
+  ?entry a ontolex:LexicalEntry ;
+         dcterms:language lexvo:fin ;
+         rdfs:label ?word .
+  OPTIONAL { ?entry lexinfo:partOfSpeech ?pos }
+  OPTIONAL { ?entry dbnary:partOfSpeech ?dbnaryPos }
+  OPTIONAL { ?page dbnary:describes ?entry }
+}

@@ -50,8 +50,26 @@ def test_unknown_source_rejected(cfg):
         enabled_sources(cfg, ["dictcc"])
 
 
-def test_fiwikt_disabled(cfg):
-    assert "fiwikt" not in enabled_sources(cfg)
+def test_new_sources_do_not_change_licenses(cfg):
+    sids = enabled_sources(cfg)
+    for sid in ("fiwikt", "fiwikt_dump", "wikidata"):
+        assert sid in sids
+    assert cfg["sources"]["wikidata"]["license"] == "CC0-1.0"
+    assert output_license(cfg, sids) == "GPL-3.0"
+    assert output_license(cfg, enabled_sources(cfg, ["apertium"])) == "CC-BY-SA-4.0"
+
+
+@pytest.mark.parametrize("sid", ["fiwikt", "fiwikt_dump", "wikidata"])
+def test_new_sources_excludable(cfg, sid):
+    assert sid not in enabled_sources(cfg, [sid])
+
+
+def test_wikidata_can_be_disabled(cfg):
+    import copy
+
+    c = copy.deepcopy(cfg)
+    c["sources"]["wikidata"]["enabled"] = False
+    assert "wikidata" not in enabled_sources(c)
 
 
 def test_attribution_both_editions(cfg):

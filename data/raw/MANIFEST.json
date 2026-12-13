@@ -1,0 +1,17 @@
+{
+  "files": {
+    "enwikt:kaikki.org-dictionary-Finnish.jsonl.gz": {
+      "source_id": "enwikt",
+      "url": "https://kaikki.org/dictionary/Finnish/kaikki.org-dictionary-Finnish.jsonl.gz",
+      "path": "data/raw/enwikt/kaikki.org-dictionary-Finnish.jsonl.gz",
+      "size": 273083325,
+      "sha256": "bc76b4fd95bf98b61cd68e1730f776c50c180b4b5ed83e24aa6ef28f25d0d787",
+      "fetched_at": "2026-12-13T18:03:21+00:00",
+      "last_modified": "Fri, 30 Oct 2026 23:18:40 GMT",
+      "version": "Fri, 30 Oct 2026 23:18:40 GMT",
+      "license": "CC-BY-SA-4.0",
+      "rights_holder": "Wiktionary contributors",
+      "manual": false
+    }
+  }
+}

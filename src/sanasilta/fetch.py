@@ -43,12 +43,20 @@ def load_manifest() -> dict[str, Any]:
     return {"files": {}}
 
 
-def save_manifest(manifest: dict[str, Any]) -> None:
+def save_manifest(manifest: dict[str, Any], updated_key: str | None = None) -> None:
+    """Write the manifest. With updated_key, re-read the file first and merge only that
+    entry, so concurrent fetch runs for different sources do not drop each other's entries."""
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if updated_key is not None:
+        on_disk = load_manifest()
+        on_disk["files"][updated_key] = manifest["files"][updated_key]
+        manifest = on_disk
     manifest["files"] = dict(sorted(manifest["files"].items()))
-    MANIFEST_PATH.write_text(
+    tmp = MANIFEST_PATH.with_suffix(".json.tmp")
+    tmp.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    tmp.replace(MANIFEST_PATH)
 
 
 def file_hash(path: Path, algo: str = "sha256") -> str:
@@ -150,7 +158,7 @@ def fetch_all(cfg: dict[str, Any], source_ids: list[str], force: bool = False) -
                         "rights_holder": src["rights_holder"],
                         "manual": bool(spec.get("manual")),
                     }
-                    save_manifest(manifest)
+                    save_manifest(manifest, updated_key=key)
                     results.append(FetchResult(key, status))
                 except (urllib.error.URLError, IOError, OSError) as e:
                     results.append(FetchResult(key, "error", str(e)))
