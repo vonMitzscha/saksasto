@@ -71,6 +71,17 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - Gespeichert als `fiwikt_sense.definition_fi` (Abschnitt „Selitys (fi.wiktionary)“). Die Anzeige wird
   in H2 (Design) mit entschieden – das Design ist noch nicht festgelegt, daher kommt die Frage dort mit.
 
+## 2026-12-13 – Kotus-Wortliste vorläufig unter LGPL, nur GPL-Ausgabe
+- **Entscheidung (Nutzer):** bis zur Klärung `kotus` über die LGPL, nur GPL-Ausgabe; die CC-BY-SA-Ausgabe
+  schließt `kotus` automatisch aus. Umgesetzt über `auto_exclude_if_incompatible`: Die Lizenz wird aus
+  den übrigen Quellen bestimmt, flexible Quellen bleiben nur, wenn sie mit dieser Lizenz vereinbar sind.
+- **Befund:** Downloadseite 2024 nennt CC BY 4.0, Datei selbst nennt nichts, die zitierte
+  Open-Data-Seite ist heute 404. → Klärung bei Kotus empfohlen.
+- **Folge für die CC-BY-SA-Ausgabe:** keine Kotus-Beugungstypen/Stufenwechsel; es bleiben die
+  Angaben aus enwikt (Klasse „9/kala“ u. ä.) und fi.wiktionary-Kopfvorlagen. Umfang im Herkunftsbericht.
+
 ## Offene Optionen (Nutzerentscheidung)
+- **SES (Suomen etymologinen sanakirja):** wartet auf Freigabe durch Kotus; Quelle `ses` vorbereitet,
+  ausgeschaltet. Handgepflegte Links in `data/ses_links.yaml` möglich (leer).
 - LLM-Übersetzung der englischen Glossen ins Deutsche: nicht umgesetzt (CLAUDE.md: keine maschinellen
   Übersetzungen in die Daten). Nur auf ausdrücklichen Wunsch, dann gekennzeichnet und abschaltbar.

@@ -78,7 +78,13 @@ sources:
         path: data/raw/wikidata/wikidata-20261209-lexemes.json.bz2
   kotus:
     name: "Kotimaisten kielten keskus: Nykysuomen sanalista 2024"
-    license: CC-BY-4.0
+    # Interim rule (user decision 2026-12-13) until Kotus clarifies: use via GNU LGPL
+    # (kotus.fi open-data page: "GNU LGPL, EUPL v. 1.1, CC BY-ND 3.0"); GPL edition only.
+    # The 2024 download page itself states CC BY 4.0 – switch to CC-BY-4.0 once confirmed.
+    license: LGPL
+    license_note: "LGPL / EUPL-1.1 / CC BY-ND 3.0 (kotus.fi open data); download page 2024: CC BY 4.0"
+    # Dropped automatically from editions whose license cannot admit it (CC BY-SA edition).
+    auto_exclude_if_incompatible: true
     rights_holder: "Kotimaisten kielten keskus (Kotus)"
     homepage: https://kotus.fi/sanakirjat/kielitoimiston-sanakirja/nykysuomen-sana-aineistot/nykysuomen-sanalista/
     files:
@@ -88,6 +94,17 @@ sources:
         manual: true
         version: "2024 (updated 2025-04-11)"
         sha256: bfa3d6a630fdff100d7765ee057f55f9b5b0c25045dbdfa809d3e4d1b4473cb3
+  ses:
+    # Suomen etymologinen sanakirja (kaino.kotus.fi/ses). NO open license known: no content is
+    # used and the site is never fetched automatically. Waiting for permission from Kotus.
+    # If granted: set enabled: true, set license, add files/parser; provenance, filter and
+    # attribution are already wired.
+    name: "Kotus: Suomen etymologinen sanakirja (SES)"
+    enabled: false
+    license: UNLICENSED
+    rights_holder: "Kotimaisten kielten keskus (Kotus)"
+    homepage: https://kaino.kotus.fi/ses/
+    files: []
   apertium:
     name: "Apertium apertium-fin-deu"
     # Change to CC-BY-SA-4.0 if the rights holder grants an additional license;
@@ -112,6 +129,7 @@ licenses:
   # Outbound licenses each inbound license allows for the combined work.
   compatible_outbound:
     CC0-1.0: [CC-BY-SA-4.0, GPL-3.0]         # public domain dedication
+    LGPL: [GPL-3.0]                          # LGPL 2.1 §3 / LGPL 3 -> GPL-3.0; not CC BY-SA
     CC-BY-4.0: [CC-BY-SA-4.0, GPL-3.0]       # FSF: CC BY 4.0 compatible with all GPL versions
     CC-BY-SA-4.0: [CC-BY-SA-4.0, GPL-3.0]    # CC 2015-10-08: one-way compatible with GPLv3
     GPL-3.0: [GPL-3.0]
@@ -155,7 +173,10 @@ attribution:
       Stand: {version}.
     kotus: >-
       Beugungstypen und Stufenwechsel: Nykysuomen sanalista 2024, Kotimaisten kielten keskus (Kotus),
-      Lizenz CC BY 4.0. Stand: {version}.
+      genutzt unter der GNU LGPL (Kotus nennt für die Wortliste LGPL, EUPL v1.1 und CC BY-ND 3.0;
+      die Downloadseite 2024 nennt CC BY 4.0). Stand: {version}.
+    ses: >-
+      Etymologie: Suomen etymologinen sanakirja, Kotimaisten kielten keskus (Kotus). Stand: {version}.
     apertium: >-
       Finnisch-deutsche Wortpaare: Apertium apertium-fin-deu, © Tommi A. (Flammie) Pirinen,
       Lizenz GPL-3.0, Git-Commit {version}.
@@ -180,6 +201,12 @@ translations:
 
 forms:
   level: core   # core | all
+
+# Hand-maintained links (lemma -> SES URL) shown as "Etymologie bei Kotus (SES, online)".
+# Only URLs, no SES content. File stays empty until the user fills it.
+ses_links:
+  enabled: true
+  path: data/ses_links.yaml
 
 llm_review:
   allow_api: false

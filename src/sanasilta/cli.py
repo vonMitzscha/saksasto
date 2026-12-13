@@ -6,7 +6,7 @@ import typer
 from rich.console import Console
 
 from .config import enabled_sources, load_config
-from .licensing import license_file_tag, output_license
+from .licensing import license_file_tag, resolve_edition
 
 app = typer.Typer(no_args_is_help=True, help="Sanasilta – Finnish-German dictionary builder")
 console = Console()
@@ -27,10 +27,11 @@ def _not_yet(phase: str) -> None:
 def license_info(exclude_source: ExcludeOpt = None) -> None:
     """Show which output license results from the selected sources."""
     cfg = load_config()
-    sids = enabled_sources(cfg, exclude_source)
-    lic = output_license(cfg, sids)
-    console.print(f"sources: {', '.join(sids)}")
-    console.print(f"output license: [bold]{lic}[/bold] (file tag: {license_file_tag(cfg, lic)})")
+    ed = resolve_edition(cfg, enabled_sources(cfg, exclude_source))
+    console.print(f"sources: {', '.join(ed.sources)}")
+    if ed.auto_excluded:
+        console.print(f"auto-excluded (license): {', '.join(ed.auto_excluded)}")
+    console.print(f"output license: [bold]{ed.license}[/bold] (file tag: {license_file_tag(cfg, ed.license)})")
 
 
 @app.command()
@@ -79,7 +80,9 @@ def parse(
     for sid in sids:
         sv = source_version(manifest, sid)
         files = _manifest_paths(cfg, sid)
-        missing = [str(f) for f in files if not f.exists()]
+        # English entries (enwikt) are only needed for the pivot in `merge`.
+        needed = [f for f in files if not (sid == "enwikt" and "English" in f.name)]
+        missing = [str(f) for f in needed if not f.exists()]
         if missing:
             console.print(f"[red]{sid}: missing {missing} – run fetch[/red]")
             raise typer.Exit(1)
@@ -100,6 +103,17 @@ def parse(
 
             console.print("wikidata: streaming lexeme dump …")
             stats, unmapped = parse_lexemes(con, iter_lexemes(files[0]), sv), None
+        elif sid == "enwikt":
+            from .parse_kaikki import iter_jsonl, parse_entries, write_unmapped_report
+
+            fi_file = next(f for f in files if "Finnish" in f.name)
+            console.print("enwikt: streaming Finnish entries …")
+            stats, unmapped = parse_entries(con, iter_jsonl(fi_file), sv, f"enwikt:{fi_file.name}")
+            write_unmapped_report(unmapped, REPORTS_DIR / "unmapped_tags.md")
+        elif sid == "apertium":
+            from .parse_apertium import parse_dix
+
+            stats, unmapped = parse_dix(con, next(f for f in files if f.suffix == ".dix"), sv), None
         elif sid == "kotus":
             from .parse_kotus import parse_kotus
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dictionary>
+  <sdefs><sdef n="n"/><sdef n="vblex"/><sdef n="nt"/><sdef n="f"/></sdefs>
+  <section id="main" type="standard">
+    <e><p><l>talo<s n="n"/></l><r>Haus<s n="n"/><s n="nt"/></r></p></e>
+    <e r="LR"><p><l>mennä<s n="vblex"/></l><r>fahren<s n="vblex"/></r></p></e>
+    <e><p><l>uida<s n="vblex"/></l><r>Rad<b/>fahren<s n="vblex"/></r></p></e>
+    <e><i>OK<s n="ij"/></i></e>
+    <e><p><l>voi<s n="n"/></l><r>Butter<s n="n"/><s n="f"/></r></p></e>
+  </section>
+</dictionary>

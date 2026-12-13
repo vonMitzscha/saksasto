@@ -3,6 +3,7 @@ import pytest
 from sanasilta.config import enabled_sources, load_config
 from sanasilta.licensing import (
     LicenseConflict,
+    resolve_edition,
     attribution_texts,
     license_file_tag,
     output_license,
@@ -24,7 +25,7 @@ def test_default_build_is_gpl(cfg):
 def test_without_apertium_is_ccbysa(cfg):
     sids = enabled_sources(cfg, ["apertium"])
     assert "apertium" not in sids
-    assert output_license(cfg, sids) == "CC-BY-SA-4.0"
+    assert resolve_edition(cfg, sids).license == "CC-BY-SA-4.0"
     assert license_file_tag(cfg, "CC-BY-SA-4.0") == "ccbysa"
 
 
@@ -33,14 +34,16 @@ def test_apertium_relicense_switches_output(cfg):
 
     c = copy.deepcopy(cfg)
     c["sources"]["apertium"]["license"] = "CC-BY-SA-4.0"
-    assert output_license(c, enabled_sources(c)) == "CC-BY-SA-4.0"
+    ed = resolve_edition(c, enabled_sources(c))
+    # kotus (LGPL) is then dropped automatically, everything else stays under CC BY-SA
+    assert ed.license == "CC-BY-SA-4.0" and ed.auto_excluded == ["kotus"]
 
 
 def test_unknown_license_conflicts(cfg):
     import copy
 
     c = copy.deepcopy(cfg)
-    c["sources"]["kotus"]["license"] = "CC-BY-NC-4.0"
+    c["sources"]["dewikt"]["license"] = "CC-BY-NC-4.0"
     with pytest.raises(LicenseConflict):
         output_license(c, enabled_sources(c))
 
@@ -56,7 +59,7 @@ def test_new_sources_do_not_change_licenses(cfg):
         assert sid in sids
     assert cfg["sources"]["wikidata"]["license"] == "CC0-1.0"
     assert output_license(cfg, sids) == "GPL-3.0"
-    assert output_license(cfg, enabled_sources(cfg, ["apertium"])) == "CC-BY-SA-4.0"
+    assert resolve_edition(cfg, enabled_sources(cfg, ["apertium"])).license == "CC-BY-SA-4.0"
 
 
 @pytest.mark.parametrize("sid", ["fiwikt", "fiwikt_dump", "wikidata"])
@@ -80,3 +83,31 @@ def test_attribution_both_editions(cfg):
     cc = attribution_texts(cfg, enabled_sources(cfg, ["apertium"]), {})
     assert cc["license"] == "CC-BY-SA-4.0"
     assert not any("Pirinen" in s for s in cc["sources"])
+
+
+def test_kotus_lgpl_only_in_gpl_edition(cfg):
+    gpl = resolve_edition(cfg, enabled_sources(cfg))
+    assert gpl.license == "GPL-3.0" and "kotus" in gpl.sources and gpl.auto_excluded == []
+    cc = resolve_edition(cfg, enabled_sources(cfg, ["apertium"]))
+    assert cc.license == "CC-BY-SA-4.0"
+    assert "kotus" not in cc.sources and cc.auto_excluded == ["kotus"]
+
+
+def test_kotus_cc_by_would_return_to_both(cfg):
+    import copy
+
+    c = copy.deepcopy(cfg)
+    c["sources"]["kotus"]["license"] = "CC-BY-4.0"
+    assert "kotus" in resolve_edition(c, enabled_sources(c, ["apertium"])).sources
+
+
+def test_ses_disabled_and_unlicensed(cfg):
+    assert "ses" not in enabled_sources(cfg)
+    with pytest.raises(LicenseConflict):
+        output_license(cfg, ["ses"])
+
+
+def test_attribution_cc_edition_drops_kotus(cfg):
+    cc = attribution_texts(cfg, enabled_sources(cfg, ["apertium"]), {})
+    assert cc["auto_excluded"] == ["kotus"]
+    assert not any("Kotus" in s for s in cc["sources"])

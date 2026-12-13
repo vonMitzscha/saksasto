@@ -9,6 +9,28 @@ from .paths import DB_PATH
 
 PROVENANCE = "source_id TEXT NOT NULL, source_version TEXT NOT NULL, source_ref TEXT NOT NULL"
 
+# Core tables (filled from enwikt by parse_kaikki; other sources merge in during phase 3).
+CORE = f"""
+CREATE TABLE IF NOT EXISTS lemma (
+  id INTEGER PRIMARY KEY, word TEXT NOT NULL, pos TEXT NOT NULL,
+  kotus_type INTEGER, gradation TEXT, etymology TEXT, source_url TEXT,
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_lemma_word ON lemma(word);
+CREATE TABLE IF NOT EXISTS sense (
+  id INTEGER PRIMARY KEY, lemma_id INTEGER NOT NULL REFERENCES lemma(id),
+  gloss_en TEXT, tags_json TEXT, raw_tags_json TEXT, examples_json TEXT, "order" INTEGER,
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_sense_lemma ON sense(lemma_id);
+CREATE TABLE IF NOT EXISTS form (
+  form TEXT NOT NULL, lemma_id INTEGER NOT NULL REFERENCES lemma(id), tags_json TEXT,
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_form_form ON form(form);
+CREATE INDEX IF NOT EXISTS ix_form_lemma ON form(lemma_id);
+"""
+
 # Staging tables for fi.wiktionary (DBnary + own dump parser) and Wikidata lexemes.
 # Core tables (lemma, sense, form, translation_de, source) are added in phase 2/3.
 SCHEMA = f"""
@@ -58,6 +80,13 @@ CREATE TABLE IF NOT EXISTS wikidata_translation (
   {PROVENANCE}
 );
 CREATE INDEX IF NOT EXISTS ix_wd_tr_lemma ON wikidata_translation(lemma);
+CREATE TABLE IF NOT EXISTS apertium_pair (
+  id INTEGER PRIMARY KEY, fi TEXT NOT NULL, de TEXT NOT NULL, pos TEXT, de_gender TEXT,
+  direction TEXT NOT NULL,           -- 'both' | 'LR' (fi->de only) | 'RL' (de->fi only)
+  fi_tags TEXT, de_tags TEXT,
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_apertium_fi ON apertium_pair(fi);
 CREATE TABLE IF NOT EXISTS kotus_word (
   id INTEGER PRIMARY KEY,
   word TEXT NOT NULL, homonym INTEGER, pos_fi TEXT,
@@ -73,9 +102,10 @@ def connect(path: Path | str = DB_PATH) -> sqlite3.Connection:
     path = Path(path) if str(path) != ":memory:" else path
     if isinstance(path, Path):
         path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(path)
+    con = sqlite3.connect(path, timeout=600)
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA synchronous=NORMAL")
+    con.executescript(CORE)
     con.executescript(SCHEMA)
     return con
 

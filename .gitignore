@@ -22,3 +22,5 @@ reports/*.jsonl
 
 # logs
 reports/*_log.txt
+!data/ses_links.yaml
+!data/overrides.yaml

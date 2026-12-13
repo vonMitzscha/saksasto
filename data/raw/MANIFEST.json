@@ -1,5 +1,18 @@
 {
   "files": {
+    "enwikt:kaikki.org-dictionary-English.jsonl.gz": {
+      "source_id": "enwikt",
+      "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz",
+      "path": "data/raw/enwikt/kaikki.org-dictionary-English.jsonl.gz",
+      "size": 534186395,
+      "sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      "fetched_at": "2026-12-13T18:14:25+00:00",
+      "last_modified": "Fri, 30 Oct 2026 23:09:26 GMT",
+      "version": "Fri, 30 Oct 2026 23:09:26 GMT",
+      "license": "CC-BY-SA-4.0",
+      "rights_holder": "Wiktionary contributors",
+      "manual": false
+    },
     "enwikt:kaikki.org-dictionary-Finnish.jsonl.gz": {
       "source_id": "enwikt",
       "url": "https://kaikki.org/dictionary/Finnish/kaikki.org-dictionary-Finnish.jsonl.gz",
@@ -12,19 +25,6 @@
       "license": "CC-BY-SA-4.0",
       "rights_holder": "Wiktionary contributors",
       "manual": false
-    },
-    "kotus:nykysuomensanalista2024.txt": {
-      "source_id": "kotus",
-      "url": "https://kaino.kotus.fi/lataa/nykysuomensanalista2024.txt",
-      "path": "data/raw/kotus/nykysuomensanalista2024.txt",
-      "size": 2855930,
-      "sha256": "bfa3d6a630fdff100d7765ee057f55f9b5b0c25045dbdfa809d3e4d1b4473cb3",
-      "fetched_at": "2026-12-13T18:07:29+00:00",
-      "last_modified": null,
-      "version": "2024 (updated 2025-04-11)",
-      "license": "CC-BY-4.0",
-      "rights_holder": "Kotimaisten kielten keskus (Kotus)",
-      "manual": true
     }
   }
 }
