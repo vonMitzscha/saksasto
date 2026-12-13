@@ -17,7 +17,7 @@ UI = {
         "choice_intro": "„{form}“ ist eine Form mehrerer Wörter:",
         "home_title": "Saksasto", "home_sub": "Finnisch – Deutsch · suomi – saksa",
         "home_lead": "Ein freies Lernwörterbuch Finnisch–Deutsch, das ohne Internet funktioniert. "
-                     "Zu jedem finnischen Wort findest du deutsche Übersetzungen, Bedeutungen mit Stil- und "
+                     "Zu jedem finnischen Wort findet man deutsche Übersetzungen, Bedeutungen mit Stil- und "
                      "Gebrauchsangaben, Beispiele, vollständige Beugungstabellen und die Herkunft.",
         "home_stats": "{words} Stichwörter · {forms} suchbare Wortformen",
         "features": "Was Saksasto kann",
@@ -29,9 +29,9 @@ UI = {
             ["Mehrdeutiges auflösen", "Formen wie kuusi oder voi führen auf eine Auswahlseite."],
             ["Auch Deutsch → Finnisch", "Deutsche Wörter führen zu ihren finnischen Entsprechungen."],
         ],
-        "howto": "So suchst du", "wotd": "Wort des Tages", "examples": "Beispieleinträge",
+        "howto": "Suche", "wotd": "Wort des Tages", "examples": "Beispieleinträge",
         "to_entry": "Zum Eintrag",
-        "howto_1": "Gib ein finnisches oder deutsches Wort in die Suche deines Kiwix-Programms ein – auch gebeugte Formen.",
+        "howto_1": "In der Suche des Kiwix-Programms kann man finnische oder deutsche Wörter eingeben – auch gebeugte Formen.",
         "howto_3": "kennzeichnet Übersetzungen, die über Englisch erschlossen sind.",
         "sources_title": "Quellen", "sources_more": "Versionen, Lizenzen und Namensnennung",
         "ex_notes": {"talo": "Substantiv mit Deklination", "olla": "Verb mit Konjugation",
