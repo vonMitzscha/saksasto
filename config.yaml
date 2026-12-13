@@ -225,11 +225,17 @@ external_links:
     label: "Kielitoimiston sanakirja (online)"
     # Format to be checked once by hand in a browser (not by script).
     url_template: "https://www.kielitoimistonsanakirja.fi/#/{lemma}"
+  ses:
+    # Per-entry link to SES. Article URLs need an internal etym_id, so a generic link only
+    # works with a stable GET search URL; check one by hand in a browser and enter it here
+    # (e.g. with {lemma}). null -> only hand-maintained links from data/ses_links.yaml.
+    enabled: true
+    label: "Etymologie bei Kotus (SES, online)"
+    url_template: null
 
-# Hand-maintained links (lemma -> SES URL) shown as "Etymologie bei Kotus (SES, online)".
-# Only URLs, no SES content. File stays empty until the user fills it.
+# Hand-maintained links (lemma -> SES URL), used by external_links.ses. Only URLs, no SES
+# content. File stays empty until the user fills it.
 ses_links:
-  enabled: true
   path: data/ses_links.yaml
 
 llm_review:

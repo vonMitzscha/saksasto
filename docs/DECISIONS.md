@@ -113,6 +113,13 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   Freigabe für einen gedrosselten Abruf mit Kontaktadresse; Kontakt laut Kotus-Seite:
   <https://kotus.fi/palaute-suomen-etymologisesta-sanakirjasta/>.
 
+## 2026-12-13 – SES zurückgestellt, nur Link
+- **Entscheidung (Nutzer):** SES vorerst beiseite; keine Daten, nur Verlinkung. Kein Umgehen der
+  Cloudflare-Prüfung (auch nicht mit dem Cookie aus der HAR-Datei).
+- **Umsetzung:** `external_links.ses` – zuerst handgepflegte Links aus `data/ses_links.yaml`, sonst eine
+  URL-Vorlage, falls eine stabile Such-URL von Hand im Browser gefunden wird (`url_template`, derzeit leer).
+  Parser und Quellen `ses`/`ses_ssa_de` bleiben vorbereitet und ausgeschaltet.
+
 ## Offene Optionen (Nutzerentscheidung)
 - **SES (Suomen etymologinen sanakirja):** Lizenz CC BY 4.0 geklärt; wartet auf einen erlaubten
   Datenzugang (Export/Freigabe durch Kotus). Quelle `ses` vorbereitet, ausgeschaltet. Handgepflegte
