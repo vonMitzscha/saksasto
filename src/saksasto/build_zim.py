@@ -74,7 +74,14 @@ def build(site: Site, cfg: dict[str, Any], out: Path) -> dict:
             "Tags": "_category:dictionary;_pictures:no;_videos:no;_details:yes;wiktionary;finnish;german",
         }.items():
             c.add_metadata(k, v)
-        c.add_illustration(icon_png(48), 48)
+        icons = PROJECT_ROOT / "static" / "icons"
+        if (icons / "icon_48.png").exists():
+            # Saksasto icon: white 's' on a systemBlue squircle (scripts/icon_s.py)
+            c.add_illustration((icons / "icon_48.png").read_bytes(), 48)
+            if (icons / "icon_96.png").exists():
+                c.add_illustration((icons / "icon_96.png").read_bytes(), 48, 48, 2.0)
+        else:
+            c.add_illustration(icon_png(48), 48)
         c.add_item(PageItem("-/style.css", "style", style_css(site.design), "text/css", False))
         c.add_item(PageItem("-/app.js", "app", (PROJECT_ROOT / "static/app.js").read_text(encoding="utf-8"),
                             "application/javascript", False))

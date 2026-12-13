@@ -182,6 +182,17 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - **Entscheidung:** `all` überschreitet 1 GB → Standard bleibt `core` (Regel aus CLAUDE.md). `all` ist weiter
   mit `saksasto build --forms-level all` baubar (Datei `…_formsall.zim`).
 
+## 2026-12-13 – Icon
+- **Entscheidung (Nutzer):** weißes kleines „s“ auf einem abgerundeten Quadrat in Apple-systemBlue (Entwurf A,
+  „ä“ durch „s“ ersetzt). ZIM-Illustration 48 px (@1) und 96 px (@2), erzeugt mit `scripts/icon_s.py`.
+- **Verworfen:** Sprechblasen fi/de, „sa“ mit Kasusfarben, Krüppelkieferzweig in S-Form (mehrere Iterationen,
+  „zu verspielt“). Entwürfe in `docs/design/icons/`.
+- Vorher war es eine generierte Pixel-„Brücke“ aus dem Arbeitsnamen Sanasilta.
+
+## 2026-12-13 – Hover nur auf dem Wort
+- Links mit Marken (Auch eine Form von, Auswahlseiten, deutsche Seiten) unterstreichen beim Hover nur das Wort,
+  nicht die Kasus-/Numerus-Marken (Nutzerhinweis).
+
 ## Offene Optionen (Nutzerentscheidung)
 - **SES (Suomen etymologinen sanakirja):** Lizenz CC BY 4.0 geklärt; wartet auf einen erlaubten
   Datenzugang (Export/Freigabe durch Kotus). Quelle `ses` vorbereitet, ausgeschaltet. Handgepflegte

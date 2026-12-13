@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a8cff"/><stop offset="1" stop-color="#0066dd"/></linearGradient></defs>
+<path d="M50,0 H150 C185,0 200,15 200,50 V150 C200,185 185,200 150,200 H50 C15,200 0,185 0,150 V50 C0,15 15,0 50,0 Z" fill="url(#g)"/>
+<text x="100" y="100" dominant-baseline="central" text-anchor="middle" font-family="-apple-system,'SF Pro Display','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="170" fill="#fff" dy="-6">s</text>
+</svg>

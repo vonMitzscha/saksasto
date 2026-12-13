@@ -169,3 +169,7 @@ details>summary.block-title{margin:0}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{details>summary::after,.toggle-all,.toc{display:none}}
+/* links that contain marks: underline only the word, never the marks */
+.notice-link:hover,.choice-item:hover,.fi-item:hover,.wotd-link:hover{text-decoration:none}
+.notice-link:hover b,.choice-item:hover b,.fi-item:hover b{text-decoration:underline}
+.gm,.lbl,.badge{text-decoration:none}
