@@ -10,17 +10,26 @@
 - Datei vom Nutzer abgelegt (2026-12-13): `data/raw/kotus/nykysuomensanalista2024.txt`,
   SHA-256 `bfa3d6a6…` (in `config.yaml` gepinnt).
 
-## Phase 1 – Abrufen: läuft (2026-12-13)
+## Phase 1 – Abrufen: läuft noch (Stand 2026-12-13 19:18)
 - `sanasilta fetch` implementiert (fortsetzbar über `.part`, SHA-256, Manifest merge-sicher).
-- Downloads gestartet: enwikt (fi + en), dewikt, apertium; separat fiwikt (DBnary), fiwikt_dump, wikidata.
-- Bei Abbruch: einfach `uv run sanasilta fetch` erneut – setzt fort.
+- Fertig: enwikt (fi + en), fiwikt (DBnary), fiwikt_dump, kotus (manuell). Läuft: dewikt, danach
+  apertium; wikidata (~40 min). Bei Abbruch: `uv run sanasilta fetch` erneut – setzt fort.
+  Danach `uv run sanasilta fetch` einmal ohne Filter laufen lassen (ergänzt fehlende Manifest-Einträge).
 
-## Ergänzung fi.wiktionary (Branch `feat/fiwikt-sources`) – in Arbeit
-- Erledigt: Quellen + Lizenzen, SPARQL-Abfragen, DBnary-Auswertung (läuft auf echten Daten),
-  Dump-Parser, Wikidata-Parser, Gegenprobe-Modul, Tests (Fixtures), Golden-Fälle, Doku.
-- DBnary-Kennzahlen: 172 166 Einträge, 133 347 Bedeutungen, 16 873 dt. Übersetzungen (12 150 Wörter).
-- Offen: Dump-Parser auf echten Daten + Gegenprobe (wartet auf Download), Wikidata (wartet auf
-  Download), Merge in Phase 3 (Konfidenz, Quellfamilie fiwikt), Herkunftsbericht, Merge nach `main`.
+## Phase 2 – Einlesen: teilweise
+- Fertig eingelesen: enwikt (181 121 Lemmata, 216 299 Bedeutungen, 30,9 Mio. Formen – Umfang wird
+  in Phase 5 über forms.level begrenzt), fiwikt (DBnary), fiwikt_dump, kotus (104 743 Wörter).
+- Offen: dewikt-Parser (schreiben), apertium (Parser fertig, Datei fehlt noch), wikidata (Parser fertig,
+  Datei fehlt noch). Danach `reports/unmapped_tags.md` prüfen, häufige Register-Tags ergänzen.
+
+## Ergänzungen 2026-12-13 (Branch `feat/fiwikt-sources`, nach `main` zusammengeführt)
+- fi.wiktionary: DBnary = Hauptweg (Gegenprobe: 96,2 % Übereinstimmung, 3,3 % Verlust, Grundlage 12 Tage alt),
+  Registerangaben aus dem eigenen Dump-Parser. Bericht `reports/fiwikt_crosscheck_2026-12-13.md`.
+- Kotus: CC BY 4.0 geklärt (beide Ausgaben); LGPL-Übergangsregel schaltbar.
+- SES: CC BY 4.0, aber kein erlaubter Massenzugang (Cloudflare) → Quelle aus, Parser fertig.
+  Wartet auf Export/Freigabe durch Kotus.
+- Kielitoimiston sanakirja: nur Link (config `external_links.kielitoimisto`); URL-Format von Hand prüfen.
 
 ## Nächster Schritt
-- Nach Abschluss der Downloads: Phase 2 (`parse` für enwikt, dewikt, kotus, apertium).
+- dewikt-Parser, dann apertium/wikidata einlesen, dann Phase 3 (`merge`: direkte Paare inkl. fiwikt/
+  wikidata als Quellfamilien, Pivot, Konfidenz, Herkunftsbericht mit „erstmals übersetzt durch …“).
