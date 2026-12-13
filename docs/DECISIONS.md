@@ -209,3 +209,14 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   Links in `data/ses_links.yaml` möglich (leer).
 - LLM-Übersetzung der englischen Glossen ins Deutsche: nicht umgesetzt (CLAUDE.md: keine maschinellen
   Übersetzungen in die Daten). Nur auf ausdrücklichen Wunsch, dann gekennzeichnet und abschaltbar.
+
+## 2026-12-13 – Startseite neu gestaltet (Nutzerwunsch, Vorbild DWDS)
+- **Aufbau:** großer Titel „Saksasto“ + Untertitel „Finnisch – Deutsch · suomi – saksa“, kurze Einleitung,
+  Kennzahlen (Stichwörter, suchbare Formen; aus dem Formenindex berechnet), Karte „Wort des Tages“ (Wort,
+  Wortart, direkte Übersetzungen, erster englischer Gloss), Beispieleinträge als Kacheln (talo, olla, kuusi,
+  talossa, mutsi, Haus), „Was Saksasto kann“ (6 Punkte + Suchhinweis), Quellenübersicht mit Links und Lizenz.
+- Quellenliste zeigt nur die in der jeweiligen Ausgabe enthaltenen Quellen (CC-BY-SA-Ausgabe ohne Apertium/Omorfi).
+- Obere Leiste entfällt auf der Startseite (Titel steht groß darunter). Ohne JS bleibt das Wort des Tages fest.
+- **Über / Lizenz:** neuer Abschnitt „Projekt“: Idee und Ausführung der Aggregation von Marc Eric Mitzscherling
+  (mitzscherling.digital); Angaben in `config.yaml` → `project.author`, `project.author_url`.
+- Kein Suchfeld auf der Startseite: Kiwix-Apps haben eigene Suche, ein Formular wäre nicht in allen Lesern nutzbar.

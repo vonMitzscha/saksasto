@@ -19,7 +19,29 @@ from .ses_links import load_ses_links
 SOURCE_NAMES = {"enwikt": "en.wiktionary", "dewikt": "de.wiktionary", "fiwikt": "fi.wiktionary (DBnary)",
                 "fiwikt_dump": "fi.wiktionary", "wikidata": "Wikidata", "kotus": "Kotus",
                 "apertium": "Apertium", "ses": "SES", "ses_ssa_de": "SES/SSA"}
-EXAMPLE_WORDS = ["talo", "olla", "kuusi", "voi", "mennä", "käydä", "mutsi", "kämppä", "kuin"]
+EXAMPLE_WORDS = ["talo", "olla", "kuusi", "talossa", "mutsi", "Haus"]
+# Start page source overview: (source ids, display name, link, role, license label)
+HOME_SOURCES = [
+    (("fiwikt", "fiwikt_dump"), "Wikisanakirja (fi.wiktionary)", "https://fi.wiktionary.org/",
+     "finnische Erklärungen, Gebrauchsangaben, deutsche Übersetzungen", "CC BY-SA 4.0"),
+    (("enwikt",), "English Wiktionary über kaikki.org", "https://kaikki.org/dictionary/Finnish/",
+     "Bedeutungen, Beispiele, Beugungstabellen, Herkunft; Brücke über Englisch", "CC BY-SA 4.0"),
+    (("dewikt",), "Deutsches Wiktionary", "https://de.wiktionary.org/",
+     "direkte Paare Deutsch–Finnisch", "CC BY-SA 4.0"),
+    (("wikidata",), "Wikidata-Lexeme", "https://www.wikidata.org/wiki/Wikidata:Lexicographical_data",
+     "Übersetzungen und Wortformen", "CC0"),
+    (("kotus",), "Kotus: Nykysuomen sanalista", "https://kotus.fi/sanakirjat/kielitoimiston-sanakirja/nykysuomen-sana-aineistot/nykysuomen-sanalista/",
+     "Beugungstyp und Stufenwechsel", "CC BY 4.0"),
+    (("apertium",), "Apertium fin–deu", "https://github.com/apertium/apertium-fin-deu",
+     "handgepflegte Wortpaare Finnisch–Deutsch", "GPL-3.0"),
+    (("omorfi",), "Omorfi", "https://github.com/flammie/omorfi",
+     "zusätzliche Wortformen für die Suche", "GPL-3.0"),
+]
+
+
+def fmt_int(n: int) -> str:
+    """German number format with a narrow no-break space as thousands separator."""
+    return f"{n:,}".replace(",", "\u202f")
 
 
 def style_css(design: str) -> str:
@@ -114,7 +136,10 @@ class Site:
             h = page["homographs"][0]
             t = next((t for t in h["translations"] if not t["pivot"] and t["confidence"] >= 0.9), None)
             if t:
-                out.append({"w": w, "t": t["term"]})
+                terms = [x["term"] for x in h["translations"] if not x["pivot"]][:3]
+                gloss = h["senses"][0]["gloss"].split(";")[0].strip() if h["senses"] else ""
+                out.append({"w": w, "t": ", ".join(terms), "p": h["pos_de"],
+                            "g": gloss if len(gloss) <= 90 else gloss[:88].rsplit(" ", 1)[0] + " …"})
             if len(out) >= limit:
                 break
         return out
@@ -122,8 +147,25 @@ class Site:
     def index(self) -> str:
         wotd = self._wotd_candidates()
         random.Random(42).shuffle(wotd)
-        examples = [w for w in EXAMPLE_WORDS if w in self.wordset]
-        return self._render("index.html", title="Saksasto", wotd=wotd or [{"w": "talo", "t": "Haus"}], examples=examples)
+        examples = []
+        for w in EXAMPLE_WORDS:
+            if w == "Haus":       # German headword page (exists when talo is included)
+                if "talo" in self.wordset:
+                    examples.append({"w": w, "lang": "de", "t": "talo"})
+                continue
+            if w == "talossa":    # inflected form -> redirect to talo
+                if "talo" in self.wordset:
+                    examples.append({"w": w, "lang": "fi", "t": "→ talo"})
+                continue
+            page = self.builder.build(w) if w in self.wordset else None
+            if page:
+                trs = [h["translations"][0]["term"] for h in page["homographs"] if h["translations"]]
+                examples.append({"w": w, "lang": "fi", "t": " · ".join(trs[:3])})
+        sources = [{"name": n, "url": u, "role": r, "license": lic} for ids, n, u, r, lic in HOME_SOURCES
+                   if self.enabled & set(ids)]
+        stats = {"words": fmt_int(len(self.words)), "forms": fmt_int(int(self.stats.get("redirects", 0)))}
+        return self._render("index.html", title="Saksasto", wotd=wotd or [{"w": "talo", "t": "Haus", "p": "", "g": ""}],
+                            examples=examples, home_sources=sources, stats=stats)
 
     def license_pages(self, commit: str = "unbekannt") -> list[tuple[str, str, str]]:
         manifest = load_manifest()
@@ -131,7 +173,16 @@ class Site:
         att = attribution_texts(self.cfg, sorted(self.enabled), versions)
         info = self.cfg["licenses"]["info"][att["license"]]
         files = [f for f in manifest["files"].values() if f["source_id"] in self.enabled]
-        body = ['<article class="entry" lang="de"><h1 class="headword">Über / Lizenz</h1>',
+        proj = self.cfg["project"]
+        credit = ""
+        if proj.get("author"):
+            who = html.escape(proj["author"])
+            if proj.get("author_url"):
+                u = html.escape(proj["author_url"])
+                who += f' (<a href="{u}" class="ext">{html.escape(proj["author_url"].split("//", 1)[-1].rstrip("/"))}</a>)'
+            credit = (f'<section class="block"><h2 class="block-title">Projekt</h2><p>Idee und Ausführung dieser '
+                      f'Aggregation: {who}.</p></section>')
+        body = ['<article class="entry" lang="de"><h1 class="headword">Über / Lizenz</h1>', credit,
                 f'<section class="block"><h2 class="block-title">Lizenz dieser Datei</h2><p>{html.escape(att["outbound"])}</p>',
                 f'<p><a href="{info["url"]}" class="ext">{html.escape(info["title"])}</a>'
                 + (' · <a href="gpl-3.0">Volltext</a>' if att["license"] == "GPL-3.0" else ' · <a href="cc-by-sa-4.0">Volltext</a>') + '</p></section>',

@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="{{ root }}-/style.css">
 </head>
 <body class="d-{{ design }}" data-expand="{{ ui.expand_all }}" data-collapse="{{ ui.collapse_all }}">
-<header class="topbar">
+{% block topbar %}<header class="topbar">
   <a class="brand" href="{{ root }}index{{ link_suffix }}">{{ ui.brand }}</a>
   <span class="brand-sub">{{ ui.brand_sub }}</span>
-</header>
+</header>{% endblock %}
 <main id="main">
 {% block main %}{% endblock %}
 </main>

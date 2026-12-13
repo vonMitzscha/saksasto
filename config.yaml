@@ -10,6 +10,9 @@ project:
   # Where the Corresponding Source (GPL edition) can be obtained.
   # null -> the license page says the source package is distributed together with the file.
   source_package_url: null
+  # Idea and execution of this aggregation (shown on the about/license page)
+  author: "Marc Eric Mitzscherling"
+  author_url: https://mitzscherling.digital
 
 # ---------------------------------------------------------------------------
 # Sources. Every source has a fixed source_id; every DB row carries it.

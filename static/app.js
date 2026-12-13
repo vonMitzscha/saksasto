@@ -47,9 +47,10 @@
     try {
       var list = JSON.parse(w.getAttribute("data-words"));
       var d = new Date(); var i = (d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) % list.length;
-      var a = w.querySelector(".wotd-link");
-      a.href = encodeURIComponent(list[i].w);
-      a.querySelector("b").textContent = list[i].w; a.querySelector("span").textContent = list[i].t;
+      var a = w.querySelector(".wotd-link"), it = list[i];
+      a.href = encodeURIComponent(it.w) + (/\.html$/.test(location.pathname) ? ".html" : "");
+      var set = function (sel, v) { var el = a.querySelector(sel); if (el) { el.textContent = v || ""; el.hidden = !v; } };
+      set(".wotd-word", it.w); set(".wotd-pos", it.p); set(".wotd-tr", it.t); set(".wotd-gloss", it.g);
     } catch (e) {}
   }
 })();

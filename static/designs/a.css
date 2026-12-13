@@ -23,7 +23,6 @@
 .block-src{background:transparent;padding:0 var(--s4)}
 .tr,.chip,.toggle-all{background-color:var(--fill)}
 .toggle-all{background:none}
-.home .chip{background:var(--fill)}
 
 /* semantic colours (marks + register labels only) */
 .c-red{--c:var(--red)}.c-orange{--c:var(--orange)}.c-yellow{--c:var(--yellow)}.c-green{--c:var(--green)}

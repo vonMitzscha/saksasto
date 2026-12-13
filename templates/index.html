@@ -1,22 +1,50 @@
 {% extends "base.html" %}
+{% block topbar %}{% endblock %}
 {% block main %}
 <article class="home" lang="de">
-  <p class="home-lead">{{ ui.home_lead }}</p>
-  <section class="block">
-    <h2 class="block-title">{{ ui.howto }}</h2>
-    <ul class="howto">
-      <li>{{ ui.howto_1 }} <a href="{{ 'talossa'|href }}" lang="fi">talossa</a> {{ ui.howto_1b }} <i lang="fi">talo</i>, <a href="{{ 'Haus'|de_href }}">Haus</a> {{ ui.howto_1b }} <i lang="fi">talo</i>.</li>
-      <li>{{ ui.howto_2 }}</li>
-      <li><span class="badge badge-pivot c-purple">EN</span> {{ ui.howto_3 }}</li>
+  <header class="hero">
+    <h1 class="hero-title">{{ ui.home_title }}</h1>
+    <p class="hero-sub">{{ ui.home_sub }}</p>
+    <p class="hero-lead">{{ ui.home_lead }}</p>
+    <p class="hero-stats">{{ ui.home_stats.format(**stats) }}</p>
+  </header>
+
+  <section class="block wotd" data-words='{{ wotd|tojson }}' aria-labelledby="wotd-h">
+    <h2 class="eyebrow" id="wotd-h">{{ ui.wotd }}</h2>
+    <a class="wotd-link" href="{{ wotd[0].w|href }}">
+      <b class="wotd-word" lang="fi">{{ wotd[0].w }}</b>
+      <span class="wotd-pos">{{ wotd[0].p }}</span>
+      <span class="wotd-tr">{{ wotd[0].t }}</span>
+      <span class="wotd-gloss" lang="en"{% if not wotd[0].g %} hidden{% endif %}>{{ wotd[0].g }}</span>
+      <span class="wotd-more">{{ ui.to_entry }} ›</span>
+    </a>
+  </section>
+
+  <section class="home-sec" aria-labelledby="ex-h">
+    <h2 class="block-title" id="ex-h">{{ ui.examples }}</h2>
+    <ul class="ex-grid">
+      {% for e in examples %}<li><a class="ex-card" href="{% if e.lang == 'de' %}{{ e.w|de_href }}{% else %}{{ e.w|href }}{% endif %}">
+        <b lang="{{ e.lang }}">{{ e.w }}</b>
+        <span class="ex-tr" lang="{{ 'fi' if e.lang == 'de' else 'de' }}">{{ e.t }}</span>
+        <span class="ex-note">{{ ui.ex_notes[e.w] }}</span>
+      </a></li>{% endfor %}
     </ul>
   </section>
-  <section class="block wotd" data-words='{{ wotd|tojson }}'>
-    <h2 class="block-title">{{ ui.wotd }}</h2>
-    <a class="wotd-link" href="{{ wotd[0].w|href }}"><b lang="fi">{{ wotd[0].w }}</b> <span>{{ wotd[0].t }}</span></a>
+
+  <section class="home-sec" aria-labelledby="feat-h">
+    <h2 class="block-title" id="feat-h">{{ ui.features }}</h2>
+    <ul class="feat-grid">
+      {% for f in ui.feat %}<li><b>{{ f[0] }}</b><span>{{ f[1] }}</span></li>{% endfor %}
+    </ul>
+    <p class="howto-note">{{ ui.howto_1 }} <span class="badge badge-pivot c-purple">EN</span> {{ ui.howto_3 }}</p>
   </section>
-  <section class="block">
-    <h2 class="block-title">{{ ui.examples }}</h2>
-    <p class="chips">{% for w in examples %}<a class="chip" href="{{ w|href }}" lang="fi">{{ w }}</a>{% endfor %}</p>
+
+  <section class="home-sec" aria-labelledby="src-h">
+    <h2 class="block-title" id="src-h">{{ ui.sources_title }}</h2>
+    <ul class="src-list block">
+      {% for s in home_sources %}<li><a href="{{ s.url }}" class="ext">{{ s.name }}</a><span class="src-lic">{{ s.license }}</span><span class="src-role">{{ s.role }}</span></li>{% endfor %}
+    </ul>
+    <p class="src-more"><a href="{{ root }}info/lizenz{{ link_suffix }}">{{ ui.sources_more }} ›</a></p>
   </section>
 </article>
 {% endblock %}
