@@ -335,9 +335,22 @@ def build(
 
 
 @app.command()
-def check() -> None:
-    """Run automatic checks and write reports/check_<date>.md."""
-    _not_yet("phase 6")
+def check(
+    zim: Annotated[Optional[list[str]], typer.Option("--zim", help="ZIM files in dist/ (default: all non-sample)")] = None,
+    skip_zimcheck: Annotated[bool, typer.Option("--skip-zimcheck")] = False,
+) -> None:
+    """Run automatic checks and write reports/check_<date>.md (exit 1 on errors)."""
+    from .checks import run_checks
+    from .db import connect
+    from .paths import DIST_DIR
+
+    cfg = load_config()
+    zims = [DIST_DIR / z for z in zim] if zim else sorted(
+        p for p in DIST_DIR.glob("*.zim") if "_sample" not in p.name and "_formsall" not in p.name)
+    ok, path = run_checks(connect(), cfg, zims, skip_zimcheck)
+    console.print(("[green]OK[/green] " if ok else "[red]FEHLER[/red] ") + str(path))
+    if not ok:
+        raise typer.Exit(1)
 
 
 @app.command("review-sample")

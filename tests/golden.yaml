@@ -1,29 +1,249 @@
-# Golden reference cases. Phase 6 extends this to ~100 cases.
-# fiwikt: cases typically well covered by fi.wiktionary (checked against the merged/staging data).
 fiwikt:
-  - {word: talo, de: Haus}
-  - {word: voi, de: Butter}
-  - {word: kuusi, de: sechs}
-  - {word: kuusi, de: Fichte}
-  - {word: mutsi, de: Mama}
-  - {word: olla, de: sein}
-  - {word: kissa, de: Katze}
-  - {word: koira, de: Hund}
-  - {word: vesi, de: Wasser}
-  - {word: kirja, de: Buch}
-  - {word: äiti, de: Mutter}
-  - {word: isä, de: Vater}
-  - {word: syödä, de: essen}
-  - {word: juoda, de: trinken}
-  - {word: mennä, de: gehen}
-  - {word: tulla, de: kommen}
-  - {word: hyvä, de: gut}
-  - {word: pieni, de: klein}
-  - {word: kaupunki, de: Stadt}
-  - {word: järvi, de: See}
+- word: talo
+  de: Haus
+- word: voi
+  de: Butter
+- word: kuusi
+  de: sechs
+- word: kuusi
+  de: Fichte
+- word: mutsi
+  de: Mama
+- word: olla
+  de: sein
+- word: kissa
+  de: Katze
+- word: koira
+  de: Hund
+- word: vesi
+  de: Wasser
+- word: kirja
+  de: Buch
+- word: äiti
+  de: Mutter
+- word: isä
+  de: Vater
+- word: syödä
+  de: essen
+- word: juoda
+  de: trinken
+- word: mennä
+  de: gehen
+- word: tulla
+  de: kommen
+- word: hyvä
+  de: gut
+- word: pieni
+  de: klein
+- word: kaupunki
+  de: Stadt
+- word: järvi
+  de: See
 fiwikt_register:
-  - {word: mutsi, tag: slang}        # {{yhteys|k=fi|slangia}} – only the dump parser sees this
+- word: mutsi
+  tag: slang
 fiwikt_kotus:
-  - {word: talo, kotus_type: 1}
-  - {word: kauppa, kotus_type: 9, gradation: B}
-  - {word: mutsi, kotus_type: 5}
+- word: talo
+  kotus_type: 1
+- word: kauppa
+  kotus_type: 9
+  gradation: B
+- word: mutsi
+  kotus_type: 5
+translations:
+- word: talo
+  de: Haus
+- word: koira
+  de: Hund
+- word: kissa
+  de: Katze
+- word: vesi
+  de: Wasser
+- word: kirja
+  de: Buch
+- word: äiti
+  de: Mutter
+- word: isä
+  de: Vater
+- word: kaupunki
+  de: Stadt
+- word: päivä
+  de: Tag
+- word: yö
+  de: Nacht
+- word: aurinko
+  de: Sonne
+- word: kuu
+  de: Mond
+- word: tähti
+  de: Stern
+- word: järvi
+  de: See
+- word: meri
+  de: Meer
+- word: metsä
+  de: Wald
+- word: puu
+  de: Baum
+- word: kukka
+  de: Blume
+- word: lintu
+  de: Vogel
+- word: kala
+  de: Fisch
+- word: leipä
+  de: Brot
+- word: maito
+  de: Milch
+- word: juusto
+  de: Käse
+- word: omena
+  de: Apfel
+- word: punainen
+  de: rot
+- word: sininen
+  de: blau
+- word: vihreä
+  de: grün
+- word: valkoinen
+  de: weiß
+- word: musta
+  de: schwarz
+- word: iso
+  de: groß
+- word: pieni
+  de: klein
+- word: hyvä
+  de: gut
+- word: uusi
+  de: neu
+- word: vanha
+  de: alt
+- word: syödä
+  de: essen
+- word: juoda
+  de: trinken
+- word: nukkua
+  de: schlafen
+- word: puhua
+  de: sprechen
+- word: lukea
+  de: lesen
+- word: kirjoittaa
+  de: schreiben
+- word: tulla
+  de: kommen
+- word: mennä
+  de: gehen
+- word: nähdä
+  de: sehen
+- word: kuulla
+  de: hören
+- word: tietää
+  de: wissen
+- word: antaa
+  de: geben
+- word: ottaa
+  de: nehmen
+- word: ostaa
+  de: kaufen
+- word: myydä
+  de: verkaufen
+- word: rakastaa
+  de: lieben
+- word: yksi
+  de: eins
+- word: kaksi
+  de: zwei
+- word: kolme
+  de: drei
+- word: käsi
+  de: Hand
+- word: silmä
+  de: Auge
+- word: sydän
+  de: Herz
+- word: lapsi
+  de: Kind
+- word: ihminen
+  de: Mensch
+- word: ystävä
+  de: Freund
+- word: koulu
+  de: Schule
+forms:
+- form: talossa
+  lemma: talo
+- form: menin
+  lemma: mennä
+- form: olen
+  lemma: olla
+- form: kävin
+  lemma: käydä
+- form: talojen
+  lemma: talo
+- form: koiran
+  lemma: koira
+- form: kirjat
+  lemma: kirja
+- form: söin
+  lemma: syödä
+- form: tein
+  lemma: tehdä
+- form: otin
+  lemma: ottaa
+- form: annoin
+  lemma: antaa
+- form: ostin
+  lemma: ostaa
+- form: puhuu
+  lemma: puhua
+- form: kaupungissa
+  lemma: kaupunki
+- form: metsään
+  lemma: metsä
+- form: järvellä
+  lemma: järvi
+- form: veteen
+  lemma: vesi
+- form: kädessä
+  lemma: käsi
+- form: lapset
+  lemma: lapsi
+- form: ihmisiä
+  lemma: ihminen
+- form: kirjoitin
+  lemma: kirjoittaa
+- form: luin
+  lemma: lukea
+- form: nukuin
+  lemma: nukkua
+- form: juoksen
+  lemma: juosta
+- form: ostettiin
+  lemma: ostaa
+- form: olisin
+  lemma: olla
+- form: menkää
+  lemma: mennä
+- form: taloon
+  lemma: talo
+- form: koirilla
+  lemma: koira
+- form: sydämen
+  lemma: sydän
+ambiguous:
+- form: kuusi
+- form: voi
+- form: tuli
+register:
+- word: mutsi
+  tag: slang
+- word: kämppä
+  tag: colloquial
+- word: faija
+  tag: slang
+- word: kundi
+  tag: slang
+- word: duuni
+  tag: colloquial

@@ -54,6 +54,10 @@
 - H2: Design A gewählt (Apple HIG), Nutzerwünsche umgesetzt, unslop-Feinschliff; Name saksasto.
 - Probe-ZIM beider Ausgaben (3 000 Lemmata) gebaut, zimcheck Pass.
 
+## Phase 5 – Vollbau: läuft (gestartet 2026-12-13 ~20:40)
+- Kette im Hintergrund, Log `reports/fullbuild_log.txt`: GPL core → CC BY-SA core → GPL all (Größenmessung).
+- Bei Abbruch: einzeln neu starten mit `uv run saksasto build [--exclude-source apertium] [--forms-level all]`.
+
 ## Nächster Schritt
 - Phase 4: Formenindex (core), Stichprobe 3000, Render + ZIM-Bau (beide Ausgaben), drei Designvorschläge
   → Haltepunkt H2.
