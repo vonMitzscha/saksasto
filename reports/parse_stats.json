@@ -355,7 +355,7 @@
     "entries": 172530,
     "senses": 186776,
     "senses_with_tags": 11392,
-    "translations_de": 16745,
+    "translations_de": 16708,
     "with_kotus_type": 54490,
     "top_unmapped_labels": [
       [
@@ -535,5 +535,13 @@
     "duplicates": 27,
     "fi_entries": 2781,
     "pairs_from_fi_entries": 817
+  },
+  "wikidata": {
+    "source_version": "20261209",
+    "fi_lexemes": 2964,
+    "fi_forms": 25589,
+    "fi_form_features_unmapped": 2630,
+    "fi_senses": 3135,
+    "translations_de": 8
   }
 }

@@ -15,10 +15,10 @@ Erzeugt von `sanasilta crosscheck-fiwikt`. Deutsche Übersetzungen, normalisiert
 | | DBnary | Dump-Parser |
 |---|---:|---:|
 | Wörter mit dt. Übersetzung | 12150 | 11909 |
-| Paare (Wort, dt. Term) | 16352 | 16269 |
-| davon in beiden | 15727 | 15727 |
+| Paare (Wort, dt. Term) | 16352 | 16240 |
+| davon in beiden | 15722 | 15722 |
 
-Verlust DBnary gegenüber Dump: **3.3%** (Schwelle 10 %). Alter der DBnary-Grundlage: **12 Tage** (Schwelle 183).
+Verlust DBnary gegenüber Dump: **3.2%** (Schwelle 10 %). Alter der DBnary-Grundlage: **12 Tage** (Schwelle 183).
 
 ## Entscheidung: Hauptweg = **dbnary**
 

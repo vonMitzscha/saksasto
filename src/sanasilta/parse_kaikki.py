@@ -12,7 +12,7 @@ from typing import Iterator
 
 import orjson
 
-from .tags_de import GRAMMAR, IGNORED, REGISTER
+from .tags_de import GRAMMAR, IGNORED, REGISTER, USAGE
 
 WIKT_URL = "https://en.wiktionary.org/wiki/"
 CLASS_RE = re.compile(r"^(\d+)/\w+")
@@ -80,8 +80,9 @@ def parse_entries(con: sqlite3.Connection, entries: Iterator[dict], source_versi
                 stats["senses_without_gloss"] += 1
                 continue
             tags = s.get("tags") or []
+            stats["senses_with_extraction_error"] += "error-lua-exec" in tags
             for t in tags:
-                if t not in REGISTER and t not in GRAMMAR and t not in IGNORED:
+                if t not in REGISTER and t not in USAGE and t not in GRAMMAR and t not in IGNORED:
                     unmapped[t] += 1
             examples = [
                 {"text": x.get("text"), "translation": x.get("english") or x.get("translation")}

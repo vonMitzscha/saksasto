@@ -48,3 +48,9 @@ def test_write_entries_provenance():
     assert row == ("Mama", "fiwikt_dump", "20261201", "https://fi.wiktionary.org/wiki/mutsi#Käännökset")
     tags = con.execute("SELECT tags_json FROM fiwikt_sense").fetchone()[0]
     assert json.loads(tags) == ["slang"]
+
+
+def test_parenthesised_qualifier_is_not_a_term():
+    from sanasilta.parse_fiwikt_dump import parse_translation_line
+
+    assert parse_translation_line("[[fahren]] (''[[ajoneuvo]]lla''), [[gehen]]") == [("fahren", None), ("gehen", None)]

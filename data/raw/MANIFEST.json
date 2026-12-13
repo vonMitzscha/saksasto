@@ -142,6 +142,19 @@
       "license": "CC-BY-4.0",
       "rights_holder": "Kotimaisten kielten keskus (Kotus)",
       "manual": true
+    },
+    "wikidata:wikidata-20261209-lexemes.json.bz2": {
+      "source_id": "wikidata",
+      "url": "https://dumps.wikimedia.org/wikidatawiki/entities/20261209/wikidata-20261209-lexemes.json.bz2",
+      "path": "data/raw/wikidata/wikidata-20261209-lexemes.json.bz2",
+      "size": 498895044,
+      "sha256": "00cd6ffa66fba7b7f189a80326ebba40459d0e7678be2069bd12a55eaa9a1692",
+      "fetched_at": "2026-12-13T18:26:39+00:00",
+      "last_modified": "Wed, 09 Dec 2026 04:04:36 GMT",
+      "version": "20261209",
+      "license": "CC0-1.0",
+      "rights_holder": "Wikidata contributors",
+      "manual": false
     }
   }
 }

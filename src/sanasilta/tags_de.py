@@ -35,16 +35,35 @@ GRAMMAR = {
     "superlative": "Superlativ",
 }
 
+# Usage / grammar notes shown next to senses (not register)
+USAGE = {
+    "transitive": "transitiv", "intransitive": "intransitiv", "ambitransitive": "transitiv/intransitiv",
+    "impersonal": "unpersönlich", "in-plural": "im Plural", "plural-normally": "meist im Plural",
+    "plural-only": "nur Plural", "in-compounds": "in Zusammensetzungen", "literally": "wörtlich",
+    "broadly": "im weiteren Sinne", "specifically": "im engeren Sinne", "especially": "besonders",
+    "usually": "meist", "often": "oft", "sometimes": "manchmal", "uncountable": "unzählbar",
+    "countable": "zählbar", "with-partitive": "mit Partitiv", "with-genitive": "mit Genitiv",
+    "with-adessive": "mit Adessiv", "with-elative": "mit Elativ", "with-illative": "mit Illativ",
+    "with-inessive": "mit Inessiv", "with-ablative": "mit Ablativ", "with-allative": "mit Allativ",
+    "with-translative": "mit Translativ", "with-essive": "mit Essiv", "with-infinitive": "mit Infinitiv",
+    "misspelling": "Falschschreibung", "initialism": "Initialwort", "acronym": "Akronym",
+    "contraction": "Kontraktion", "clipping": "Kurzwort", "collective": "Kollektivum",
+    "onomatopoeic": "lautmalerisch", "frequentative": "frequentativ", "indeclinable": "undeklinierbar",
+    "not-comparable": "nicht steigerbar", "attributive": "attributiv", "ellipsis": "Ellipse",
+    "alternative": "Nebenform", "Finland": "Finnland", "Sweden": "Schweden",
+}
+
 # Tags that are structural/internal and never shown (not reported as unmapped)
 IGNORED = {
     "table-tags", "inflection-template", "class", "canonical", "romanization",
     "error-unknown-tag", "no-gloss", "form-of", "alt-of", "multiword-construction",
     "auxiliary", "connegative", "noun-from-verb", "includes-article",
+    "error-lua-exec", "morpheme", "possibly", "front-vowel", "back-vowel",
 }
 
 
 def label(tag: str) -> str | None:
-    return REGISTER.get(tag) or GRAMMAR.get(tag)
+    return REGISTER.get(tag) or USAGE.get(tag) or GRAMMAR.get(tag)
 
 
 def is_register(tag: str) -> bool:

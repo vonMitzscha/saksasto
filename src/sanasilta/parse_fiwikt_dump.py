@@ -89,9 +89,16 @@ def parse_definition(line: str) -> tuple[list[str], str]:
     return labels, _plain(text)
 
 
+PAREN = re.compile(r"\([^()]*\)")
+
+
 def parse_translation_line(rest: str) -> list[tuple[str, str | None]]:
-    """Terms + genders from the part after 'saksa:'."""
+    """Terms + genders from the part after 'saksa:'. Parenthesised qualifiers such as
+    (''[[ajoneuvo]]lla'') are Finnish usage notes, not German terms, and are removed first."""
     out: list[tuple[str, str | None]] = []
+    prev = None
+    while prev != rest:
+        prev, rest = rest, PAREN.sub(" ", rest)
     code = mw.parse(rest)
     nodes = list(code.nodes)
     for i, node in enumerate(nodes):

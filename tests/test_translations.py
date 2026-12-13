@@ -64,6 +64,7 @@ def con(tmp_path):
     c.execute("INSERT INTO dewikt_pair(fi,de,de_gender,pos,direction,source_id,source_version,source_ref) VALUES ('talo','Haus','n','noun','de_entry','dewikt','d','https://de.wiktionary.org/wiki/Haus')")
     c.execute("INSERT INTO apertium_pair(fi,de,de_gender,pos,direction,source_id,source_version,source_ref) VALUES ('kuusi','Tanne','f','noun','both','apertium','a','x.dix:5')")
     c.execute("INSERT INTO apertium_pair(fi,de,pos,direction,source_id,source_version,source_ref) VALUES ('kuusi','sechs','num','both','apertium','a','x.dix:6')")
+    c.execute("INSERT INTO apertium_pair(fi,de,pos,direction,source_id,source_version,source_ref) VALUES ('talo','haus','noun','both','apertium','a','x.dix:7')")
     c.execute("INSERT INTO fiwikt_translation(entry_key,path,word,pos,de_term,source_id,source_version,source_ref) VALUES ('e','dbnary','talo','noun','Haus Gebäude','fiwikt','f','t1')")
     c.execute("INSERT INTO fiwikt_translation(entry_key,path,word,pos,de_term,source_id,source_version,source_ref) VALUES ('e','dump','talo','noun','Haus','fiwikt_dump','f','t2')")
     c.execute("INSERT INTO fiwikt_translation(entry_key,path,word,pos,de_term,source_id,source_version,source_ref) VALUES ('e','dump','talo','noun','Gebäude','fiwikt_dump','f','t3')")
@@ -83,7 +84,8 @@ def test_merge(con, tmp_path):
     origin, conf, sense_id, evj, gender = rows[(1, "Haus")]
     assert origin == "dewikt_direct" and gender == "n" and sense_id == 10
     srcs = {e["source_id"] for e in json.loads(evj)}
-    assert srcs == {"dewikt", "fiwikt_dump", "enwikt"}
+    assert srcs == {"dewikt", "fiwikt_dump", "enwikt", "apertium"}   # 'haus' merged into 'Haus'
+    assert (1, "haus") not in rows
     assert rows[(2, "Tanne")][1] == 0.0                 # removed by override, kept for traceability
     assert (3, "sechs") in rows                         # numeral lemma by part of speech
     assert all(r[0] for r in con.execute("SELECT source_id FROM translation_de"))
@@ -96,3 +98,14 @@ def test_provenance_report(con, tmp_path):
     p = write_provenance_report(con, CFG, {"x": 1}, path=tmp_path / "prov.md")
     text = p.read_text()
     assert "| `apertium` |" in text and "erst" in text
+
+
+def test_glued_dbnary_term_with_finnish_qualifier_dropped(con, tmp_path):
+    con.execute("INSERT INTO fiwikt_translation(entry_key,path,word,pos,de_term,source_id,source_version,source_ref) VALUES ('e','dbnary','talo','noun','Haus ajoneuvo','fiwikt','f','t9')")
+    con.execute("INSERT INTO fiwikt_translation(entry_key,path,word,pos,de_term,source_id,source_version,source_ref) VALUES ('e','dbnary','talo','noun','Rad fahren','fiwikt','f','t10')")
+    con.execute("INSERT INTO fiwikt_translation(entry_key,path,word,pos,de_term,source_id,source_version,source_ref) VALUES ('e','dump','talo','noun','Rad fahren','fiwikt_dump','f','t11')")
+    stats = merge(con, CFG, tmp_path / "none.yaml", {"dewikt", "fiwikt", "fiwikt_dump"})
+    terms = {r[0] for r in con.execute("SELECT de_term FROM translation_de")}
+    assert "Haus ajoneuvo" not in terms and "Haus Gebäude" not in terms
+    assert "Rad fahren" in terms
+    assert stats["dbnary_glued_terms_dropped"] == 2

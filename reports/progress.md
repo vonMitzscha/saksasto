@@ -10,17 +10,22 @@
 - Datei vom Nutzer abgelegt (2026-12-13): `data/raw/kotus/nykysuomensanalista2024.txt`,
   SHA-256 `bfa3d6a6…` (in `config.yaml` gepinnt).
 
-## Phase 1 – Abrufen: läuft noch (Stand 2026-12-13 19:18)
-- `sanasilta fetch` implementiert (fortsetzbar über `.part`, SHA-256, Manifest merge-sicher).
-- Fertig: enwikt (fi + en), fiwikt (DBnary), fiwikt_dump, kotus (manuell). Läuft: dewikt, danach
-  apertium; wikidata (~40 min). Bei Abbruch: `uv run sanasilta fetch` erneut – setzt fort.
-  Danach `uv run sanasilta fetch` einmal ohne Filter laufen lassen (ergänzt fehlende Manifest-Einträge).
+## Phase 1 – Abrufen: abgeschlossen (2026-12-13)
+- Alle Quellen geladen und im Manifest (SHA-256): enwikt (fi+en), dewikt, fiwikt, fiwikt_dump, wikidata,
+  kotus (manuell), apertium.
 
-## Phase 2 – Einlesen: teilweise
-- Fertig eingelesen: enwikt (181 121 Lemmata, 216 299 Bedeutungen, 30,9 Mio. Formen – Umfang wird
-  in Phase 5 über forms.level begrenzt), fiwikt (DBnary), fiwikt_dump, kotus (104 743 Wörter).
-- Offen: dewikt-Parser (schreiben), apertium (Parser fertig, Datei fehlt noch), wikidata (Parser fertig,
-  Datei fehlt noch). Danach `reports/unmapped_tags.md` prüfen, häufige Register-Tags ergänzen.
+## Phase 2 – Einlesen: abgeschlossen (2026-12-13)
+- enwikt 181 121 Lemmata / 216 299 Bedeutungen / 30,9 Mio. Formen; dewikt 17 792 Paare;
+  fiwikt (DBnary) 16 873, fiwikt_dump 16 708 dt. Übersetzungen; wikidata 2 964 Lexeme, 25 589 Formen,
+  nur 8 dt. Übersetzungen; kotus 104 743 Wörter; apertium 19 937 Paare.
+- Tags: Register + Gebrauchsangaben (transitiv, mit Partitiv …) auf Deutsch; `reports/unmapped_tags.md`.
+
+## Phase 3 – Zusammenführen: abgeschlossen (2026-12-13)
+- `sanasilta merge`: direkte Paare + Pivot (72 896 englische Tabellen), Konfidenz aus Belegen
+  (`translations.confidence`, neu berechenbar bei `--exclude-source`), Overrides, Kotus-Zuordnung.
+- 158 277 Paare, 56 005 angezeigt; 37 368 Lemmata mit Übersetzung (20,6 % aller Lemmata,
+  Anteil an den häufigsten 5 000 folgt in Phase 6); 1 536 Lemmata erst durch fi.wiktionary.
+- Bericht: `reports/provenance_2026-12-13.md`.
 
 ## Ergänzungen 2026-12-13 (Branch `feat/fiwikt-sources`, nach `main` zusammengeführt)
 - fi.wiktionary: DBnary = Hauptweg (Gegenprobe: 96,2 % Übereinstimmung, 3,3 % Verlust, Grundlage 12 Tage alt),
@@ -31,5 +36,5 @@
 - Kielitoimiston sanakirja: nur Link (config `external_links.kielitoimisto`); URL-Format von Hand prüfen.
 
 ## Nächster Schritt
-- dewikt-Parser, dann apertium/wikidata einlesen, dann Phase 3 (`merge`: direkte Paare inkl. fiwikt/
-  wikidata als Quellfamilien, Pivot, Konfidenz, Herkunftsbericht mit „erstmals übersetzt durch …“).
+- Phase 4: Formenindex (core), Stichprobe 3000, Render + ZIM-Bau (beide Ausgaben), drei Designvorschläge
+  → Haltepunkt H2.

@@ -210,9 +210,13 @@ def _direct_rows(con: sqlite3.Connection, stats: Counter) -> Iterator[tuple]:
     for w, t, g, pos, path, sid, sv, ref, sno, gloss in con.execute(
             "SELECT word, de_term, de_gender, pos, path, source_id, source_version, source_ref, sense_no, gloss_fi"
             " FROM fiwikt_translation"):
-        if path == "dbnary" and " " in t.strip():
+        if path == "dbnary" and " " in t.strip() and w in dump_terms:
+            # DBnary glues several links of one line ("Mutter Mutti", "fahren ajoneuvo").
+            # If the dump parser read the same page, does not have the full expression,
+            # but has one of its parts as a term, the DBnary term is a glued artefact.
+            full = norm(t)
             parts = [norm(p) for p in t.split()]
-            if len(parts) >= 2 and all(p in dump_terms.get(w, ()) for p in parts):
+            if full not in dump_terms[w] and any(p in dump_terms[w] for p in parts):
                 stats["dbnary_glued_terms_dropped"] += 1
                 continue
         yield w, t, g, pos, sid, sv, ref, {"path": path, "sense_no": sno, "gloss_fi": gloss}
@@ -232,7 +236,8 @@ def merge(con: sqlite3.Connection, cfg: dict[str, Any], overrides_path: Path,
     pairs: dict[tuple[int, str], dict] = {}
 
     def add(lemma_id, de, gender, item, sense_id=None):
-        key = (lemma_id, norm(de))
+        # case-insensitive within one lemma (Apertium has some lower-cased nouns: 'haus')
+        key = (lemma_id, norm(de).casefold())
         if not key[1]:
             stats["empty_term"] += 1
             return
@@ -283,7 +288,7 @@ def merge(con: sqlite3.Connection, cfg: dict[str, Any], overrides_path: Path,
         action = "remove" if rule in ov["remove"] else "downgrade"
         hit = 0
         for (lid, de_n), p in pairs.items():
-            if words.get(lid) == rule["fi"] and de_n == norm(rule["de"]):
+            if words.get(lid) == rule["fi"] and de_n == norm(rule["de"]).casefold():
                 p["evidence"].append({"source_id": "override", "action": action,
                                       "factor": rule.get("factor", 0.5), "reason": rule.get("reason")})
                 hit += 1
@@ -296,7 +301,8 @@ def merge(con: sqlite3.Connection, cfg: dict[str, Any], overrides_path: Path,
         conf = confidence(cfg, ev)
         origin = best_origin(ev)
         srcs = sorted({e["source_id"] for e in ev if e["source_id"] != "override"})
-        de_term = p["forms"].most_common(1)[0][0]
+        # display form: most frequent; ties -> capitalised variant first (German nouns)
+        de_term = sorted(p["forms"].items(), key=lambda kv: (-kv[1], not kv[0][:1].isupper()))[0][0]
         gender = p["genders"].most_common(1)[0][0] if p["genders"] else None
         sense_id = p["senses"].most_common(1)[0][0] if p["senses"] else None
         con.execute(
