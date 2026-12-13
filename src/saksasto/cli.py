@@ -354,9 +354,14 @@ def check(
 
 
 @app.command("review-sample")
-def review_sample(n: Annotated[int, typer.Option("--n")] = 300) -> None:
-    """Create a stratified review sample."""
-    _not_yet("phase 7")
+def review_sample(n: Annotated[int, typer.Option("--n")] = 300, seed: Annotated[int, typer.Option("--seed")] = 7) -> None:
+    """Create a stratified review sample (reports/review_input_<date>.jsonl)."""
+    from .db import connect
+    from .review import build_sample
+
+    cfg = load_config()
+    path = build_sample(connect(), cfg, set(enabled_sources(cfg)), n, seed)
+    console.print(f"review sample -> {path}")
 
 
 @app.command("all")

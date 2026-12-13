@@ -1,5 +1,4 @@
 # Manual corrections: ONLY removing or downgrading wrong pairs, never adding translations.
-# remove:   - {fi: kuusi, de: Tanne, reason: "Apertium: kuusi = Fichte, not Tanne"}
-# downgrade: - {fi: ..., de: ..., factor: 0.5, reason: "..."}
-remove: []
+remove:
+  - {fi: kuusi, de: Tanne, reason: "kuusi = Picea (Fichte); Tanne = Abies (pihta/jalokuusi). Apertium line 4277 and de.wiktionary; reported upstream: apertium/apertium-fin-deu#3"}
 downgrade: []

@@ -207,6 +207,12 @@ def _direct_rows(con: sqlite3.Connection, stats: Counter) -> Iterator[tuple]:
     dump_terms: dict[str, set[str]] = defaultdict(set)
     for w, t in con.execute("SELECT word, de_term FROM fiwikt_translation WHERE path='dump'"):
         dump_terms[w].add(norm(t))
+    # tokens of multi-word dump terms ("Reklame machen") that the dump does not list on their own
+    dump_tokens_only: dict[str, set[str]] = defaultdict(set)
+    for w, terms in dump_terms.items():
+        for term in terms:
+            if " " in term:
+                dump_tokens_only[w].update(tok for tok in term.split() if tok not in terms)
     for w, t, g, pos, path, sid, sv, ref, sno, gloss in con.execute(
             "SELECT word, de_term, de_gender, pos, path, source_id, source_version, source_ref, sense_no, gloss_fi"
             " FROM fiwikt_translation"):
@@ -219,6 +225,10 @@ def _direct_rows(con: sqlite3.Connection, stats: Counter) -> Iterator[tuple]:
             if full not in dump_terms[w] and any(p in dump_terms[w] for p in parts):
                 stats["dbnary_glued_terms_dropped"] += 1
                 continue
+        if path == "dbnary" and " " not in t.strip() and norm(t) in dump_tokens_only.get(w, ()):
+            # DBnary split a multi-word expression into single links ("Reklame", "machen")
+            stats["dbnary_fragment_dropped"] += 1
+            continue
         yield w, t, g, pos, sid, sv, ref, {"path": path, "sense_no": sno, "gloss_fi": gloss}
     for lemma, de, g, pos, sv, ref in con.execute(
             "SELECT lemma, de_term, de_gender, pos, source_version, source_ref FROM wikidata_translation"):

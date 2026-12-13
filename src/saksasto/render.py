@@ -235,7 +235,12 @@ class PageBuilder:
         self.ses_manual = ses_manual or {}
         self.link_suffix = ""
 
+    MARKED = {"vulgar", "offensive", "derogatory", "pejorative", "slang", "colloquial", "dated",
+              "archaic", "obsolete", "dialectal", "rare", "humorous", "childish", "euphemistic"}
+
     def _translations(self, lemma_id: int) -> list[dict]:
+        sense_tags = {sid: [t for t in json.loads(tj) if t in self.MARKED]
+                      for sid, tj in self.con.execute("SELECT id, tags_json FROM sense WHERE lemma_id=?", (lemma_id,))}
         out = []
         for tid, sense_id, de, g, evj in self.con.execute(
                 "SELECT id, sense_id, de_term, de_gender, evidence_json FROM translation_de WHERE lemma_id=?",
@@ -249,12 +254,16 @@ class PageBuilder:
                 continue
             srcs = sorted({e["source_id"] for e in ev if e["source_id"] not in self.excluded
                            and e["source_id"] != "override"})
-            out.append({"term": de, "gender": GENDER_DE.get(g or "", None),
+            if g and not de[:1].isupper():
+                g = None    # gender only for nouns (capitalised); dewikt/Apertium attach it to adverbs etc.
+            marks = tag_labels(sense_tags.get(sense_id, [])) if sense_id else []
+            out.append({"term": de, "gender": GENDER_DE.get(g or "", None), "register": marks,
                         "gender_color": GENDER_COLOR.get(g or "", "gray"), "confidence": conf,
                         "de_href": quote(de_path(de), safe="/") + self.link_suffix,
                         "pivot": origin == "enwikt_pivot", "origin": origin, "sources": srcs,
                         "sense_id": sense_id, "href_de": None})
-        out.sort(key=lambda t: (t["pivot"], -t["confidence"], t["term"].lower()))
+        # neutral translations first; register-marked ones (vulgar, slang, dated …) after them
+        out.sort(key=lambda t: (t["pivot"], bool(t["register"]), -t["confidence"], t["term"].lower()))
         return out
 
     def _fi_definitions(self, word: str, pos: str) -> list[dict]:
@@ -319,6 +328,8 @@ class PageBuilder:
                 vt = verb_table(forms)
                 table = {"kind": "verb", **vt} if vt else None
             tab = ", ".join(t["term"] for t in trs[:2]) or (senses[0]["gloss"].split(";")[0][:24] if senses else POS_DE.get(pos, pos))
+            if not senses and not trs:
+                continue   # empty homograph (e.g. an entry without glosses) – no empty tab
             homographs.append({
                 "pos": pos, "pos_de": POS_DE.get(pos, pos), "tab_label": tab, "color": POS_COLOR.get(pos, "blue"), "kotus_type": ktype, "kotus_source": ksrc,
                 "gradation": kgrad, "gradation_desc": GRADATION.get(kgrad or ""), "gradation_en": g_en,
@@ -326,6 +337,8 @@ class PageBuilder:
                 "senses": senses, "fi_definitions": fi_defs, "table": table, "etymology": etym,
                 "source_url": url,
             })
+        if not homographs:
+            return None
         also = []
         for w, tagsets in sorted(self.also.get(word, {}).items()):
             also.append({"word": w, "marks": describe_marks(tagsets[0])})
@@ -360,6 +373,8 @@ def describe_marks(tags: Iterable[str]) -> list[dict]:
     marks: list[dict] = []
     moods = {"indicative", "conditional", "imperative", "potential"}
     cases = [c for c in CASES if c in t]
+    if "fourth-person" in t and "noun-from-verb" in t:
+        return [{"text": "4. Inf.", "color": "gray", "num": True}]
     if cases and not (t & moods) and t & {"second-person", "third-person"}:
         n = "2." if "second-person" in t else "3."
         marks.append({"text": f"{n} Inf.", "color": "gray", "num": True})

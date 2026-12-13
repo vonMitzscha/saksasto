@@ -356,7 +356,7 @@
     "entries": 172530,
     "senses": 186776,
     "senses_with_tags": 11392,
-    "translations_de": 16708,
+    "translations_de": 16866,
     "with_kotus_type": 54490,
     "top_unmapped_labels": [
       [
@@ -524,10 +524,11 @@
   "apertium": {
     "source_version": "427758377b22eacf59006a872e3be431e79ac593",
     "skipped_empty": 67,
-    "pairs": 19937,
-    "direction_both": 18375,
+    "pairs": 19866,
+    "direction_both": 18320,
     "without_pos": 39,
-    "direction_RL": 1529,
+    "direction_RL": 1513,
+    "skipped_inflected_form_entries": 71,
     "direction_LR": 33
   },
   "dewikt": {

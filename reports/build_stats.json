@@ -67,5 +67,74 @@
       "only_from_wikidata": 255
     },
     "file": "saksasto_fi-de_ccbysa_2026-12_sample3000.zim"
+  },
+  "saksasto_fi-de_gpl_2026-12.zim": {
+    "entries": 177921,
+    "choices": 32662,
+    "redirects": 4283954,
+    "german_pages": 43093,
+    "seconds": 330.8,
+    "size_bytes": 316748011,
+    "license": "GPL-3.0",
+    "sources": [
+      "apertium",
+      "compound_enwikt",
+      "dewikt",
+      "enwikt",
+      "fiwikt",
+      "fiwikt_dump",
+      "kotus",
+      "omorfi",
+      "wikidata"
+    ],
+    "auto_excluded": [],
+    "form_index": {
+      "forms_enwikt_rows": 5230250,
+      "form_unique": 4283954,
+      "headword_unique": 154752,
+      "form_ambiguous": 32662,
+      "headword_ambiguous": 11951,
+      "redirects": 4283954,
+      "choice_pages": 32662,
+      "only_from_compound_enwikt": 2369,
+      "only_from_enwikt": 4289490,
+      "only_from_omorfi": 2657,
+      "only_from_wikidata": 892
+    },
+    "file": "saksasto_fi-de_gpl_2026-12.zim"
+  },
+  "saksasto_fi-de_ccbysa_2026-12.zim": {
+    "entries": 177921,
+    "choices": 32502,
+    "redirects": 4281457,
+    "german_pages": 39894,
+    "seconds": 297.8,
+    "size_bytes": 315263784,
+    "license": "CC-BY-SA-4.0",
+    "sources": [
+      "compound_enwikt",
+      "dewikt",
+      "enwikt",
+      "fiwikt",
+      "fiwikt_dump",
+      "kotus",
+      "wikidata"
+    ],
+    "auto_excluded": [
+      "omorfi"
+    ],
+    "form_index": {
+      "forms_enwikt_rows": 5230250,
+      "form_unique": 4281457,
+      "headword_unique": 154752,
+      "form_ambiguous": 32502,
+      "headword_ambiguous": 11889,
+      "redirects": 4281457,
+      "choice_pages": 32502,
+      "only_from_compound_enwikt": 2369,
+      "only_from_enwikt": 4290591,
+      "only_from_wikidata": 915
+    },
+    "file": "saksasto_fi-de_ccbysa_2026-12.zim"
   }
 }

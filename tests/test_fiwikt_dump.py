@@ -54,3 +54,20 @@ def test_parenthesised_qualifier_is_not_a_term():
     from saksasto.parse_fiwikt_dump import parse_translation_line
 
     assert parse_translation_line("[[fahren]] (''[[ajoneuvo]]lla''), [[gehen]]") == [("fahren", None), ("gehen", None)]
+
+
+def test_multiword_expression_is_one_term():
+    from saksasto.parse_fiwikt_dump import parse_translation_line
+
+    assert parse_translation_line("[[Reklame]] [[machen]], [[werben]]") == [("Reklame machen", None), ("werben", None)]
+    assert parse_translation_line("[[Mutter]] {{f}}; ''ark.'' [[Mutti]] {{f}}") == [("Mutter", "f"), ("Mutti", "f")]
+
+
+def test_bare_gender_letter():
+    from saksasto.parse_fiwikt_dump import parse_translation_line
+    assert parse_translation_line("[[Einöde]] f, [[Wüste]] f") == [("Einöde", "f"), ("Wüste", "f")]
+
+
+def test_template_followed_by_link_is_one_expression():
+    from saksasto.parse_fiwikt_dump import parse_translation_line
+    assert parse_translation_line("{{käännös|de|werben}}, {{käännös|de|Reklame}} [[machen]]") == [("werben", None), ("Reklame machen", None)]

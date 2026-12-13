@@ -14,10 +14,10 @@
   <section class="block block-tr" id="h{{ hi }}-de" lang="de">
     <h2 class="block-title">{{ ui.german }} <span class="block-sub">{{ h.pos_de }}</span></h2>
     {% set direct = h.translations|rejectattr("pivot")|list %}{% set pivot = h.translations|selectattr("pivot")|list %}
-    {% if direct %}<ul class="tr-list">{% for t in direct %}<li><a class="tr" href="{{ root }}{{ t.de_href }}"><span class="tr-term">{{ t.term }}</span>{% if t.gender %}<span class="gm c-{{ t.gender_color }}" title="{{ ui.gender }}">{{ t.gender }}</span>{% endif %}</a></li>{% endfor %}</ul>{% endif %}
+    {% if direct %}<ul class="tr-list">{% for t in direct %}<li><a class="tr" href="{{ root }}{{ t.de_href }}"><span class="tr-term">{{ t.term }}</span>{% if t.gender %}<span class="gm c-{{ t.gender_color }}" title="{{ ui.gender }}">{{ t.gender }}</span>{% endif %}{% for l in t.register %}<span class="lbl lbl-{{ l.kind }} c-{{ l.color }}">{{ l.text }}</span>{% endfor %}</a></li>{% endfor %}</ul>{% endif %}
     {% if pivot %}
       <p class="pivot-note"><span class="badge badge-pivot c-purple">EN</span> {{ pivot_label }}</p>
-      <ul class="tr-list tr-list-pivot">{% for t in pivot %}<li><a class="tr tr-pivot" href="{{ root }}{{ t.de_href }}"><span class="tr-term">{{ t.term }}</span>{% if t.gender %}<span class="gm c-{{ t.gender_color }}" title="{{ ui.gender }}">{{ t.gender }}</span>{% endif %}</a></li>{% endfor %}</ul>
+      <ul class="tr-list tr-list-pivot">{% for t in pivot %}<li><a class="tr tr-pivot" href="{{ root }}{{ t.de_href }}"><span class="tr-term">{{ t.term }}</span>{% if t.gender %}<span class="gm c-{{ t.gender_color }}" title="{{ ui.gender }}">{{ t.gender }}</span>{% endif %}{% for l in t.register %}<span class="lbl lbl-{{ l.kind }} c-{{ l.color }}">{{ l.text }}</span>{% endfor %}</a></li>{% endfor %}</ul>
     {% endif %}
     {% if not h.translations %}<p class="empty">{{ ui.no_translation }}</p>{% endif %}
   </section>

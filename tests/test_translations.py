@@ -116,3 +116,14 @@ def test_qualifier_is_split_off(con, tmp_path):
     merge(con, CFG, tmp_path / "none.yaml", {"dewikt"})
     row = con.execute("SELECT de_term, evidence_json FROM translation_de WHERE de_term='Gebäude'").fetchone()
     assert row and "(großes) Gebäude" in row[1]
+
+
+def test_dbnary_fragment_of_multiword_dropped(con, tmp_path):
+    for path, sid, term in [("dbnary", "fiwikt", "Reklame"), ("dbnary", "fiwikt", "machen"),
+                            ("dump", "fiwikt_dump", "Reklame machen")]:
+        con.execute("INSERT INTO fiwikt_translation(entry_key,path,word,pos,de_term,source_id,source_version,source_ref)"
+                    " VALUES ('e',?,'talo','noun',?,?,'v','r')", (path, term, sid))
+    stats = merge(con, CFG, tmp_path / "none.yaml", {"fiwikt", "fiwikt_dump"})
+    terms = {r[0] for r in con.execute("SELECT de_term FROM translation_de")}
+    assert "Reklame machen" in terms and "Reklame" not in terms and "machen" not in terms
+    assert stats["dbnary_fragment_dropped"] == 2

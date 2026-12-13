@@ -93,29 +93,45 @@ PAREN = re.compile(r"\([^()]*\)")
 
 
 def parse_translation_line(rest: str) -> list[tuple[str, str | None]]:
-    """Terms + genders from the part after 'saksa:'. Parenthesised qualifiers such as
-    (''[[ajoneuvo]]lla'') are Finnish usage notes, not German terms, and are removed first."""
-    out: list[tuple[str, str | None]] = []
+    """Terms + genders from the part after 'saksa:'. Terms are separated by ',' or ';' only, so
+    '[[Reklame]] [[machen]]' is ONE expression. Parenthesised qualifiers such as
+    (''[[ajoneuvo]]lla'') are Finnish usage notes and are removed first."""
     prev = None
     while prev != rest:
         prev, rest = rest, PAREN.sub(" ", rest)
     code = mw.parse(rest)
-    nodes = list(code.nodes)
-    for i, node in enumerate(nodes):
+    buf: list[str] = []
+    for node in code.nodes:
         if isinstance(node, mw.nodes.Template):
             name = str(node.name).strip().lower()
             if name in ("käännös", "t", "t+", "kään"):
                 if node.has(1) and str(node.get(1).value).strip() == "de" and node.has(2):
-                    term = _plain(str(node.get(2).value))
                     g = str(node.get("suku").value).strip() if node.has("suku") else None
-                    if term:
-                        out.append((term, GENDER_TEMPLATES.get(g, g) if g else None))
-            elif name in GENDER_TEMPLATES and out and out[-1][1] is None:
-                out[-1] = (out[-1][0], GENDER_TEMPLATES[name])
+                    buf.append(_plain(str(node.get(2).value)) + (f"\x00{g}\x00" if g else ""))
+            elif name in GENDER_TEMPLATES:
+                buf.append(f"\x00{name}\x00")
         elif isinstance(node, mw.nodes.Wikilink):
-            target = str(node.text if node.text else node.title).strip()
-            if target and ":" not in str(node.title):
-                out.append((_plain(target), None))
+            if ":" not in str(node.title):
+                buf.append(str(node.text if node.text else node.title).strip())
+        elif isinstance(node, mw.nodes.Text):
+            buf.append(str(node))
+        # other nodes (tags, comments, formatting) are dropped
+    text = "".join(buf).replace("\n", " ")
+    # italic / bold qualifiers such as ''ark.'' are Finnish usage notes, not part of the term
+    text = re.sub(r"'{2,3}[^']*?'{2,3}", " ", text)
+    out: list[tuple[str, str | None]] = []
+    for seg in re.split(r"[,;]", text):
+        genders = re.findall(r"\x00([a-z]+)\x00", seg)
+        term = re.sub(r"\x00[a-z]+\x00", " ", seg)
+        term = re.sub(r"''+", "", term)
+        term = re.sub(r"\s+", " ", term).strip(" .:–-")
+        if not term or not re.search(r"[A-Za-zÄÖÜäöüß]", term):
+            continue
+        m = re.match(r"^(.*\S)\s+(m|f|n|mf|pl)$", term)   # bare gender letter: "Einöde f"
+        if m and not genders:
+            term, genders = m.group(1), [m.group(2)]
+        g = genders[0] if genders else None
+        out.append((term, GENDER_TEMPLATES.get(g, g) if g else None))
     return out
 
 

@@ -258,7 +258,10 @@ translations:
     dewikt: 0.70
     fiwikt: 0.70
     wikidata: 0.60
-    apertium: 0.60
+    # Review round 1 (2026-12-13): Apertium-only pairs were wrong in ~35 % of the frequent-lemma
+    # sample (mikä -> warum, luja -> laut, todellinen -> aktuell). Below the display threshold
+    # on its own; Apertium now only confirms other sources.
+    apertium: 0.45
     ses: 0.45        # SSA glosses: short, partly historical
   # Apertium partly derives from Wiktionary: when combined with a Wiktionary family its
   # contribution is scaled by this factor ("confirming, not fully independent").
