@@ -68,3 +68,12 @@
 ## Nächster Schritt
 - Phase 4: Formenindex (core), Stichprobe 3000, Render + ZIM-Bau (beide Ausgaben), drei Designvorschläge
   → Haltepunkt H2.
+
+## 2026-12-13 22:34 – Release v2026.12.1 @ f75b46a (aktueller Stand)
+- Enthält: Icon „s“, Konjugation nach Modus (Redfox-Gliederung), einheitliche Marken (WebKit), Hover nur am Wort,
+  Startseite im DWDS-Stil (Sitzung saksasto-33, Commits bace55a/f75b46a).
+- dist/: saksasto_fi-de_gpl_2026-12.zim (317,0 MB), saksasto_fi-de_ccbysa_2026-12.zim (316,6 MB),
+  saksasto_source_2026-12.tar.zst (112,8 MB), RELEASE_NOTES.md, SHA256SUMS. Alle Prüfungen grün.
+- Hinweis: v2026.12 ist durch v2026.12.1 ersetzt (die v2026.12-Dateien in dist/ wurden überschrieben).
+- Zwei parallele Sitzungen auf einem Arbeitsverzeichnis haben sich Builds gegenseitig zerstört → künftig nur
+  eine Sitzung baut.
