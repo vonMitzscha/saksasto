@@ -1,5 +1,57 @@
 {
   "files": {
+    "apertium:AUTHORS": {
+      "source_id": "apertium",
+      "url": "https://raw.githubusercontent.com/apertium/apertium-fin-deu/427758377b22eacf59006a872e3be431e79ac593/AUTHORS",
+      "path": "data/raw/apertium/AUTHORS",
+      "size": 119,
+      "sha256": "8bb16e454affd826d28e1b90dc7d3411f50493c5b8ca1887c7c6f9d6998e82e6",
+      "fetched_at": "2026-12-13T18:19:54+00:00",
+      "last_modified": null,
+      "version": "427758377b22eacf59006a872e3be431e79ac593",
+      "license": "GPL-3.0",
+      "rights_holder": "Tommi A. (Flammie) Pirinen",
+      "manual": false
+    },
+    "apertium:COPYING": {
+      "source_id": "apertium",
+      "url": "https://raw.githubusercontent.com/apertium/apertium-fin-deu/427758377b22eacf59006a872e3be431e79ac593/COPYING",
+      "path": "data/raw/apertium/COPYING",
+      "size": 35148,
+      "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+      "fetched_at": "2026-12-13T18:19:55+00:00",
+      "last_modified": null,
+      "version": "427758377b22eacf59006a872e3be431e79ac593",
+      "license": "GPL-3.0",
+      "rights_holder": "Tommi A. (Flammie) Pirinen",
+      "manual": false
+    },
+    "apertium:apertium-fin-deu.fin-deu.dix": {
+      "source_id": "apertium",
+      "url": "https://raw.githubusercontent.com/apertium/apertium-fin-deu/427758377b22eacf59006a872e3be431e79ac593/apertium-fin-deu.fin-deu.dix",
+      "path": "data/raw/apertium/apertium-fin-deu.fin-deu.dix",
+      "size": 1573108,
+      "sha256": "1e11603caf0b8c8d0008e71e2be1ecd91374b6f63d3ed9248928819aef61bc1f",
+      "fetched_at": "2026-12-13T18:19:54+00:00",
+      "last_modified": null,
+      "version": "427758377b22eacf59006a872e3be431e79ac593",
+      "license": "GPL-3.0",
+      "rights_holder": "Tommi A. (Flammie) Pirinen",
+      "manual": false
+    },
+    "dewikt:raw-wiktextract-data.jsonl.gz": {
+      "source_id": "dewikt",
+      "url": "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz",
+      "path": "data/raw/dewikt/raw-wiktextract-data.jsonl.gz",
+      "size": 313595539,
+      "sha256": "1d176ad7247c339481d9b2926b7105bd285820c8de21f927e4be4eb2ff4288f2",
+      "fetched_at": "2026-12-13T18:19:53+00:00",
+      "last_modified": "Sun, 13 Dec 2026 03:30:50 GMT",
+      "version": "Sun, 13 Dec 2026 03:30:50 GMT",
+      "license": "CC-BY-SA-4.0",
+      "rights_holder": "Wiktionary-Autor:innen",
+      "manual": false
+    },
     "enwikt:kaikki.org-dictionary-English.jsonl.gz": {
       "source_id": "enwikt",
       "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz",
@@ -25,6 +77,71 @@
       "license": "CC-BY-SA-4.0",
       "rights_holder": "Wiktionary contributors",
       "manual": false
+    },
+    "fiwikt:fi_dbnary_enhancement_2026-12-01.ttl.bz2": {
+      "source_id": "fiwikt",
+      "url": "https://kaiko.getalp.org/static/ontolex/fi/fi_dbnary_enhancement_2026-12-01.ttl.bz2",
+      "path": "data/raw/fiwikt/fi_dbnary_enhancement_2026-12-01.ttl.bz2",
+      "size": 1149964,
+      "sha256": "89e7117b044c5d85109202cc1a6c12c4de959ad58b7cf17cc5b4a571dff45e1d",
+      "fetched_at": "2026-12-13T18:20:02+00:00",
+      "last_modified": null,
+      "version": "dbnary-2026-12-01 (fiwiktionary dump 20261201)",
+      "license": "CC-BY-SA-4.0",
+      "rights_holder": "Wikisanakirjan tekijät (Wiktionary contributors); DBnary extraction by Gilles Sérasset, GETALP",
+      "manual": false
+    },
+    "fiwikt:fi_dbnary_ontolex_2026-12-01.ttl.bz2": {
+      "source_id": "fiwikt",
+      "url": "https://kaiko.getalp.org/static/ontolex/fi/fi_dbnary_ontolex_2026-12-01.ttl.bz2",
+      "path": "data/raw/fiwikt/fi_dbnary_ontolex_2026-12-01.ttl.bz2",
+      "size": 13938224,
+      "sha256": "486a6cf24faf5d4235a1ac48bcfd041f2420f41827d413aa3393d26fc816c7c3",
+      "fetched_at": "2026-12-13T18:20:02+00:00",
+      "last_modified": null,
+      "version": "dbnary-2026-12-01 (fiwiktionary dump 20261201)",
+      "license": "CC-BY-SA-4.0",
+      "rights_holder": "Wikisanakirjan tekijät (Wiktionary contributors); DBnary extraction by Gilles Sérasset, GETALP",
+      "manual": false
+    },
+    "fiwikt:fi_dbnary_statistics_2026-12-01.ttl.bz2": {
+      "source_id": "fiwikt",
+      "url": "https://kaiko.getalp.org/static/ontolex/fi/fi_dbnary_statistics_2026-12-01.ttl.bz2",
+      "path": "data/raw/fiwikt/fi_dbnary_statistics_2026-12-01.ttl.bz2",
+      "size": 1405,
+      "sha256": "832a81b25eed20e5c3fb18259044456f9ab0df8953dfae02ead0546901012148",
+      "fetched_at": "2026-12-13T18:20:02+00:00",
+      "last_modified": null,
+      "version": "dbnary-2026-12-01 (fiwiktionary dump 20261201)",
+      "license": "CC-BY-SA-4.0",
+      "rights_holder": "Wikisanakirjan tekijät (Wiktionary contributors); DBnary extraction by Gilles Sérasset, GETALP",
+      "manual": false
+    },
+    "fiwikt_dump:fiwiktionary-20261201-pages-articles.xml.bz2": {
+      "source_id": "fiwikt_dump",
+      "url": "https://dumps.wikimedia.org/fiwiktionary/20261201/fiwiktionary-20261201-pages-articles.xml.bz2",
+      "path": "data/raw/fiwikt_dump/fiwiktionary-20261201-pages-articles.xml.bz2",
+      "size": 84631267,
+      "sha256": "e31a9c62938fde33f04ca05b9632bba4334200df7397aa2a470210e1dd43a873",
+      "fetched_at": "2026-12-13T18:20:02+00:00",
+      "last_modified": null,
+      "version": "20261201",
+      "license": "CC-BY-SA-4.0",
+      "rights_holder": "Wikisanakirjan tekijät (Wiktionary contributors)",
+      "manual": false
+    },
+    "kotus:nykysuomensanalista2024.txt": {
+      "source_id": "kotus",
+      "url": "https://kaino.kotus.fi/lataa/nykysuomensanalista2024.txt",
+      "path": "data/raw/kotus/nykysuomensanalista2024.txt",
+      "size": 2855930,
+      "sha256": "bfa3d6a630fdff100d7765ee057f55f9b5b0c25045dbdfa809d3e4d1b4473cb3",
+      "fetched_at": "2026-12-13T18:19:53+00:00",
+      "last_modified": null,
+      "version": "2024 (updated 2025-04-11)",
+      "license": "CC-BY-4.0",
+      "rights_holder": "Kotimaisten kielten keskus (Kotus)",
+      "manual": true
     }
   }
 }

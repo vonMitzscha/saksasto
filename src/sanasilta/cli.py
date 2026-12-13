@@ -110,6 +110,12 @@ def parse(
             console.print("enwikt: streaming Finnish entries …")
             stats, unmapped = parse_entries(con, iter_jsonl(fi_file), sv, f"enwikt:{fi_file.name}")
             write_unmapped_report(unmapped, REPORTS_DIR / "unmapped_tags.md")
+        elif sid == "dewikt":
+            from .parse_dewikt import parse_entries as parse_de
+            from .parse_kaikki import iter_jsonl
+
+            console.print("dewikt: streaming German Wiktionary extract …")
+            stats, unmapped = parse_de(con, iter_jsonl(files[0]), sv), None
         elif sid == "apertium":
             from .parse_apertium import parse_dix
 

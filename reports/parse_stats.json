@@ -519,5 +519,21 @@
         133
       ]
     ]
+  },
+  "apertium": {
+    "source_version": "427758377b22eacf59006a872e3be431e79ac593",
+    "skipped_empty": 67,
+    "pairs": 19937,
+    "direction_both": 18375,
+    "without_pos": 39,
+    "direction_RL": 1529,
+    "direction_LR": 33
+  },
+  "dewikt": {
+    "source_version": "Sun, 13 Dec 2026 03:30:50 GMT",
+    "pairs_from_de_entries": 16975,
+    "duplicates": 27,
+    "fi_entries": 2781,
+    "pairs_from_fi_entries": 817
   }
 }

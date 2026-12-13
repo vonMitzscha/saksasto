@@ -80,6 +80,13 @@ CREATE TABLE IF NOT EXISTS wikidata_translation (
   {PROVENANCE}
 );
 CREATE INDEX IF NOT EXISTS ix_wd_tr_lemma ON wikidata_translation(lemma);
+CREATE TABLE IF NOT EXISTS dewikt_pair (
+  id INTEGER PRIMARY KEY, fi TEXT NOT NULL, de TEXT NOT NULL, de_gender TEXT, pos TEXT,
+  direction TEXT NOT NULL,           -- 'de_entry' (German page lists Finnish) | 'fi_entry'
+  sense_index TEXT, sense_de TEXT,   -- German sense description of the translation table row
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_dewikt_fi ON dewikt_pair(fi);
 CREATE TABLE IF NOT EXISTS apertium_pair (
   id INTEGER PRIMARY KEY, fi TEXT NOT NULL, de TEXT NOT NULL, pos TEXT, de_gender TEXT,
   direction TEXT NOT NULL,           -- 'both' | 'LR' (fi->de only) | 'RL' (de->fi only)
