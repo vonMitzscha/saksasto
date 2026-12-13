@@ -80,8 +80,42 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - **Folge für die CC-BY-SA-Ausgabe:** keine Kotus-Beugungstypen/Stufenwechsel; es bleiben die
   Angaben aus enwikt (Klasse „9/kala“ u. ä.) und fi.wiktionary-Kopfvorlagen. Umfang im Herkunftsbericht.
 
+## 2026-12-13 – Kielitoimiston sanakirja: nur Link
+- **Entscheidung (Nutzer):** keine Inhalte, keine automatisierten Abrufe (auch nicht zur Prüfung oder
+  LLM-Nachkontrolle). Je Eintragsseite ein Link „Kielitoimiston sanakirja (online)“ auf
+  `https://www.kielitoimistonsanakirja.fi/#/<lemma>` (URL-kodiert), abschaltbar über
+  `external_links.kielitoimisto.enabled` (Standard an). Umsetzung: `src/sanasilta/external_links.py`.
+- **Offen:** URL-Format einmal von Hand im Browser prüfen. Hinweis: Eine (auskommentierte) Stelle in
+  der SES-Artikelseite verwendet die Form `https://www.kielitoimistonsanakirja.fi/ostaa` ohne `#/` –
+  bitte beide Formen im Browser testen; Änderung nur in `config.yaml`.
+
+## 2026-12-13 – Kotus-Wortliste: CC BY 4.0 (Übergangsregel aufgehoben)
+- **Befund:** Die offizielle Kotus-Übersicht „Aineistot verkossa“
+  (<https://kotus.fi/kotus/kieliaineistot/aineistot-verkossa/>) nennt „Nykysuomen sanalista (lisenssi
+  CC BY 4.0)“ und erklärt: „Aiemmin Kotus on käyttänyt myös GNU- ja EUPL-lisenssejä.“ Die Downloadseite
+  2024 nennt ebenfalls CC BY 4.0. LGPL/EUPL/CC BY-ND 3.0 betraf die alte Liste von 2007.
+- **Entscheidung:** Damit ist die Klärung erfolgt, die die Übergangsregel vorsah → `kotus` = CC BY 4.0, in
+  **beiden** Ausgaben. Der Mechanismus `auto_exclude_if_incompatible` bleibt; Rückkehr zur Übergangsregel
+  mit `sources.kotus.license: LGPL` (Test vorhanden).
+
+## 2026-12-13 – SES: Lizenz geklärt, Abruf blockiert
+- **Lizenz:** CC BY 4.0 laut Fußzeile jeder Artikelseite („Aineisto on julkaistu Creative Commons Nimeä 4.0
+  Kansainvälinen -lisenssillä“, „Viimeksi päivitetty 19.2.2026“).
+- **Abruf:** kaino.kotus.fi antwortet automatischen Clients – auch auf `/robots.txt` und `/ses/` – mit einer
+  Cloudflare-Browserprüfung (HTTP 403 „Just a moment…“). Der Betreiber schließt damit automatisierte Zugriffe
+  aus; wir umgehen das nicht (keine Cookies aus der HAR-Datei, kein Headless-Browser, kein vorgetäuschter
+  Browser-User-Agent). Kotus bietet für SES – anders als für Álgu, VKS, SMS u. a. – kein Download-Paket an.
+- **Stand:** Parser (`parse_ses.py`, Tabellen `ses_entry`, `ses_section`, `ses_abbreviation`) und Quellen
+  `ses` / `ses_ssa_de` (origin `ses_direct`) sind fertig und getestet (Fixture `ses_ostaa.html` aus der HAR,
+  ohne Cookies), aber ausgeschaltet. Indexgröße, Artikelzahl und Anteil deutscher Glossen können erst
+  ermittelt werden, wenn Daten auf erlaubtem Weg vorliegen.
+- **Weg nach vorn:** Kotus um einen Export bitten (z. B. XML wie bei den anderen Wörterbüchern) oder um eine
+  Freigabe für einen gedrosselten Abruf mit Kontaktadresse; Kontakt laut Kotus-Seite:
+  <https://kotus.fi/palaute-suomen-etymologisesta-sanakirjasta/>.
+
 ## Offene Optionen (Nutzerentscheidung)
-- **SES (Suomen etymologinen sanakirja):** wartet auf Freigabe durch Kotus; Quelle `ses` vorbereitet,
-  ausgeschaltet. Handgepflegte Links in `data/ses_links.yaml` möglich (leer).
+- **SES (Suomen etymologinen sanakirja):** Lizenz CC BY 4.0 geklärt; wartet auf einen erlaubten
+  Datenzugang (Export/Freigabe durch Kotus). Quelle `ses` vorbereitet, ausgeschaltet. Handgepflegte
+  Links in `data/ses_links.yaml` möglich (leer).
 - LLM-Übersetzung der englischen Glossen ins Deutsche: nicht umgesetzt (CLAUDE.md: keine maschinellen
   Übersetzungen in die Daten). Nur auf ausdrücklichen Wunsch, dann gekennzeichnet und abschaltbar.

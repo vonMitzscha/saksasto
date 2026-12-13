@@ -11,8 +11,9 @@ Geprüft am 2026-12-13 auf den Originalseiten. Zitate gekürzt auf je einen Satz
 | `fiwikt` | Finnisches Wiktionary über **DBnary** (`fi_dbnary_*_2026-12-01.ttl.bz2`, beruht auf fi-Dump 20261201) | CC BY-SA 4.0 | Wikisanakirjan tekijät; Extraktion DBnary (Gilles Sérasset, GETALP) | ja |
 | `fiwikt_dump` | Finnisches Wiktionary, offizieller Wikimedia-Dump `fiwiktionary-20261201-pages-articles.xml.bz2` (Gegenprobe/Ausweichweg) | CC BY-SA 4.0 (ältere Beiträge 3.0) | Wikisanakirjan tekijät | ja |
 | `wikidata` | Wikidata-Lexeme, Dump `wikidata-20261209-lexemes.json.bz2` (nur finnische + deutsche Lexeme) | CC0 1.0 | Wikidata-Mitwirkende | ja (keine Bedingungen) |
-| `kotus` | Kotus, *Nykysuomen sanalista 2024* (TXT, aktualisiert 11. 4. 2025) | **vorläufig GNU LGPL** (siehe unten; Downloadseite nennt CC BY 4.0) | Kotimaisten kielten keskus | ja, **nur GPL-Ausgabe** |
-| `ses` | Suomen etymologinen sanakirja (kaino.kotus.fi/ses) | ungeklärt | Kotus | **nicht verwendet** (vorbereitet, `enabled: false`) |
+| `kotus` | Kotus, *Nykysuomen sanalista 2024* (TXT, aktualisiert 11. 4. 2025) | CC BY 4.0 (geklärt, siehe unten) | Kotimaisten kielten keskus | ja, beide Ausgaben |
+| `ses`, `ses_ssa_de` | Suomen etymologinen sanakirja (kaino.kotus.fi/ses) | CC BY 4.0 | Kotus | lizenzrechtlich ja; **nicht verwendet**, da kein erlaubter Massenzugang (Cloudflare-Prüfung) |
+| – | Kielitoimiston sanakirja | urheberrechtlich geschützt | Kotus | **nein** – nur Link je Eintragsseite |
 | `apertium` | Apertium `apertium-fin-deu`, Commit `427758377b22eacf59006a872e3be431e79ac593` | GPL-3.0 | Tommi A. (Flammie) Pirinen | ja (erzwingt GPL-3.0 für die Gesamtausgabe) |
 
 ## Belege
@@ -70,7 +71,10 @@ Geprüft am 2026-12-13 auf den Originalseiten. Zitate gekürzt auf je einen Satz
 - Die **heruntergeladene Datei** enthält **keinen Lizenzvermerk** (nur Kopfzeile + Wörter; die Treffer
   für „lisenssi“ sind Stichwörter).
 - Die **aktuelle Downloadseite der Ausgabe 2024** nennt CC BY 4.0 (Zitat unten).
-- **Übergangsregel (Nutzerentscheidung):** `kotus` wird über die **LGPL** genutzt und nur in die
+- **Klärung:** „Aineistot verkossa“ (<https://kotus.fi/kotus/kieliaineistot/aineistot-verkossa/>):
+  „Nykysuomen sanalista (lisenssi CC BY 4.0)“; „Aiemmin Kotus on käyttänyt myös GNU- ja EUPL-lisenssejä.“
+  → Ausgabe 2024 = CC BY 4.0. Die Übergangsregel unten ist damit aufgehoben, bleibt aber schaltbar.
+- **Übergangsregel (Nutzerentscheidung, aufgehoben):** `kotus` wird über die **LGPL** genutzt und nur in die
   **GPL-Ausgabe** aufgenommen (LGPL → GPL-3.0 zulässig; LGPL → CC BY-SA nicht). Die CC-BY-SA-Ausgabe
   schließt `kotus` automatisch aus (`auto_exclude_if_incompatible` in `config.yaml`,
   `licensing.resolve_edition`). Wird CC BY 4.0 bestätigt: `sources.kotus.license: CC-BY-4.0` →
@@ -78,9 +82,9 @@ Geprüft am 2026-12-13 auf den Originalseiten. Zitate gekürzt auf je einen Satz
 
 ### Suomen etymologinen sanakirja (ses)
 
-- Bisher keine offene Lizenz belegt; keine Inhalte übernommen, keine automatisierten Abrufe.
-  Quelle `ses` ist vorbereitet (`enabled: false`, Lizenz `UNLICENSED` → Build bricht ab, falls sie ohne
-  Lizenzklärung eingeschaltet wird).
+- Fußzeile jeder Artikelseite: „Aineisto on julkaistu Creative Commons Nimeä 4.0 Kansainvälinen
+  -lisenssillä.“ Bibliografie: Kotimaisten kielten keskuksen verkkojulkaisuja 72, URN:NBN:fi:kotus-202259.
+- Kein erlaubter Massenzugang (Cloudflare-Prüfung, kein Download-Paket) → Quelle ausgeschaltet.
 - Handgepflegte Links `data/ses_links.yaml` (nur URLs) sind erlaubt und werden als
   „Etymologie bei Kotus (SES, online)“ angezeigt; die Datei ist leer.
 

@@ -35,8 +35,7 @@ def test_apertium_relicense_switches_output(cfg):
     c = copy.deepcopy(cfg)
     c["sources"]["apertium"]["license"] = "CC-BY-SA-4.0"
     ed = resolve_edition(c, enabled_sources(c))
-    # kotus (LGPL) is then dropped automatically, everything else stays under CC BY-SA
-    assert ed.license == "CC-BY-SA-4.0" and ed.auto_excluded == ["kotus"]
+    assert ed.license == "CC-BY-SA-4.0" and ed.auto_excluded == []
 
 
 def test_unknown_license_conflicts(cfg):
@@ -86,6 +85,10 @@ def test_attribution_both_editions(cfg):
 
 
 def test_kotus_lgpl_only_in_gpl_edition(cfg):
+    import copy
+
+    cfg = copy.deepcopy(cfg)
+    cfg["sources"]["kotus"]["license"] = "LGPL"   # interim rule, kept switchable
     gpl = resolve_edition(cfg, enabled_sources(cfg))
     assert gpl.license == "GPL-3.0" and "kotus" in gpl.sources and gpl.auto_excluded == []
     cc = resolve_edition(cfg, enabled_sources(cfg, ["apertium"]))
@@ -101,13 +104,31 @@ def test_kotus_cc_by_would_return_to_both(cfg):
     assert "kotus" in resolve_edition(c, enabled_sources(c, ["apertium"])).sources
 
 
-def test_ses_disabled_and_unlicensed(cfg):
-    assert "ses" not in enabled_sources(cfg)
+def test_unlicensed_source_is_rejected(cfg):
+    import copy
+
+    c = copy.deepcopy(cfg)
+    c["sources"]["ses"]["license"] = "UNLICENSED"
     with pytest.raises(LicenseConflict):
-        output_license(cfg, ["ses"])
+        output_license(c, ["ses"])
+
+
+def test_kotus_cc_by_in_both_editions(cfg):
+    assert cfg["sources"]["kotus"]["license"] == "CC-BY-4.0"
+    assert "kotus" in resolve_edition(cfg, enabled_sources(cfg, ["apertium"])).sources
+
+
+def test_ses_licensed_but_disabled(cfg):
+    for sid in ("ses", "ses_ssa_de"):
+        assert cfg["sources"][sid]["license"] == "CC-BY-4.0"
+        assert sid not in enabled_sources(cfg)
 
 
 def test_attribution_cc_edition_drops_kotus(cfg):
+    import copy
+
+    cfg = copy.deepcopy(cfg)
+    cfg["sources"]["kotus"]["license"] = "LGPL"
     cc = attribution_texts(cfg, enabled_sources(cfg, ["apertium"]), {})
     assert cc["auto_excluded"] == ["kotus"]
     assert not any("Kotus" in s for s in cc["sources"])

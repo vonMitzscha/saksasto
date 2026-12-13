@@ -87,6 +87,21 @@ Nebenziel: alles reproduzierbar mit **einem Befehl** (`sanasilta all`) neu bauen
 MOT/sanakirja.fi, Glosbe und alles andere ohne offene Lizenz. Auch keine „Inspiration“ durch
 Abfragen dieser Seiten.
 
+**Kielitoimiston sanakirja** (kielitoimistonsanakirja.fi) ist urheberrechtlich geschützt, ohne
+offene Lizenz:
+- keine Inhalte übernehmen, keine automatisierten Abrufe – auch nicht zur Prüfung oder für die
+  LLM-Nachkontrolle;
+- erlaubt ist nur **ein Link je Eintragsseite**: „Kielitoimiston sanakirja (online)“ →
+  `https://www.kielitoimistonsanakirja.fi/#/<lemma>` (URL-kodiert; Format einmal von Hand im
+  Browser prüfen, nicht per Skript). Abschaltbar über `config.yaml` → `external_links.kielitoimisto`
+  (Standard: an).
+
+**SES** (Suomen etymologinen sanakirja, Kotus) steht unter CC BY 4.0 (Fußzeile der Artikelseiten),
+ist aber nur über kaino.kotus.fi erreichbar, das automatische Clients mit einer
+Cloudflare-Browserprüfung abweist. Diese Prüfung wird nicht umgangen (keine Browser-Cookies,
+kein Headless-Browser, kein vorgetäuschter User-Agent). Quelle `ses` bleibt aus, bis Artikel auf
+erlaubtem Weg vorliegen (z. B. Export von Kotus).
+
 ### Lizenzmodell: Gesamtausgabe unter GPL-3.0 (Entscheidung des Nutzers)
 
 Apertium wird verwendet. Deshalb steht die **Standardausgabe unter GPL-3.0**. Grundlage:

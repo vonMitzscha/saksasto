@@ -87,6 +87,24 @@ CREATE TABLE IF NOT EXISTS apertium_pair (
   {PROVENANCE}
 );
 CREATE INDEX IF NOT EXISTS ix_apertium_fi ON apertium_pair(fi);
+CREATE TABLE IF NOT EXISTS ses_entry (
+  etym_id TEXT PRIMARY KEY, headword TEXT NOT NULL, homonym INTEGER, definition_fi TEXT,
+  article_url TEXT, last_updated TEXT,
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_ses_entry_headword ON ses_entry(headword);
+CREATE TABLE IF NOT EXISTS ses_section (
+  id INTEGER PRIMARY KEY, etym_id TEXT NOT NULL, part TEXT NOT NULL, part_title TEXT,
+  headword TEXT, attestation_json TEXT, levikki TEXT, gloss_de TEXT, gloss_other_json TEXT,
+  derivations_json TEXT, cognates_json TEXT, loans_json TEXT, comments_json TEXT, notes_json TEXT,
+  references_json TEXT, lahdeviite TEXT, html_clean TEXT,
+  {PROVENANCE}
+);
+CREATE INDEX IF NOT EXISTS ix_ses_section_etym ON ses_section(etym_id);
+CREATE TABLE IF NOT EXISTS ses_abbreviation (
+  abbr TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, count INTEGER NOT NULL,
+  PRIMARY KEY (abbr, kind, title)
+);
 CREATE TABLE IF NOT EXISTS kotus_word (
   id INTEGER PRIMARY KEY,
   word TEXT NOT NULL, homonym INTEGER, pos_fi TEXT,

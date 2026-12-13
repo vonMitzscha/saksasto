@@ -78,12 +78,12 @@ sources:
         path: data/raw/wikidata/wikidata-20261209-lexemes.json.bz2
   kotus:
     name: "Kotimaisten kielten keskus: Nykysuomen sanalista 2024"
-    # Interim rule (user decision 2026-12-13) until Kotus clarifies: use via GNU LGPL
-    # (kotus.fi open-data page: "GNU LGPL, EUPL v. 1.1, CC BY-ND 3.0"); GPL edition only.
-    # The 2024 download page itself states CC BY 4.0 – switch to CC-BY-4.0 once confirmed.
-    license: LGPL
-    license_note: "LGPL / EUPL-1.1 / CC BY-ND 3.0 (kotus.fi open data); download page 2024: CC BY 4.0"
-    # Dropped automatically from editions whose license cannot admit it (CC BY-SA edition).
+    # Clarified 2026-12-13: Kotus "Aineistot verkossa" lists "Nykysuomen sanalista (lisenssi
+    # CC BY 4.0)" and the 2024 download page says CC BY 4.0; the LGPL/EUPL/CC BY-ND triple
+    # applied to the old 2007 list ("Aiemmin Kotus on käyttänyt myös GNU- ja EUPL-lisenssejä").
+    # To fall back to the interim rule: license: LGPL (then auto-excluded from CC BY-SA edition).
+    license: CC-BY-4.0
+    license_note: "2024 list: CC BY 4.0 (kotus.fi/kotus/kieliaineistot/aineistot-verkossa/); 2007 list: LGPL/EUPL-1.1/CC BY-ND 3.0"
     auto_exclude_if_incompatible: true
     rights_holder: "Kotimaisten kielten keskus (Kotus)"
     homepage: https://kotus.fi/sanakirjat/kielitoimiston-sanakirja/nykysuomen-sana-aineistot/nykysuomen-sanalista/
@@ -95,13 +95,26 @@ sources:
         version: "2024 (updated 2025-04-11)"
         sha256: bfa3d6a630fdff100d7765ee057f55f9b5b0c25045dbdfa809d3e4d1b4473cb3
   ses:
-    # Suomen etymologinen sanakirja (kaino.kotus.fi/ses). NO open license known: no content is
-    # used and the site is never fetched automatically. Waiting for permission from Kotus.
-    # If granted: set enabled: true, set license, add files/parser; provenance, filter and
-    # attribution are already wired.
+    # Suomen etymologinen sanakirja (kaino.kotus.fi/ses). License verified on the article page
+    # footer (2026-12-13): "Aineisto on julkaistu Creative Commons Nimeä 4.0 Kansainvälinen
+    # -lisenssillä." Disabled because there is no permitted bulk access yet: kaino.kotus.fi
+    # answers automated clients (incl. robots.txt) with a Cloudflare browser challenge, which we
+    # do not circumvent, and Kotus offers no SES download package. Enable once articles are
+    # available under data/raw/ses/articles/ (e.g. via an export from Kotus).
     name: "Kotus: Suomen etymologinen sanakirja (SES)"
     enabled: false
-    license: UNLICENSED
+    license: CC-BY-4.0
+    citation: "Suomen etymologinen sanakirja. Kotimaisten kielten keskuksen verkkojulkaisuja 72. URN:NBN:fi:kotus-202259"
+    rights_holder: "Kotimaisten kielten keskus (Kotus)"
+    homepage: https://kaino.kotus.fi/ses/
+    files: []
+  ses_ssa_de:
+    # German glosses from SSA articles inside SES (selite lang="de"): origin ses_direct.
+    # Short and partly historical -> shown marked; same family as ses.
+    name: "SES / SSA German glosses"
+    enabled: false
+    family: ses
+    license: CC-BY-4.0
     rights_holder: "Kotimaisten kielten keskus (Kotus)"
     homepage: https://kaino.kotus.fi/ses/
     files: []
@@ -173,10 +186,13 @@ attribution:
       Stand: {version}.
     kotus: >-
       Beugungstypen und Stufenwechsel: Nykysuomen sanalista 2024, Kotimaisten kielten keskus (Kotus),
-      genutzt unter der GNU LGPL (Kotus nennt für die Wortliste LGPL, EUPL v1.1 und CC BY-ND 3.0;
-      die Downloadseite 2024 nennt CC BY 4.0). Stand: {version}.
+      Lizenz CC BY 4.0, umformatiert. Stand: {version}.
     ses: >-
-      Etymologie: Suomen etymologinen sanakirja, Kotimaisten kielten keskus (Kotus). Stand: {version}.
+      Suomen etymologinen sanakirja. Kotimaisten kielten keskuksen verkkojulkaisuja 72.
+      URN:NBN:fi:kotus-202259. CC BY 4.0. Umformatiert. Stand: {version}.
+    ses_ssa_de: >-
+      Deutsche Kurzglossen aus „Suomen sanojen alkuperä“ (SSA) in: Suomen etymologinen sanakirja,
+      Kotus, CC BY 4.0. Umformatiert. Stand: {version}.
     apertium: >-
       Finnisch-deutsche Wortpaare: Apertium apertium-fin-deu, © Tommi A. (Flammie) Pirinen,
       Lizenz GPL-3.0, Git-Commit {version}.
@@ -201,6 +217,14 @@ translations:
 
 forms:
   level: core   # core | all
+
+# Outbound links on entry pages (links only, never content, never fetched by scripts).
+external_links:
+  kielitoimisto:
+    enabled: true
+    label: "Kielitoimiston sanakirja (online)"
+    # Format to be checked once by hand in a browser (not by script).
+    url_template: "https://www.kielitoimistonsanakirja.fi/#/{lemma}"
 
 # Hand-maintained links (lemma -> SES URL) shown as "Etymologie bei Kotus (SES, online)".
 # Only URLs, no SES content. File stays empty until the user fills it.
