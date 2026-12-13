@@ -153,6 +153,29 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - Varianten B und C bleiben als Dokumentation in `docs/design/` (nicht weiterentwickelt).
 - Screenshots: Playwright mit Brave (Chromium; der mitgelieferte Headless-Chromium stürzt unter macOS 27 ab).
 
+## 2026-12-13 – Formenindex verbreitert (Nutzerauftrag)
+- **Formquellen je Datensatz:** `enwikt` (Tabelle `form`), `compound_enwikt` und `omorfi` (Tabelle
+  `form_extra`, je mit source_id/version/ref), `wikidata` (Ergänzung). `--exclude-source` wirkt auf alle.
+- **Befund:** Nur 2 469 beugbare Lemmata (Substantiv, Adjektiv, Verb, Name, Numerale) haben keine Wiktionary-
+  Tabelle – Wiktionary deckt auch fast alle Komposita ab. Der Zugewinn ist entsprechend klein.
+- **Komposita:** letztes Glied aus den Wiktionary-Etymologievorlagen (compound/af/affix/com; 159 Fälle), sonst
+  längstes bekanntes Lemma gleicher Wortart am Wortende, wenn das Vorderglied selbst ein Wort oder eine
+  Genitivform ist (Fugenprüfung; 9 Fälle). Unsichere Zerlegungen werden gezählt und nicht verwendet.
+  **Numerale ausgenommen**: zusammengesetzte Zahlwörter werden in allen Teilen gebeugt
+  (*kahdeksankymmenenkolmen*). Ergebnis: 104 Lemmata, 18 647 Formen.
+- **Generator: Omorfi 0.9.12** (GPL-3.0-only, `hfst`-Wheels installierbar). **Voikko verworfen**: libvoikko
+  bietet keine Formerzeugung (nur Analyse, Rechtschreibung, Silbentrennung). Omorfi nur für Lemmata mit Wortart;
+  nur GPL-Ausgabe (`auto_exclude_if_incompatible`); die GPL-Ausgabe steht damit unter GPL-3.0-only.
+  Omorfi kennt die meisten Restlemmata nicht (2 130 unbekannt) → 171 Lemmata, 4 361 Formen.
+- **Gegenprobe** (2 000 Lemmata mit Tabelle, `reports/forms_crosscheck_2026-12-13.md`): 95,0 % aller erzeugten
+  Formen stimmen mit Wiktionary überein – genau an der Schwelle. Unter 95 % würde der Code automatisch nur
+  noch Merkmale verwenden, die einzeln ≥ 95 % erreichen. Bei Abweichung gilt immer Wiktionary (Generator nur
+  für Lemmata ohne Tabelle).
+- **Wiktextract-Tag-Korrektur** auch für die Gegenprobe: verschobene Kopfzeilen der infiniten Formen.
+- **Index in SQLite** statt Python-Dicts (core: 4,48 Mio., all: 25,2 Mio. eindeutige Formen); Weiterleitungen
+  werden gestreamt. Beitrag je Formquelle („nur durch diese Quelle suchbar“) steht in `reports/build_stats.json`
+  und im Build-Bericht.
+
 ## Offene Optionen (Nutzerentscheidung)
 - **SES (Suomen etymologinen sanakirja):** Lizenz CC BY 4.0 geklärt; wartet auf einen erlaubten
   Datenzugang (Export/Freigabe durch Kotus). Quelle `ses` vorbereitet, ausgeschaltet. Handgepflegte

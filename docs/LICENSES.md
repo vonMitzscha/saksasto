@@ -13,6 +13,8 @@ Geprüft am 2026-12-13 auf den Originalseiten. Zitate gekürzt auf je einen Satz
 | `wikidata` | Wikidata-Lexeme, Dump `wikidata-20261209-lexemes.json.bz2` (nur finnische + deutsche Lexeme) | CC0 1.0 | Wikidata-Mitwirkende | ja (keine Bedingungen) |
 | `kotus` | Kotus, *Nykysuomen sanalista 2024* (TXT, aktualisiert 11. 4. 2025) | CC BY 4.0 (geklärt, siehe unten) | Kotimaisten kielten keskus | ja, beide Ausgaben |
 | `ses`, `ses_ssa_de` | Suomen etymologinen sanakirja (kaino.kotus.fi/ses) | CC BY 4.0 | Kotus | lizenzrechtlich ja; **nicht verwendet**, da kein erlaubter Massenzugang (Cloudflare-Prüfung) |
+| `compound_enwikt` | aus enwikt abgeleitete Komposita-Formen | CC BY-SA 4.0 | Wiktionary-Autor:innen | ja |
+| `omorfi` | Omorfi 0.9.12, generierte Formen (`omorfi-hfst-models-0.9.12`) | **GPL-3.0-only** („not later“, README) | Tommi A. (Flammie) Pirinen u. a. | ja, **nur GPL-Ausgabe** |
 | – | Kielitoimiston sanakirja | urheberrechtlich geschützt | Kotus | **nein** – nur Link je Eintragsseite |
 | `apertium` | Apertium `apertium-fin-deu`, Commit `427758377b22eacf59006a872e3be431e79ac593` | GPL-3.0 | Tommi A. (Flammie) Pirinen | ja (erzwingt GPL-3.0 für die Gesamtausgabe) |
 

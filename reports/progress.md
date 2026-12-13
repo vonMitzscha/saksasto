@@ -35,7 +35,8 @@
   Wartet auf Export/Freigabe durch Kotus.
 - Kielitoimiston sanakirja: nur Link (config `external_links.kielitoimisto`); URL-Format von Hand prüfen.
 
-## Offener Auftrag (Nutzer, 2026-12-13): Formenindex verbreitern – nach H2-Vorlage umsetzen
+## Formenindex verbreitert (2026-12-13): umgesetzt, siehe DECISIONS.md; Größenmessung core/all im Vollbau
+## (ursprünglicher Auftrag)
 1. Formquelle je Datensatz: `enwikt`, `compound_enwikt` (abgeleitet), `omorfi`/`voikko` (generiert);
    Herkunft + `--exclude-source` wie bei allen Quellen.
 2. Komposita ohne Tabelle: letztes Glied (Wiktionary-Bestandteile, sonst längstes bekanntes Lemma am
@@ -48,6 +49,10 @@
    < 95 % Übereinstimmung → Generator nur für Kernformen.
 5. `forms.level` core (Standard) / all (nur wenn ZIM < 1 GB): Größe + Weiterleitungen für beide messen.
 6. Auswahlseiten bleiben; Herkunftsbericht: zusätzliche suchbare Formen je Formquelle (gesamt / nur GPL).
+
+## Phase 4 – Probelauf + Design: abgeschlossen (2026-12-13)
+- H2: Design A gewählt (Apple HIG), Nutzerwünsche umgesetzt, unslop-Feinschliff; Name saksasto.
+- Probe-ZIM beider Ausgaben (3 000 Lemmata) gebaut, zimcheck Pass.
 
 ## Nächster Schritt
 - Phase 4: Formenindex (core), Stichprobe 3000, Render + ZIM-Bau (beide Ausgaben), drei Designvorschläge

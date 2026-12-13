@@ -15,6 +15,7 @@ dependencies = [
     "pyyaml>=6.0",
     "pyoxigraph>=0.5.14",
     "mwparserfromhell>=0.7.3",
+    "hfst>=3.16.0.1",
 ]
 
 [project.optional-dependencies]

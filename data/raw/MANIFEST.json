@@ -143,6 +143,19 @@
       "rights_holder": "Kotimaisten kielten keskus (Kotus)",
       "manual": true
     },
+    "omorfi:omorfi-hfst-models-0.9.12.tar.xz": {
+      "source_id": "omorfi",
+      "url": "https://github.com/flammie/omorfi/releases/download/v0.9.12/omorfi-hfst-models-0.9.12.tar.xz",
+      "path": "data/raw/omorfi/omorfi-hfst-models-0.9.12.tar.xz",
+      "size": 25962312,
+      "sha256": "3125fbc1ba996a645ab64338aa935d400bc25acd5c1a926fd4fe5ee4ef0b1ecf",
+      "fetched_at": "2026-12-13T19:21:31+00:00",
+      "last_modified": "Mon, 05 Jan 2026 03:41:32 GMT",
+      "version": "0.9.12",
+      "license": "GPL-3.0-only",
+      "rights_holder": "Tommi A. (Flammie) Pirinen et al.",
+      "manual": false
+    },
     "wikidata:wikidata-20261209-lexemes.json.bz2": {
       "source_id": "wikidata",
       "url": "https://dumps.wikimedia.org/wikidatawiki/entities/20261209/wikidata-20261209-lexemes.json.bz2",

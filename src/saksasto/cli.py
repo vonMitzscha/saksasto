@@ -138,6 +138,50 @@ def parse(
     out.write_text(_json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+@app.command()
+def forms(
+    crosscheck_only: Annotated[bool, typer.Option("--crosscheck", help="Only run the generator crosscheck")] = False,
+    no_omorfi: Annotated[bool, typer.Option("--no-omorfi")] = False,
+) -> None:
+    """Extra forms: compounds (compound_enwikt) and generated forms (omorfi) + crosscheck."""
+    import json as _json
+
+    from . import forms_extra as fx
+    from .db import connect
+    from .fetch import load_manifest, source_version
+    from .paths import REPORTS_DIR, resolve
+
+    cfg = load_config()
+    con = connect()
+    model = resolve(cfg["sources"]["omorfi"]["files"][0]["path"])
+    if not (fx.OMORFI_DIR / "omorfi.generate.hfst").exists():
+        import tarfile
+
+        fx.OMORFI_DIR.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(model) as t:
+            for m in t.getmembers():
+                if m.name.endswith(".hfst"):
+                    m.name = m.name.split("/")[-1]
+                    t.extract(m, fx.OMORFI_DIR)
+    res = fx.crosscheck(con)
+    path = fx.write_crosscheck_report(res)
+    console.print(f"crosscheck: precision {res['precision']:.1%} -> {path}")
+    if crosscheck_only:
+        return
+    m = load_manifest()
+    versions = {s: source_version(m, s) for s in ("enwikt", "omorfi")}
+    fi = next(resolve(f["path"]) for f in cfg["sources"]["enwikt"]["files"] if "Finnish" in f["path"])
+    allowed = None if res["precision"] >= 0.95 else set(res["allowed_features"])
+    stats = fx.run(con, fi, versions, use_omorfi=not no_omorfi, allowed_features=allowed)
+    stats["omorfi_features_allowed"] = len(allowed) if allowed is not None else "all"
+    stats["omorfi_crosscheck_precision"] = round(res["precision"], 4)
+    console.print(stats)
+    out = REPORTS_DIR / "parse_stats.json"
+    old = _json.loads(out.read_text()) if out.exists() else {}
+    old["forms_extra"] = stats
+    out.write_text(_json.dumps(old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 @app.command("crosscheck-fiwikt")
 def crosscheck_fiwikt(n: Annotated[int, typer.Option("--n")] = 500) -> None:
     """Compare DBnary and own dump parser; write reports/fiwikt_crosscheck_<date>.md."""

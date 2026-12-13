@@ -118,6 +118,26 @@ sources:
     rights_holder: "Kotimaisten kielten keskus (Kotus)"
     homepage: https://kaino.kotus.fi/ses/
     files: []
+  compound_enwikt:
+    # Forms for compounds without their own table: prefix + forms of the last component
+    # (derived from enwikt data, same licence).
+    name: "Derived compound forms (from en.wiktionary tables)"
+    license: CC-BY-SA-4.0
+    rights_holder: "Wiktionary contributors"
+    homepage: https://en.wiktionary.org/
+    files: []
+  omorfi:
+    # Inflection generator for the remaining lemmas without forms. GPL-3.0-only ("not later"),
+    # therefore only in the GPL edition (auto-excluded from the CC BY-SA edition).
+    name: "Omorfi – Open morphology of Finnish"
+    license: GPL-3.0-only
+    rights_holder: "Tommi A. (Flammie) Pirinen et al."
+    homepage: https://github.com/flammie/omorfi
+    version: "0.9.12"
+    auto_exclude_if_incompatible: true
+    files:
+      - url: https://github.com/flammie/omorfi/releases/download/v0.9.12/omorfi-hfst-models-0.9.12.tar.xz
+        path: data/raw/omorfi/omorfi-hfst-models-0.9.12.tar.xz
   apertium:
     name: "Apertium apertium-fin-deu"
     # Change to CC-BY-SA-4.0 if the rights holder grants an additional license;
@@ -146,6 +166,7 @@ licenses:
     CC-BY-4.0: [CC-BY-SA-4.0, GPL-3.0]       # FSF: CC BY 4.0 compatible with all GPL versions
     CC-BY-SA-4.0: [CC-BY-SA-4.0, GPL-3.0]    # CC 2015-10-08: one-way compatible with GPLv3
     GPL-3.0: [GPL-3.0]
+    GPL-3.0-only: [GPL-3.0]                  # combined work is then GPL-3.0-only (see LICENSES.md)
   # Preference order when several outbound licenses are possible.
   preference: [CC-BY-SA-4.0, GPL-3.0]
   info:
@@ -187,6 +208,12 @@ attribution:
     kotus: >-
       Beugungstypen und Stufenwechsel: Nykysuomen sanalista 2024, Kotimaisten kielten keskus (Kotus),
       Lizenz CC BY 4.0, umformatiert. Stand: {version}.
+    compound_enwikt: >-
+      Formen von Komposita ohne eigene Tabelle: aus den Tabellen des letzten Glieds abgeleitet
+      (englischsprachiges Wiktionary, CC BY-SA 4.0).
+    omorfi: >-
+      Zusätzliche Wortformen erzeugt mit Omorfi {version}, © Tommi A. (Flammie) Pirinen u. a.,
+      Lizenz GPL-3.0 (nur Version 3).
     ses: >-
       Suomen etymologinen sanakirja. Kotimaisten kielten keskuksen verkkojulkaisuja 72.
       URN:NBN:fi:kotus-202259. CC BY 4.0. Umformatiert. Stand: {version}.

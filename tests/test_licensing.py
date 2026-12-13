@@ -35,7 +35,7 @@ def test_apertium_relicense_switches_output(cfg):
     c = copy.deepcopy(cfg)
     c["sources"]["apertium"]["license"] = "CC-BY-SA-4.0"
     ed = resolve_edition(c, enabled_sources(c))
-    assert ed.license == "CC-BY-SA-4.0" and ed.auto_excluded == []
+    assert ed.license == "CC-BY-SA-4.0" and ed.auto_excluded == ["omorfi"]
 
 
 def test_unknown_license_conflicts(cfg):
@@ -93,7 +93,7 @@ def test_kotus_lgpl_only_in_gpl_edition(cfg):
     assert gpl.license == "GPL-3.0" and "kotus" in gpl.sources and gpl.auto_excluded == []
     cc = resolve_edition(cfg, enabled_sources(cfg, ["apertium"]))
     assert cc.license == "CC-BY-SA-4.0"
-    assert "kotus" not in cc.sources and cc.auto_excluded == ["kotus"]
+    assert "kotus" not in cc.sources and set(cc.auto_excluded) == {"kotus", "omorfi"}
 
 
 def test_kotus_cc_by_would_return_to_both(cfg):
@@ -130,5 +130,11 @@ def test_attribution_cc_edition_drops_kotus(cfg):
     cfg = copy.deepcopy(cfg)
     cfg["sources"]["kotus"]["license"] = "LGPL"
     cc = attribution_texts(cfg, enabled_sources(cfg, ["apertium"]), {})
-    assert cc["auto_excluded"] == ["kotus"]
+    assert set(cc["auto_excluded"]) == {"kotus", "omorfi"}
     assert not any("Kotus" in s for s in cc["sources"])
+
+
+def test_omorfi_gpl_only_in_gpl_edition(cfg):
+    assert "omorfi" in resolve_edition(cfg, enabled_sources(cfg)).sources
+    cc = resolve_edition(cfg, enabled_sources(cfg, ["apertium"]))
+    assert "omorfi" in cc.auto_excluded and cc.license == "CC-BY-SA-4.0"

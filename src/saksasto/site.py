@@ -11,7 +11,6 @@ from typing import Any, Iterator
 from .config import load_config
 from .external_links import kielitoimisto_link  # noqa: F401
 from .fetch import load_manifest, source_version
-from .forms import build_form_index, classify
 from .licensing import attribution_texts, resolve_edition
 from .paths import PROJECT_ROOT, STATIC_DIR, resolve
 from .render import POS_DE, PageBuilder, de_path, describe_marks, href, make_env, page_path
@@ -40,8 +39,14 @@ class Site:
         self.env.globals.update(pivot_label=cfg["translations"]["pivot_label"],
                                 source_names=SOURCE_NAMES, link_suffix=link_suffix)
         level = cfg["forms"]["level"]
-        idx = build_form_index(con, level, self.wordset, include_wikidata="wikidata" in self.enabled)
-        self.forms = classify(idx, self.wordset)
+        from .forms import ambiguous, build_index_sql
+
+        self.form_stats = build_index_sql(con, level, None if len(words) > 100000 else words,
+                                          {"compound_enwikt", "omorfi"} & self.enabled,
+                                          "wikidata" in self.enabled)
+        self.forms = {"choices": ambiguous(con, headwords=False),
+                      "also_form_of": ambiguous(con, headwords=True),
+                      "stats": self.form_stats}
         ses_manual = load_ses_links(resolve(cfg["ses_links"]["path"]))
         self.builder = PageBuilder(con, cfg, self.enabled, self.forms["also_form_of"], ses_manual)
         self.builder.link_suffix = link_suffix
@@ -79,7 +84,9 @@ class Site:
             yield page_path(form), form, self._render("choice.html", title=form, form=form, choices=items)
 
     def redirects(self) -> Iterator[tuple[str, str, str]]:
-        for form, target in self.forms["redirects"].items():
+        from .forms import iter_redirects
+
+        for form, target in iter_redirects(self.con):
             yield page_path(form), form, page_path(target)
 
     WOTD_AVOID = {"vulgar", "offensive", "derogatory", "pejorative", "slang", "ethnic-slur", "sexual"}

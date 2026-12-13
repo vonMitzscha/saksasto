@@ -544,5 +544,19 @@
     "fi_form_features_unmapped": 2630,
     "fi_senses": 3135,
     "translations_de": 8
+  },
+  "forms_extra": {
+    "targets": 2469,
+    "targets_with_wiktionary_components": 245,
+    "compound_uncertain_or_none": 2365,
+    "compound_lemmas": 104,
+    "compound_forms": 18647,
+    "compound_split_from_wiktionary": 95,
+    "compound_split_by_suffix": 9,
+    "omorfi_unknown_word": 2194,
+    "omorfi_lemmas": 171,
+    "omorfi_forms": 4361,
+    "omorfi_features_allowed": "all",
+    "omorfi_crosscheck_precision": 0.9501
   }
 }
