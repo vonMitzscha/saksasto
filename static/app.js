@@ -12,17 +12,21 @@
     if (v === "0") d.open = false;
     d.addEventListener("toggle", function () { store.set(key, d.open ? "1" : "0"); });
   });
-  // Expand / collapse all.
+  // Expand / collapse all: a quiet button at the end of each table of contents.
   var entry = document.querySelector(".entry");
-  if (entry && entry.querySelectorAll("details").length > 1) {
-    var b = document.createElement("button");
-    var L = document.body.dataset; b.type = "button"; b.className = "toggle-all"; b.textContent = L.expand || "Alle ausklappen";
-    b.addEventListener("click", function () {
-      var all = entry.querySelectorAll("details"); var open = b.dataset.open !== "1";
-      all.forEach(function (d) { d.open = open; });
-      b.dataset.open = open ? "1" : "0"; b.textContent = open ? (L.collapse || "Alle einklappen") : (L.expand || "Alle ausklappen");
+  var tocs = document.querySelectorAll(".toc");
+  if (entry && tocs.length && entry.querySelectorAll("details").length > 1) {
+    var L = document.body.dataset, open = false, buttons = [];
+    var toggle = function () {
+      open = !open;
+      entry.querySelectorAll("details").forEach(function (d) { d.open = open; });
+      buttons.forEach(function (b) { b.textContent = open ? (L.collapse || "Alle einklappen") : (L.expand || "Alle ausklappen"); });
+    };
+    tocs.forEach(function (toc) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "toggle-all"; b.textContent = L.expand || "Alle ausklappen";
+      b.addEventListener("click", toggle); toc.appendChild(b); buttons.push(b);
     });
-    var h1 = entry.querySelector(".headword"); h1.parentNode.insertBefore(b, h1.nextSibling);
   }
   // Jump targets: open the collapsible and select the homograph tab that contains them.
   function reveal(id) {

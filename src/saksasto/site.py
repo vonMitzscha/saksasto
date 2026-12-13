@@ -14,7 +14,7 @@ from .fetch import load_manifest, source_version
 from .forms import build_form_index, classify
 from .licensing import attribution_texts, resolve_edition
 from .paths import PROJECT_ROOT, STATIC_DIR, resolve
-from .render import POS_DE, PageBuilder, de_path, describe_tags, href, make_env, page_path
+from .render import POS_DE, PageBuilder, de_path, describe_marks, href, make_env, page_path
 from .ses_links import load_ses_links
 
 SOURCE_NAMES = {"enwikt": "en.wiktionary", "dewikt": "de.wiktionary", "fiwikt": "fi.wiktionary (DBnary)",
@@ -74,7 +74,7 @@ class Site:
 
     def choices(self) -> Iterator[tuple[str, str, str]]:
         for form, targets in self.forms["choices"].items():
-            items = [{"word": w, "href": href(w), "desc": describe_tags(tagsets[0]),
+            items = [{"word": w, "href": href(w), "marks": describe_marks(tagsets[0]),
                       "tr": self.first_translation(w)} for w, tagsets in sorted(targets.items())]
             yield page_path(form), form, self._render("choice.html", title=form, form=form, choices=items)
 
@@ -82,17 +82,39 @@ class Site:
         for form, target in self.forms["redirects"].items():
             yield page_path(form), form, page_path(target)
 
-    def index(self) -> str:
-        rng = random.Random(42)
-        cand = [w for w in self.words if " " not in w]
-        rng.shuffle(cand)
-        wotd = []
-        for w in cand:
-            t = self.first_translation(w)
+    WOTD_AVOID = {"vulgar", "offensive", "derogatory", "pejorative", "slang", "ethnic-slur", "sexual"}
+
+    def _wotd_candidates(self, limit: int = 366) -> list[dict]:
+        """Word of the day: frequent words (proxy ranking), a directly attested translation with
+        high confidence, and no vulgar / offensive / slang sense anywhere on the page."""
+        from .forms import prominence
+
+        score = prominence(self.con)
+        ranked = sorted((w for w in self.words if " " not in w), key=lambda w: -score.get(w, 0))
+        out = []
+        for w in ranked:
+            page = self.builder.build(w)
+            if not page:
+                continue
+            bad = False
+            for (tj,) in self.con.execute(
+                    "SELECT s.tags_json FROM sense s JOIN lemma l ON l.id=s.lemma_id WHERE l.word=?", (w,)):
+                if self.WOTD_AVOID & set(json.loads(tj)):
+                    bad = True
+                    break
+            if bad:
+                continue
+            h = page["homographs"][0]
+            t = next((t for t in h["translations"] if not t["pivot"] and t["confidence"] >= 0.9), None)
             if t:
-                wotd.append({"w": w, "t": t})
-            if len(wotd) >= 366:
+                out.append({"w": w, "t": t["term"]})
+            if len(out) >= limit:
                 break
+        return out
+
+    def index(self) -> str:
+        wotd = self._wotd_candidates()
+        random.Random(42).shuffle(wotd)
         examples = [w for w in EXAMPLE_WORDS if w in self.wordset]
         return self._render("index.html", title="Saksasto", wotd=wotd or [{"w": "talo", "t": "Haus"}], examples=examples)
 

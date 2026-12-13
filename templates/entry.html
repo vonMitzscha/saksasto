@@ -2,12 +2,12 @@
 {% macro labels(ls) %}{% for l in ls %}<span class="lbl lbl-{{ l.kind }} c-{{ l.color }}">{{ l.text }}</span>{% endfor %}{% endmacro %}
 {% macro homograph(h, hi) %}
   <nav class="toc" lang="de" aria-label="{{ ui.toc }}">
-    <a href="#h{{ hi }}-de" class="chip c-blue">{{ ui.german }}</a>
-    {% if h.senses %}<a href="#h{{ hi }}-bed" class="chip c-indigo">{{ ui.senses }}</a>{% endif %}
-    {% if h.fi_definitions %}<a href="#h{{ hi }}-fi" class="chip c-teal">{{ ui.fi_def }}</a>{% endif %}
-    {% if h.key_forms or h.table %}<a href="#h{{ hi }}-infl" class="chip c-green">{% if h.pos == "verb" %}{{ ui.conjugation }}{% else %}{{ ui.declension }}{% endif %}</a>{% endif %}
-    {% if h.etymology %}<a href="#h{{ hi }}-etym" class="chip c-brown">{{ ui.etymology }}</a>{% endif %}
-    <a href="#quellen" class="chip c-gray">{{ ui.sources }}</a>
+    <a href="#h{{ hi }}-de" class="chip">{{ ui.german }}</a>
+    {% if h.senses %}<a href="#h{{ hi }}-bed" class="chip">{{ ui.senses }}</a>{% endif %}
+    {% if h.fi_definitions %}<a href="#h{{ hi }}-fi" class="chip">{{ ui.fi_def }}</a>{% endif %}
+    {% if h.key_forms or h.table %}<a href="#h{{ hi }}-infl" class="chip">{% if h.pos == "verb" %}{{ ui.conjugation }}{% else %}{{ ui.declension }}{% endif %}</a>{% endif %}
+    {% if h.etymology %}<a href="#h{{ hi }}-etym" class="chip">{{ ui.etymology }}</a>{% endif %}
+    <a href="#quellen" class="chip">{{ ui.sources }}</a>
   </nav>
 
   {# 1. Translations (clickable -> German headword page) #}
@@ -108,7 +108,7 @@
   {% if page.also_form_of %}
   <aside class="notice" lang="de">
     <span class="notice-title">{{ ui.also_form_of }}</span>
-    {% for a in page.also_form_of %}<a href="{{ root }}{{ a.word|href }}" class="notice-link"><b lang="fi">{{ a.word }}</b> <span>{{ a.desc }}</span></a>{% endfor %}
+    {% for a in page.also_form_of %}<a href="{{ root }}{{ a.word|href }}" class="notice-link"><b lang="fi">{{ a.word }}</b><span class="marks" lang="de">{% for m in a.marks %}<span class="gm{% if m.num %} gm-num{% endif %} c-{{ m.color }}">{{ m.text }}</span>{% endfor %}</span></a>{% endfor %}
   </aside>
   {% endif %}
 

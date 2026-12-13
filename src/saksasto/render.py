@@ -328,7 +328,7 @@ class PageBuilder:
             })
         also = []
         for w, tagsets in sorted(self.also.get(word, {}).items()):
-            also.append({"word": w, "desc": describe_tags(tagsets[0])})
+            also.append({"word": w, "marks": describe_marks(tagsets[0])})
         links = []
         k = kielitoimisto_link(self.cfg, word)
         if k:
@@ -343,6 +343,42 @@ class PageBuilder:
         return {"word": word, "path": page_path(word), "homographs": homographs, "also_form_of": also,
                 "sources": srcs, "source_links": source_links, "links": links,
                 "has_pivot": any(t["pivot"] for h in homographs for t in h["translations"])}
+
+
+MARK_ABBR = [("indicative", "Ind."), ("conditional", "Kond."), ("imperative", "Imp."),
+             ("potential", "Pot."), ("present", "Präs."), ("past", "Imperf."), ("perfect", "Perf."),
+             ("pluperfect", "Plusqu."), ("passive", "Pass."), ("negative", "verneint"),
+             ("participle", "Partiz."), ("infinitive", "Inf."), ("comparative", "Komp."),
+             ("superlative", "Sup.")]
+PERSON_ABBR = {"first-person": "1.", "second-person": "2.", "third-person": "3."}
+
+
+def describe_marks(tags: Iterable[str]) -> list[dict]:
+    """Grammatical description as coloured marks: case (filled), number (outlined), rest neutral.
+    Corrects Wiktextract's shifted non-finite headers ('second-person' + case = 2nd infinitive)."""
+    t = set(tags)
+    marks: list[dict] = []
+    moods = {"indicative", "conditional", "imperative", "potential"}
+    cases = [c for c in CASES if c in t]
+    if cases and not (t & moods) and t & {"second-person", "third-person"}:
+        n = "2." if "second-person" in t else "3."
+        marks.append({"text": f"{n} Inf.", "color": "gray", "num": True})
+        t -= {"second-person", "third-person"}
+    for c in cases[:1]:
+        marks.append({"text": CASE_ABBR[c], "color": CASE_COLOR[c], "num": False})
+    for tag, abbr in MARK_ABBR:
+        if tag in t:
+            marks.append({"text": abbr, "color": "gray", "num": True})
+    person = next((PERSON_ABBR[p] for p in PERSON_ABBR if p in t), None)
+    if "singular" in t:
+        marks.append({"text": f"{person} Sg." if person else "Sg.", "color": "blue", "num": True})
+    elif "plural" in t:
+        marks.append({"text": f"{person} Pl." if person else "Pl.", "color": "red", "num": True})
+    if "infinitive-i-long" in t and "past" in t:
+        marks = [{"text": "Partiz. Perf.", "color": "gray", "num": True}]
+    if not marks:
+        marks.append({"text": "Form", "color": "gray", "num": True})
+    return marks
 
 
 def describe_tags(tags: Iterable[str]) -> str:
