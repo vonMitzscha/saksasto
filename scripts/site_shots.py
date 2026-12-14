@@ -14,12 +14,13 @@ SRC = ROOT / "data" / "tmp" / "preview" / "a"
 OUT = ROOT / "site" / "img"
 STATUS_BAR = 54  # px, room for the dynamic island drawn by site.css
 
-# label, page, section to start at (None = top), <details> to open
+# label, page, section to start at (None = top), <details> to open, screen height
+# (olla is taller: the product page pans through the conjugation table)
 SHOTS = [
-    ("talo", "talo.html", None, None),
-    ("olla", "olla.html", "h1-infl", "details.all-forms"),
-    ("kuusi", "kuusi.html", None, None),
-    ("mutsi", "mutsi.html", None, None),
+    ("talo", "talo.html", None, None, 844),
+    ("olla", "olla.html", "h1-infl", "details.all-forms", 1640),
+    ("kuusi", "kuusi.html", None, None, 844),
+    ("mutsi", "mutsi.html", None, None, 844),
 ]
 
 CSS = (f"body{{padding-top:{STATUS_BAR}px!important}}"
@@ -32,7 +33,8 @@ with sync_playwright() as p:
     for scheme in ("light", "dark"):
         ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, color_scheme=scheme)
         page = ctx.new_page()
-        for label, path, anchor, details in SHOTS:
+        for label, path, anchor, details, height in SHOTS:
+            page.set_viewport_size({"width": 390, "height": height})
             page.goto((SRC / path).as_uri())
             page.add_style_tag(content=CSS)
             if details:

@@ -272,3 +272,16 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   und Handybild, abwechselnd links/rechts; danach Dreierzeile, Download, drei Schritte, Quellen als
   ruhige Zeile. Handyrahmen und Dynamic Island in CSS; Screenshots mit Statusleisten-Zone,
   Konjugation von *olla* ausgeklappt ab dem Abschnitt (`scripts/site_shots.py`).
+
+## 2026-12-14 – Produktseite: Scroll-Führung, einheitlicher Rahmen, Auszeichnungsschrift (Test)
+
+- **Scroll-Führung** (Nutzerwunsch): auf breiten Fenstern links die Abschnitte, rechts ein
+  feststehendes Handy, dessen Bildschirm per IntersectionObserver wechselt; bei *olla* scrollt der
+  Bildschirm durch die Konjugation. Ohne JS, auf schmalen Fenstern und bei „Bewegung reduzieren“:
+  jeder Abschnitt mit eigenem Handy bzw. ohne Animation.
+- **Rahmen:** einheitlich aus CSS (eine Breite, fester Rand, konzentrische Ecken). Apples
+  „Product Bezels“ verworfen: Die Lizenz der Apple Design Resources erlaubt sie nur für Mockups von
+  Apps für Apple-Plattformen und keine Weitergabe; ein öffentliches GPL-Repo wäre Weitergabe.
+- **Auszeichnungsschrift (Test):** Hovden Stitch (Rasmus Andersson, SIL OFL 1.1) für Titel und
+  Abschnittsüberschriften, nur Versalien (`text-transform: uppercase`); enthält Ä/Ö/Ü, kein ẞ/→.
+  Selbst gehostet als WOFF2 mit Lizenztext in `site/fonts/`; Nennung im Fuß der Seite.

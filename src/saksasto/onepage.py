@@ -4,7 +4,7 @@ Generic by design, so it can be hosted anywhere (GitHub Pages or a subdirectory 
 server) without a rebuild per release:
 - download links point to https://github.com/<repo>/releases/latest/download/<stable name>
   (each release carries its files additionally under names without date, see release.py);
-- all paths are relative; no external fonts, scripts or requests on page load;
+- all paths are relative; fonts and script are self-hosted, no requests to third parties;
 - figures are rounded so they stay true across releases.
 """
 
@@ -63,6 +63,8 @@ def build_site(cfg: dict[str, Any], out: Path) -> Path:
     for f in (SITE_SRC / "img").glob("*.png"):
         shutil.copy2(f, out / "img" / f.name)
     shutil.copy2(STATIC_DIR / "icons" / "icon_96.png", out / "icon.png")
+    shutil.copytree(SITE_SRC / "fonts", out / "fonts")          # display face (SIL OFL), self-hosted
+    shutil.copy2(SITE_SRC / "tour.js", out / "tour.js")
     css = style_css("a") + "\n" + (SITE_SRC / "site.css").read_text(encoding="utf-8")
     (out / "style.css").write_text(css, encoding="utf-8")
     html = make_env("a").get_template("onepage.html").render(**page_context(cfg, history))

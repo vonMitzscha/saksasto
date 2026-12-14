@@ -1,8 +1,23 @@
-{% macro phone(img, alt, eager=false) -%}
-<figure class="phone"><div class="phone-screen"><picture>
+{% set steps = [
+  {"img": "talo", "alt": "Eintrag talo: Übersetzung Haus, Bedeutungen", "eyebrow": "Übersetzung",
+   "h": "Deutsch zuerst.",
+   "body": "Oben stehen die deutschen Entsprechungen, darunter Bedeutungen und Beispiele. Über Englisch erschlossene Paare sind gekennzeichnet."},
+  {"img": "kuusi", "alt": "Eintrag kuusi: zwei Wörter, sechs und Fichte", "eyebrow": "Suche",
+   "h": "Jede Form führt zum Wort.",
+   "body": "Finnisch beugt fast alles. Saksasto kennt " ~ stats.forms ~ " Formen und führt jede zu ihrem Grundwort; Mehrdeutiges wird aufgelöst.",
+   "pairs": [("talossa", "talo"), ("menin", "mennä"), ("kuusi", "sechs oder Fichte")]},
+  {"img": "olla", "alt": "Konjugation von olla, Indikativ", "eyebrow": "Beugung", "pan": "48.5%",
+   "h": "Alle Formen auf einen Blick.",
+   "body": "Deklination und Konjugation vollständig, nach Modus und Zeit geordnet, mit Beugungstyp und Stufenwechsel."},
+  {"img": "mutsi", "alt": "Eintrag mutsi, umgangssprachlich für Mama", "eyebrow": "Gebrauch",
+   "h": "Nicht nur was, auch wie.",
+   "body": "Bedeutungen mit Angaben wie umgangssprachlich, veraltet oder abwertend – und mit Beispielsätzen."},
+] %}
+{% macro screen(img, alt) -%}
+<picture>
   <source srcset="img/{{ img }}_dark.png" media="(prefers-color-scheme: dark)">
-  <img src="img/{{ img }}_light.png" width="390" height="844" {% if not eager %}loading="lazy" {% endif %}alt="{{ alt }}">
-</picture></div></figure>
+  <img src="img/{{ img }}_light.png" width="390" alt="{{ alt }}" loading="lazy">
+</picture>
 {%- endmacro %}
 <!doctype html>
 <html lang="de">
@@ -16,6 +31,7 @@
 <meta property="og:description" content="{{ ui.home_lead }}">
 <meta property="og:image" content="img/talo_light.png">
 <link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/HovdenStitch-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="d-a op">
@@ -31,47 +47,33 @@
       <a class="op-btn op-btn-2" href="{{ repo_url }}">Quellcode</a>
     </p>
     <p class="op-fine">Kostenlos · offene Lizenz · Android, iOS, macOS, Windows, Linux</p>
-    {{ phone("talo", "Eintrag talo: Übersetzung Haus, Bedeutungen", eager=true) }}
   </header>
 
-  <section class="op-row">
-    <div class="op-text">
-      <p class="op-eyebrow">Suche</p>
-      <h2 class="op-h2">Jede Form führt zum Wort.</h2>
-      <p class="op-body">Finnisch beugt fast alles. Saksasto kennt {{ stats.forms }} Formen und führt jede zu ihrem Grundwort.
-        Mehrdeutiges wird aufgelöst.</p>
-      <ul class="op-pairs">
-        <li><span lang="fi">talossa</span> → <span lang="fi">talo</span></li>
-        <li><span lang="fi">menin</span> → <span lang="fi">mennä</span></li>
-        <li><span lang="fi">kuusi</span> → sechs oder Fichte</li>
-      </ul>
+  <section class="tour" aria-label="Funktionen">
+    <div class="tour-steps">
+      {% for s in steps %}
+      <article class="tour-step{% if loop.first %} is-active{% endif %}">
+        <p class="op-eyebrow">{{ s.eyebrow }}</p>
+        <h2 class="op-h2">{{ s.h }}</h2>
+        <p class="op-body">{{ s.body }}</p>
+        {% if s.pairs %}<ul class="op-pairs">
+          {% for a, b in s.pairs %}<li><span lang="fi">{{ a }}</span> → {{ b }}</li>{% endfor %}
+        </ul>{% endif %}
+        <figure class="phone tour-inline"><div class="phone-screen">{{ screen(s.img, s.alt) }}</div></figure>
+      </article>
+      {% endfor %}
     </div>
-    {{ phone("kuusi", "Eintrag kuusi: zwei Wörter, sechs und Fichte") }}
-  </section>
-
-  <section class="op-row op-rev">
-    <div class="op-text">
-      <p class="op-eyebrow">Beugung</p>
-      <h2 class="op-h2">Alle Formen auf einen Blick.</h2>
-      <p class="op-body">Deklination und Konjugation vollständig, nach Modus und Zeit geordnet,
-        mit Beugungstyp und Stufenwechsel.</p>
+    <div class="tour-device" aria-hidden="true">
+      <figure class="phone"><div class="phone-screen">
+        {% for s in steps %}<div class="tour-screen{% if loop.first %} is-active{% endif %}{% if s.pan %} pan{% endif %}"{% if s.pan %} style="--pan:{{ s.pan }}"{% endif %}>{{ screen(s.img, "") }}</div>{% endfor %}
+      </div></figure>
     </div>
-    {{ phone("olla", "Konjugation von olla im Indikativ Präsens") }}
-  </section>
-
-  <section class="op-row">
-    <div class="op-text">
-      <p class="op-eyebrow">Gebrauch</p>
-      <h2 class="op-h2">Nicht nur was, auch wie.</h2>
-      <p class="op-body">Bedeutungen mit Angaben wie umgangssprachlich, veraltet oder abwertend – und mit Beispielsätzen.</p>
-    </div>
-    {{ phone("mutsi", "Eintrag mutsi, umgangssprachlich für Mama") }}
   </section>
 
   <section class="op-sec">
     <ul class="op-trio">
       <li><b>Auch Deutsch → Finnisch</b><span>Deutsche Wörter führen zu ihren finnischen Entsprechungen.</span></li>
-      <li><b>Übersetzungen mit Herkunft</b><span>Direkt belegte Paare zuerst; über Englisch erschlossene sind markiert.</span></li>
+      <li><b>Herkunft der Wörter</b><span>Etymologie, soweit Wiktionary sie kennt, und ein Link zur Quelle.</span></li>
       <li><b>Bleibt auf dem Gerät</b><span>Eine Datei, keine Konten, keine Verbindung nötig.</span></li>
     </ul>
   </section>
@@ -118,6 +120,8 @@
 </main>
 <footer class="op-foot">
   {% if author %}Ein Projekt von {% if author_url %}<a href="{{ author_url }}">{{ author }}</a>{% else %}{{ author }}{% endif %} · {% endif %}<a href="{{ repo_url }}">GitHub</a>
+  <br><span class="op-credit">Schrift: Hovden Stitch von Rasmus Andersson (<a href="fonts/HovdenStitch-OFL.txt">SIL Open Font License</a>)</span>
 </footer>
+<script src="tour.js"></script>
 </body>
 </html>
