@@ -51,24 +51,24 @@
 
   <section class="home-sec" id="laden" aria-labelledby="laden-h">
     <h2 class="block-title" id="laden-h">Herunterladen</h2>
-    <p class="op-note">Ausgabe {{ tag }} vom {{ date }}. Beide Dateien enthalten dasselbe Wörterbuch und unterscheiden sich nur in Lizenz und einigen Quellen.</p>
+    <p class="op-note">Immer die neueste Ausgabe. Beide Dateien enthalten dasselbe Wörterbuch und unterscheiden sich nur in Lizenz und einigen Quellen.</p>
     <ul class="op-dl">
-      {% if gpl %}<li class="block">
+      <li class="block">
         <p class="eyebrow">Vollständig · GPL-3.0</p>
         <p class="op-dl-text">Alle Quellen, einschließlich der handgepflegten Wortpaare von Apertium und der zusätzlichen Wortformen von Omorfi. Für den eigenen Gebrauch die erste Wahl.</p>
-        <a class="op-btn" href="{{ gpl.url }}">ZIM-Datei laden · {{ gpl.size }}</a>
-        <p class="op-file">{{ gpl.name }}</p>
-      </li>{% endif %}
-      {% if cc %}<li class="block">
+        <a class="op-btn" href="{{ dl.gpl }}" download>ZIM-Datei laden{% if size.gpl %} · {{ size.gpl }}{% endif %}</a>
+        <p class="op-file">{{ names.gpl }}</p>
+      </li>
+      <li class="block">
         <p class="eyebrow">Frei kombinierbar · CC BY-SA 4.0</p>
         <p class="op-dl-text">Ohne Apertium und Omorfi. Für die Weiterverwendung in Projekten, die unter CC BY-SA stehen.</p>
-        <a class="op-btn op-btn-2" href="{{ cc.url }}">ZIM-Datei laden · {{ cc.size }}</a>
-        <p class="op-file">{{ cc.name }}</p>
-      </li>{% endif %}
+        <a class="op-btn op-btn-2" href="{{ dl.cc }}" download>ZIM-Datei laden{% if size.cc %} · {{ size.cc }}{% endif %}</a>
+        <p class="op-file">{{ names.cc }}</p>
+      </li>
     </ul>
     <p class="op-note">
-      {% if src %}Quellpaket zur GPL-Ausgabe: <a href="{{ src.url }}">{{ src.name }}</a> ({{ src.size }}) · {% endif %}
-      {% if sums %}<a href="{{ sums.url }}">Prüfsummen</a> · {% endif %}
+      Quellpaket zur GPL-Ausgabe: <a href="{{ dl.src }}">{{ names.src }}</a> ·
+      <a href="{{ latest_url }}">Versionshinweise und Prüfsummen</a> ·
       <a href="{{ releases_url }}">Alle Ausgaben</a>
     </p>
   </section>
@@ -77,7 +77,7 @@
     <h2 class="block-title" id="handy-h">So kommt es aufs Handy</h2>
     <ol class="op-steps block">
       <li><b>Kiwix installieren</b><span>Kostenlos für Android, iOS, Windows, macOS und Linux: <a href="https://kiwix.org/" class="ext">kiwix.org</a>.</span></li>
-      <li><b>Datei laden</b><span>Die ZIM-Datei direkt auf dem Gerät herunterladen oder vom Computer übertragen (etwa {{ gpl.size if gpl else "320 MB" }}, am besten im WLAN).</span></li>
+      <li><b>Datei laden</b><span>Die ZIM-Datei direkt auf dem Gerät herunterladen oder vom Computer übertragen ({{ size.gpl or "ca. 320 MB" }}, am besten im WLAN).</span></li>
       <li><b>In Kiwix öffnen</b><span>In der Bibliothek von Kiwix die Datei hinzufügen. Danach funktioniert alles ohne Internet.</span></li>
       <li><b>Suchen</b><span>{{ ui.howto_1 }}</span></li>
     </ol>
@@ -94,7 +94,7 @@
 </main>
 <footer class="foot">
   {% if author %}Ein Projekt von {% if author_url %}<a href="{{ author_url }}">{{ author }}</a>{% else %}{{ author }}{% endif %} · {% endif %}
-  <a href="{{ repo_url }}">GitHub</a> · <a href="{{ release_url }}">Ausgabe {{ tag }}</a>
+  <a href="{{ repo_url }}">GitHub</a> · <a href="{{ releases_url }}">Alle Ausgaben</a>
 </footer>
 </body>
 </html>

@@ -1,66 +1,62 @@
-"""Product page (GitHub Pages): one static page per release, generated from the release assets
-and the check figures. Same look as the ZIM start page (base.css + design A)."""
+"""Product page: one static page, same look as the ZIM start page (base.css + design A).
+
+Generic by design, so it can be hosted anywhere (GitHub Pages or a subdirectory of one's own
+server) without a rebuild per release:
+- download links point to https://github.com/<repo>/releases/latest/download/<stable name>
+  (each release carries its files additionally under names without date, see release.py);
+- all paths are relative; no external fonts, scripts or requests on page load;
+- figures are rounded so they stay true across releases.
+"""
 
 from __future__ import annotations
 
 import json
-import re
 import shutil
-import subprocess
 from pathlib import Path
 from typing import Any
 
 from .paths import PROJECT_ROOT, REPORTS_DIR, STATIC_DIR
 from .render import make_env
-from .site import HOME_SOURCES, fmt_int, style_css
+from .site import HOME_SOURCES, style_css
 
 SITE_SRC = PROJECT_ROOT / "site"
+STABLE = {"gpl": "saksasto_fi-de_gpl.zim", "cc": "saksasto_fi-de_ccbysa.zim",
+          "src": "saksasto_source.tar.zst"}
 
 
-def release_info(repo: str, tag: str) -> dict[str, Any]:
-    """Tag, date and assets of a published GitHub release (via the gh CLI)."""
-    out = subprocess.run(["gh", "release", "view", tag, "--repo", repo, "--json",
-                          "tagName,publishedAt,createdAt,assets,url,isDraft"],
-                         capture_output=True, text=True, check=True).stdout
-    return json.loads(out)
+def round_count(n: int) -> str:
+    """177921 -> 'rund 178 000'; 4283955 -> 'über 4,2 Millionen'."""
+    if n >= 1_000_000:
+        return "über " + f"{int(n / 100_000) / 10:.1f}".replace(".", ",") + " Millionen"
+    if n >= 10_000:
+        return "rund " + f"{round(n, -3):,}".replace(",", " ")
+    return f"{n:,}".replace(",", " ")
 
 
-def _mb(n: int) -> str:
-    return f"{n / 1e6:,.0f} MB".replace(",", " ")
+def round_mb(mb: float | None) -> str:
+    return f"ca. {int(round(mb, -1))} MB" if mb else ""
 
 
-def page_context(cfg: dict[str, Any], rel: dict[str, Any], history: dict[str, Any]) -> dict[str, Any]:
+def page_context(cfg: dict[str, Any], history: dict[str, Any]) -> dict[str, Any]:
     repo = cfg["project"]["repo"]
-    tag = rel["tagName"]
-    base = f"https://github.com/{repo}/releases/download/{tag}/"
-    assets = {a["name"]: a for a in rel["assets"]}
-
-    def asset(pattern: str) -> dict[str, Any] | None:
-        name = next((n for n in assets if re.fullmatch(pattern, n)), None)
-        return {"name": name, "url": base + name, "size": _mb(assets[name]["size"])} if name else None
-
-    gpl = asset(r"saksasto_fi-de_gpl_\d{4}-\d{2}\.zim")
-    cc = asset(r"saksasto_fi-de_ccbysa_\d{4}-\d{2}\.zim")
-    src = asset(r"saksasto_source_\d{4}-\d{2}\.tar\.zst")
-    sums = asset(r"SHA256SUMS")
-    stats = history.get("by_edition", {}).get("saksasto_fi-de_gpl.zim", {})
-    date = (rel.get("publishedAt") or rel.get("createdAt") or "")[:10]
-    y, m, d = (date.split("-") + ["", "", ""])[:3]
+    latest = f"https://github.com/{repo}/releases/latest"
+    ed = history.get("by_edition", {})
+    gpl, cc = ed.get("saksasto_fi-de_gpl.zim", {}), ed.get("saksasto_fi-de_ccbysa.zim", {})
     return {
-        "tag": tag, "date": f"{int(d)}. {int(m)}. {y}" if d else "", "release_url": rel["url"],
-        "releases_url": f"https://github.com/{repo}/releases", "repo_url": f"https://github.com/{repo}",
-        "gpl": gpl, "cc": cc, "src": src, "sums": sums,
-        "stats": {"words": fmt_int(stats.get("headwords", 0)), "forms": fmt_int(stats.get("redirects", 0)),
-                  "top5000": str(stats.get("top5000_with_translation_pct", "")).replace(".", ",")},
+        "repo_url": f"https://github.com/{repo}", "releases_url": f"https://github.com/{repo}/releases",
+        "latest_url": latest,
+        "dl": {k: f"{latest}/download/{name}" for k, name in STABLE.items()},
+        "names": STABLE,
+        "size": {"gpl": round_mb(gpl.get("size_mb")), "cc": round_mb(cc.get("size_mb"))},
+        "stats": {"words": round_count(gpl.get("headwords", 0)), "forms": round_count(gpl.get("redirects", 0))},
         "sources": [{"name": n, "url": u, "role": r, "license": lic} for _ids, n, u, r, lic in HOME_SOURCES],
         "author": cfg["project"].get("author"), "author_url": cfg["project"].get("author_url"),
     }
 
 
-def build_site(cfg: dict[str, Any], rel: dict[str, Any], out: Path) -> Path:
+def build_site(cfg: dict[str, Any], out: Path) -> Path:
     history_f = REPORTS_DIR / "check_history.json"
     history = json.loads(history_f.read_text()) if history_f.exists() else {}
-    ctx = page_context(cfg, rel, history)
     if out.exists():
         shutil.rmtree(out)
     (out / "img").mkdir(parents=True)
@@ -69,7 +65,7 @@ def build_site(cfg: dict[str, Any], rel: dict[str, Any], out: Path) -> Path:
     shutil.copy2(STATIC_DIR / "icons" / "icon_96.png", out / "icon.png")
     css = style_css("a") + "\n" + (SITE_SRC / "site.css").read_text(encoding="utf-8")
     (out / "style.css").write_text(css, encoding="utf-8")
-    html = make_env("a").get_template("onepage.html").render(**ctx)
+    html = make_env("a").get_template("onepage.html").render(**page_context(cfg, history))
     (out / "index.html").write_text(html, encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return out / "index.html"

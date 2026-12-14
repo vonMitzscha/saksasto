@@ -101,7 +101,7 @@ jobs:
           git push -q origin "${{ steps.commit.outputs.branch }}"
           gh release create "$tag" --draft --target "$(git rev-list -n1 "$tag")" \
             --title "Saksasto $tag" --notes-file dist/RELEASE_NOTES.md \
-            dist/saksasto_fi-de_*.zim dist/saksasto_source_*.tar.zst dist/SHA256SUMS dist/RELEASE_NOTES.md
+            dist/saksasto_fi-de_*.zim dist/saksasto_source*.tar.zst dist/SHA256SUMS dist/RELEASE_NOTES.md
 
       - name: Ask for approval (issue)
         id: issue
@@ -157,8 +157,6 @@ jobs:
   pages:
     needs: [build, publish]
     uses: ./.github/workflows/pages.yml
-    with:
-      tag: ${{ needs.build.outputs.tag }}
     permissions:
       contents: read
       pages: write
