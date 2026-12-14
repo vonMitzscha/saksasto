@@ -250,3 +250,15 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   per CNAME oder Weiterleitung/Proxy auf dem eigenen Server.
 - **Alternativen verworfen:** vollautomatische Veröffentlichung (Nutzerwunsch: Freigabe);
   selbst gehosteter Runner (erst prüfen, ob der Standard-Runner reicht).
+
+## 2026-12-14 – Produktseite generisch, selbst hostbar
+
+- **Entscheidung (Nutzerwunsch):** Die Seite wird in einem Unterverzeichnis auf dem eigenen Server
+  gehostet und muss daher ohne Neuerzeugung je Release stimmen. Jedes Release enthält die Dateien
+  zusätzlich unter festen Namen ohne Datum (Hardlinks in `dist/`, `release.stable_aliases`); die Seite
+  verlinkt `releases/latest/download/<fester Name>`. Zahlen auf der Seite gerundet („rund 178 000“,
+  „ca. 320 MB“), keine Ausgabe-/Datumsangabe. Alle Pfade relativ, keine externen Ressourcen.
+- **Alternative verworfen:** Release-Daten beim Seitenaufruf per JavaScript von der GitHub-API laden
+  (aktuelle Größe/Version). Grund: Jeder Besuch würde die IP-Adresse an GitHub übertragen
+  (Datenschutz bei einem eigenen deutschen Server); feste Dateinamen kommen ohne Skript aus.
+- **Kosten:** doppelter Upload je Release (~0,75 GB), kein zusätzlicher Speicher lokal.

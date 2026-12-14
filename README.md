@@ -52,13 +52,20 @@ Beispiele, vollständige Beugungstabellen und die Herkunft.
 ## Herunterladen und aufs Handy bringen
 
 Die Dateien liegen unter [Releases](https://github.com/vonMitzscha/saksasto/releases/latest).
-Beide Ausgaben enthalten dasselbe Wörterbuch und unterscheiden sich nur in Lizenz und einigen Quellen:
+Beide Ausgaben enthalten dasselbe Wörterbuch und unterscheiden sich nur in Lizenz und einigen Quellen.
+Direktlinks auf die jeweils neueste Ausgabe:
+[GPL-Ausgabe](https://github.com/vonMitzscha/saksasto/releases/latest/download/saksasto_fi-de_gpl.zim) ·
+[CC-BY-SA-Ausgabe](https://github.com/vonMitzscha/saksasto/releases/latest/download/saksasto_fi-de_ccbysa.zim) ·
+[Quellpaket](https://github.com/vonMitzscha/saksasto/releases/latest/download/saksasto_source.tar.zst)
 
 | Datei | Quellen | Lizenz |
 |---|---|---|
 | `saksasto_fi-de_gpl_<JJJJ-MM>.zim` | alle, einschließlich Apertium und Omorfi; für den eigenen Gebrauch die erste Wahl | **GPL-3.0** |
 | `saksasto_fi-de_ccbysa_<JJJJ-MM>.zim` | ohne Apertium und Omorfi; zur Weiterverwendung unter CC BY-SA | **CC BY-SA 4.0** |
 | `saksasto_source_<JJJJ-MM>.tar.zst` | Quellpaket zur GPL-Ausgabe (Code, Konfiguration, Datenbank-Export) | |
+
+Jede Datei liegt zusätzlich unter einem festen Namen ohne Datum (`saksasto_fi-de_gpl.zim` usw.),
+damit Links auf `releases/latest/download/…` immer zur neuesten Ausgabe führen.
 
 1. **Kiwix installieren:** kostenlos für Android, iOS, Windows, macOS und Linux ([kiwix.org](https://kiwix.org)).
 2. **Datei laden:** die ZIM-Datei (rund 320 MB) direkt auf dem Gerät herunterladen oder vom Computer übertragen.
@@ -126,7 +133,7 @@ uv run saksasto all                       # fetch → parse → forms → merge 
 uv run saksasto all --latest              # vorher auf die neuesten Quellstände aktualisieren
 uv run saksasto update-sources --dry-run  # nur anzeigen, was upstream neuer ist
 uv run saksasto build --exclude-source apertium   # CC-BY-SA-Ausgabe
-uv run saksasto site --local              # Produktseite als Vorschau nach dist/site/
+uv run saksasto site                      # Produktseite nach dist/site/ (statisch, beliebiges Unterverzeichnis)
 uv run pytest                             # Tests inkl. Referenzwörtern (tests/golden.yaml)
 ```
 
