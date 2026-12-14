@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Saksasto – Wörterbuch Finnisch–Deutsch für offline</title>
+<meta name="description" content="{{ ui.home_lead }}">
+<meta property="og:title" content="Saksasto – Finnisch–Deutsch">
+<meta property="og:description" content="{{ ui.home_lead }}">
+<meta property="og:image" content="img/talo_light.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="d-a">
+<main id="main" class="home op">
+  <header class="hero">
+    <h1 class="hero-title">{{ ui.home_title }}</h1>
+    <p class="hero-sub">{{ ui.home_sub }}</p>
+    <p class="hero-lead">{{ ui.home_lead }}</p>
+    <p class="hero-stats">{{ ui.home_stats.format(**stats) }}</p>
+    <p class="op-cta">
+      <a class="op-btn" href="#laden">Herunterladen</a>
+      <a class="op-btn op-btn-2" href="{{ repo_url }}">Quellcode auf GitHub</a>
+    </p>
+  </header>
+
+  <section class="home-sec" aria-labelledby="ansicht-h">
+    <h2 class="block-title" id="ansicht-h">So sieht es aus</h2>
+    <ul class="op-shots">
+      {% for img, cap in [("talo", "talo – Übersetzung und Bedeutungen"), ("olla_infl", "olla – Konjugation"),
+                          ("kuusi", "kuusi – zwei Wörter, eine Schreibung"), ("mutsi", "mutsi – umgangssprachlich")] %}
+      <li><figure>
+        <picture>
+          <source srcset="img/{{ img }}_dark.png" media="(prefers-color-scheme: dark)">
+          <img src="img/{{ img }}_light.png" width="390" height="844" {% if loop.index > 2 %}loading="lazy" {% endif %}alt="Bildschirmfoto: {{ cap }}">
+        </picture>
+        <figcaption>{{ cap }}</figcaption>
+      </figure></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="home-sec" aria-labelledby="feat-h">
+    <h2 class="block-title" id="feat-h">{{ ui.features }}</h2>
+    <ul class="feat-grid">
+      {% for f in ui.feat %}<li><b>{{ f[0] }}</b><span>{{ f[1] }}</span></li>{% endfor %}
+      <li><b>Ganz ohne Internet</b><span>Eine Datei für Kiwix auf Android, iOS, Windows, macOS und Linux.</span></li>
+    </ul>
+  </section>
+
+  <section class="home-sec" id="laden" aria-labelledby="laden-h">
+    <h2 class="block-title" id="laden-h">Herunterladen</h2>
+    <p class="op-note">Ausgabe {{ tag }} vom {{ date }}. Beide Dateien enthalten dasselbe Wörterbuch und unterscheiden sich nur in Lizenz und einigen Quellen.</p>
+    <ul class="op-dl">
+      {% if gpl %}<li class="block">
+        <p class="eyebrow">Vollständig · GPL-3.0</p>
+        <p class="op-dl-text">Alle Quellen, einschließlich der handgepflegten Wortpaare von Apertium und der zusätzlichen Wortformen von Omorfi. Für den eigenen Gebrauch die erste Wahl.</p>
+        <a class="op-btn" href="{{ gpl.url }}">ZIM-Datei laden · {{ gpl.size }}</a>
+        <p class="op-file">{{ gpl.name }}</p>
+      </li>{% endif %}
+      {% if cc %}<li class="block">
+        <p class="eyebrow">Frei kombinierbar · CC BY-SA 4.0</p>
+        <p class="op-dl-text">Ohne Apertium und Omorfi. Für die Weiterverwendung in Projekten, die unter CC BY-SA stehen.</p>
+        <a class="op-btn op-btn-2" href="{{ cc.url }}">ZIM-Datei laden · {{ cc.size }}</a>
+        <p class="op-file">{{ cc.name }}</p>
+      </li>{% endif %}
+    </ul>
+    <p class="op-note">
+      {% if src %}Quellpaket zur GPL-Ausgabe: <a href="{{ src.url }}">{{ src.name }}</a> ({{ src.size }}) · {% endif %}
+      {% if sums %}<a href="{{ sums.url }}">Prüfsummen</a> · {% endif %}
+      <a href="{{ releases_url }}">Alle Ausgaben</a>
+    </p>
+  </section>
+
+  <section class="home-sec" aria-labelledby="handy-h">
+    <h2 class="block-title" id="handy-h">So kommt es aufs Handy</h2>
+    <ol class="op-steps block">
+      <li><b>Kiwix installieren</b><span>Kostenlos für Android, iOS, Windows, macOS und Linux: <a href="https://kiwix.org/" class="ext">kiwix.org</a>.</span></li>
+      <li><b>Datei laden</b><span>Die ZIM-Datei direkt auf dem Gerät herunterladen oder vom Computer übertragen (etwa {{ gpl.size if gpl else "320 MB" }}, am besten im WLAN).</span></li>
+      <li><b>In Kiwix öffnen</b><span>In der Bibliothek von Kiwix die Datei hinzufügen. Danach funktioniert alles ohne Internet.</span></li>
+      <li><b>Suchen</b><span>{{ ui.howto_1 }}</span></li>
+    </ol>
+  </section>
+
+  <section class="home-sec" aria-labelledby="src-h">
+    <h2 class="block-title" id="src-h">{{ ui.sources_title }}</h2>
+    <ul class="src-list block">
+      {% for s in sources %}<li><a href="{{ s.url }}" class="ext">{{ s.name }}</a><span class="src-lic">{{ s.license }}</span><span class="src-role">{{ s.role }}</span></li>{% endfor %}
+    </ul>
+    <p class="op-note">Alle Daten stammen aus Quellen mit offener Lizenz; jede Übersetzung nennt ihre Herkunft. Übersetzungen werden weder maschinell erzeugt noch erfunden.
+      Einzelheiten: <a href="{{ repo_url }}/blob/main/docs/LICENSES.md">Lizenzen und Namensnennung</a>.</p>
+  </section>
+</main>
+<footer class="foot">
+  {% if author %}Ein Projekt von {% if author_url %}<a href="{{ author_url }}">{{ author }}</a>{% else %}{{ author }}{% endif %} · {% endif %}
+  <a href="{{ repo_url }}">GitHub</a> · <a href="{{ release_url }}">Ausgabe {{ tag }}</a>
+</footer>
+</body>
+</html>

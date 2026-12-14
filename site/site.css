@@ -1,0 +1,35 @@
+/* Product page additions on top of base.css + design A (same tokens as the ZIM). */
+.op .hero{padding-top:max(3rem,env(safe-area-inset-top))}
+.op-cta{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s5) 0 0}
+.op-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s5);border-radius:12px;
+  background:var(--accent);color:#fff;font:var(--t-headline)}
+.op-btn:hover{text-decoration:none;filter:brightness(1.08)}
+.op-btn-2{background:var(--card);color:var(--accent)}
+.block .op-btn-2{background:var(--fill)}
+.op-note{font:var(--t-subhead);color:var(--fg-2);margin:var(--s3) 0}
+
+/* screenshots: horizontal strip on phones, row of four on wide screens */
+.op-shots{list-style:none;margin:0 calc(-1 * var(--s4));padding:0 var(--s4) var(--s2);display:grid;
+  grid-auto-flow:column;grid-auto-columns:min(62%,15rem);gap:var(--s3);overflow-x:auto;
+  scroll-snap-type:x mandatory;scrollbar-width:thin}
+.op-shots li{scroll-snap-align:start}
+.op-shots figure{margin:0}
+.op-shots img{display:block;width:100%;height:auto;aspect-ratio:390/844;border-radius:20px;
+  border:1px solid var(--sep);background:var(--card)}
+.op-shots figcaption{font:var(--t-footnote);color:var(--fg-2);margin-top:var(--s2)}
+@media (min-width:44rem){.op-shots{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}}
+
+.op-dl{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+@media (min-width:36rem){.op-dl{grid-template-columns:1fr 1fr}}
+.op-dl .block{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s4)}
+.op-dl .eyebrow{margin:0}
+.op-dl-text{margin:0;font:var(--t-subhead);flex:1}
+.op-file{margin:0;font:var(--t-caption1);color:var(--fg-2);overflow-wrap:anywhere}
+
+.op-steps{counter-reset:s;list-style:none;margin:0;padding:0 var(--s4)}
+.op-steps li{counter-increment:s;display:grid;grid-template-columns:1.75rem 1fr;gap:2px var(--s2);
+  padding:var(--s3) 0;border-bottom:1px solid var(--sep)}
+.op-steps li:last-child{border-bottom:0}
+.op-steps li::before{content:counter(s);grid-row:span 2;font:var(--t-headline);color:var(--accent)}
+.op-steps b{font:var(--t-headline)}
+.op-steps span{font:var(--t-subhead);color:var(--fg-2)}
