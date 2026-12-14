@@ -1,4 +1,4 @@
-"""Saksasto icon (chosen 2026-12-13): white lowercase 's' on an Apple systemBlue squircle.
+"""SUPERSEDED 2026-12-14 by scripts/icon_stitch.py. Former icon (2026-12-13): white lowercase 's' on an Apple systemBlue squircle.
 Writes static/icons/icon.svg, static/icons/icon_48.png and icon_96.png (rendered with Brave/Chromium)."""
 from pathlib import Path
 

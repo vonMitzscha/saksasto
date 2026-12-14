@@ -285,3 +285,14 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - **Auszeichnungsschrift (Test):** Hovden Stitch (Rasmus Andersson, SIL OFL 1.1) für Titel und
   Abschnittsüberschriften, nur Versalien (`text-transform: uppercase`); enthält Ä/Ö/Ü, kein ẞ/→.
   Selbst gehostet als WOFF2 mit Lizenztext in `site/fonts/`; Nennung im Fuß der Seite.
+
+## 2026-12-14 – Neues Icon: „S“ in Hovden Stitch, Radius passend zu Kiwix
+
+- **Entscheidung (Nutzerwunsch):** weißes „S“ in Hovden Stitch auf systemBlue (`scripts/icon_stitch.py`,
+  Glyphe als Vektorpfad). Gilt für ZIM-Illustration (48 px, 96 px @2x), Website und README.
+- **Radius:** Kiwix für iOS/macOS zeigt die Illustration mit 20–22 pt und 3 pt Eckenradius (13,6–15 %)
+  und legt im Dunkelmodus ein weißes abgerundetes Feld dahinter (kiwix-apple,
+  `Views/BuildingBlocks/Favicon.swift`). Das alte Icon (Squircle, 25 %, transparente Ecken) ließ dort
+  Weiß durchscheinen. Neues Icon: volle Fläche, 13,5 % Radius – Kiwix' eigener Zuschnitt bestimmt
+  die Ecken. Kiwix für Android zeigt das Bild ohne Zuschnitt.
+- Wirkt in der ZIM-Datei ab dem nächsten Build (v2026.12.1 trägt noch das alte Icon).

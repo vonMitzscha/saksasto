@@ -17,7 +17,7 @@ body.op{background:var(--bg)}
 
 /* hero */
 .op-hero{text-align:center;padding:max(4rem,env(safe-area-inset-top)) 0 0}
-.op-icon{display:block;margin:0 auto var(--s5);border-radius:22%}
+.op-icon{display:block;margin:0 auto var(--s5)}
 .op-tagline{font:600 clamp(1.375rem,4vw,2rem)/1.2 var(--font-ui);letter-spacing:-.01em;margin:var(--s5) 0 var(--s4)}
 .op-lead{font:400 clamp(1.0625rem,2vw,1.1875rem)/1.45 var(--font-ui);color:var(--fg-2);max-width:34rem;margin:0 auto}
 .op-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin:var(--s6) 0 0}
