@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import subprocess
 import tarfile
@@ -59,6 +60,24 @@ def source_package(stamp: str, commit: str) -> tuple[Path, dict]:
     return out, counts
 
 
+def stable_name(name: str) -> str:
+    """'saksasto_fi-de_gpl_2026-12.zim' -> 'saksasto_fi-de_gpl.zim'. Stable names let
+    https://github.com/<repo>/releases/latest/download/<name> always point to the newest file."""
+    return re.sub(r"_\d{4}-\d{2}(?=\.)", "", name)
+
+
+def stable_aliases(files: list[Path]) -> list[Path]:
+    """Hard links under stable names next to the dated files (same bytes, no extra space)."""
+    out = []
+    for f in files:
+        alias = f.with_name(stable_name(f.name))
+        if alias.exists():
+            alias.unlink()
+        alias.hardlink_to(f)
+        out.append(alias)
+    return out
+
+
 def sha256sums(files: list[Path]) -> Path:
     lines = []
     for f in files:
@@ -86,6 +105,9 @@ def release_notes(cfg: dict[str, Any], commit: str, tag: str, files: list[Path],
             L.append(f"| `{f.name}` | {size} | {b.get('license')} | {', '.join(b.get('sources', []))} |")
         else:
             L.append(f"| `{f.name}` | {size} | GPL-3.0 (Code) / Daten wie GPL-Ausgabe | Corresponding Source |")
+    L += ["", "Dieselben Dateien liegen zusätzlich unter festen Namen ohne Datum "
+          "(`saksasto_fi-de_gpl.zim`, `saksasto_fi-de_ccbysa.zim`, `saksasto_source.tar.zst`), "
+          "damit Links auf `releases/latest/download/…` immer zur neuesten Ausgabe führen."]
     L += ["", "## Quellen und Versionen", "", "| Quelle | Version | Lizenz |", "|---|---|---|"]
     for sid, s in cfg["sources"].items():
         if s.get("enabled", True):

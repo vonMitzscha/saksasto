@@ -346,8 +346,10 @@ def check(
     from .paths import DIST_DIR
 
     cfg = load_config()
+    import re
+
     zims = [DIST_DIR / z for z in zim] if zim else sorted(
-        p for p in DIST_DIR.glob("*.zim") if "_sample" not in p.name and "_formsall" not in p.name)
+        p for p in DIST_DIR.glob("*.zim") if re.search(r"_\d{4}-\d{2}\.zim$", p.name))
     ok, path = run_checks(connect(), cfg, zims, skip_zimcheck)
     console.print(("[green]OK[/green] " if ok else "[red]FEHLER[/red] ") + str(path))
     if not ok:
@@ -373,7 +375,7 @@ def release(tag: Annotated[Optional[str], typer.Option("--tag")] = None) -> None
     from datetime import date
 
     from .paths import DIST_DIR, PROJECT_ROOT, REPORTS_DIR
-    from .release import release_notes, sha256sums, source_package
+    from .release import release_notes, sha256sums, source_package, stable_aliases
 
     cfg = load_config()
     stamp = f"{date.today():%Y-%m}"
@@ -391,7 +393,8 @@ def release(tag: Annotated[Optional[str], typer.Option("--tag")] = None) -> None
     src, counts = source_package(stamp, commit)
     files = zims + [src]
     notes = release_notes(cfg, commit, tag, files, counts)
-    sums = sha256sums(files + [notes])
+    aliases = stable_aliases(files)
+    sums = sha256sums(files + aliases + [notes])
     subprocess.run(["git", "tag", "-a", tag, commit, "-m", f"Saksasto release {tag}"], cwd=PROJECT_ROOT, check=True)
     console.print(f"release {tag} @ {commit}: {[f.name for f in files]} + {notes.name}, {sums.name}")
 
@@ -413,30 +416,13 @@ def next_tag(base: str) -> str:
 
 
 @app.command()
-def site(
-    tag: Annotated[Optional[str], typer.Option("--tag", help="Published GitHub release (default: latest)")] = None,
-    local: Annotated[bool, typer.Option("--local", help="Preview from dist/ without GitHub")] = False,
-    out: Annotated[str, typer.Option("--out")] = "dist/site",
-) -> None:
-    """Product page for GitHub Pages (dist/site/) from a release and the check figures."""
-    import subprocess
-    from datetime import date
+def site(out: Annotated[str, typer.Option("--out")] = "dist/site") -> None:
+    """Product page (dist/site/): static, relative paths, generic download links to the latest
+    GitHub release – can be hosted in any subdirectory and needs no rebuild per release."""
+    from .onepage import build_site
+    from .paths import resolve
 
-    from .onepage import build_site, release_info
-    from .paths import DIST_DIR, resolve
-
-    cfg = load_config()
-    if local:
-        files = sorted(DIST_DIR.glob("saksasto_*_????-??.*")) + sorted(DIST_DIR.glob("SHA256SUMS"))
-        last = subprocess.run(["git", "describe", "--tags", "--abbrev=0"], capture_output=True, text=True).stdout.strip()
-        rel = {"tagName": tag or last or "lokal", "publishedAt": date.today().isoformat(),
-               "url": f"https://github.com/{cfg['project']['repo']}/releases",
-               "assets": [{"name": f.name, "size": f.stat().st_size} for f in files]}
-    else:
-        rel = release_info(cfg["project"]["repo"], tag or subprocess.run(
-            ["gh", "release", "view", "--repo", cfg["project"]["repo"], "--json", "tagName", "-q", ".tagName"],
-            capture_output=True, text=True, check=True).stdout.strip())
-    console.print(f"site for {rel['tagName']} -> {build_site(cfg, rel, resolve(out))}")
+    console.print(f"site -> {build_site(load_config(), resolve(out))}")
 
 
 @app.command("update-sources")
