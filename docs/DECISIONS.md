@@ -220,3 +220,33 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
 - **Über / Lizenz:** neuer Abschnitt „Projekt“: Idee und Ausführung der Aggregation von Marc Eric Mitzscherling
   (mitzscherling.digital); Angaben in `config.yaml` → `project.author`, `project.author_url`.
 - Kein Suchfeld auf der Startseite: Kiwix-Apps haben eigene Suche, ein Formular wäre nicht in allen Lesern nutzbar.
+
+## 2026-12-14 – Veröffentlichung auf GitHub, Quartals-Aktualisierung mit Freigabe
+
+- **Entscheidung:** Öffentliches Repo `vonMitzscha/saksasto`. ZIM-Dateien, Quellpaket,
+  `SHA256SUMS` und `RELEASE_NOTES.md` als **GitHub-Release** (nicht Packages: Packages sind für
+  Paketformate/Container gedacht; Release-Dateien dürfen bis 2 GiB groß sein). Das Quellpaket liegt
+  im selben Release wie die GPL-Datei → „Corresponding Source“ erfüllt;
+  `project.source_package_url` zeigt auf die Releases-Seite.
+- **Aktualisierung:** `.github/workflows/update.yml`, quartalsweise (12. 1./4./7./10.) und von Hand.
+  `saksasto update-sources` ermittelt die neuesten datierten Quellstände (DBnary, fi-Dump nur mit
+  Status „done“ und veröffentlichter SHA-1, Wikidata-Lexeme, Apertium-Commit) und ersetzt nur die
+  Versionsangaben im jeweiligen Block von `config.yaml`; kaikki.org wird über Last-Modified/Größe
+  neu geladen (`fetch --refresh`). Omorfi bleibt fest (Release-Modell). Kotus liegt im Repo
+  (CC BY 4.0, Download nur mit Browserprüfung).
+- **Freigabe:** Build → Entwurf → Environment `release` mit Pflicht-Prüfer (Inhaber) → erst dann
+  Veröffentlichung, Merge nach `main`, Produktseite. Benachrichtigung per Freigabe-E-Mail und
+  Issue mit Prüfbericht. Keine LLM-Nachkontrolle im automatischen Lauf (Kosten/Schlüssel), dafür
+  harte Grenzen in `config.yaml` → `checks.regression_fail` (Vergleich je Ausgabe, unabhängig vom
+  Monat im Dateinamen) und Abbruch, wenn sich `COPYING`/`AUTHORS`/`LICENSE` einer Quelle ändert (H1).
+- **Monatliche Quellenprüfung** (`upstream.yml`) schreibt `reports/upstream.md`. Nebeneffekt:
+  GitHub deaktiviert Zeitpläne nach 60 Tagen ohne Aktivität; ein Quartal ist länger.
+- **Produktseite:** GitHub Pages, erzeugt aus dem Release (`saksasto site`), gleiche CSS wie die
+  ZIM-Startseite, Screenshots in `site/img/` (`scripts/site_shots.py`).
+- **Domain:** Ein Pfad wie `finnisch.mitzscherling.digital/saksasto` ist mit GitHub Pages nur über
+  eine eigene Domain auf der Nutzerseite `vonMitzscha.github.io` möglich, was auch die übrigen
+  Pages-Projekte (jakobjann, neutron, wikidata-visualization) unter diese Domain verschieben würde.
+  Vorerst `vonmitzscha.github.io/saksasto`; Alternativen: Subdomain (`saksasto.mitzscherling.digital`)
+  per CNAME oder Weiterleitung/Proxy auf dem eigenen Server.
+- **Alternativen verworfen:** vollautomatische Veröffentlichung (Nutzerwunsch: Freigabe);
+  selbst gehosteter Runner (erst prüfen, ob der Standard-Runner reicht).

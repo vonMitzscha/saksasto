@@ -1,158 +1,160 @@
-# Saksasto – Finnisch-Deutsch-Wörterbuch für offline (ZIM)
+<p align="center"><img src="static/icons/icon_96.png" width="72" height="72" alt=""></p>
 
-*Saksasto* baut aus freien Quellen ein Finnisch-Deutsch-Lernwörterbuch als
-**ZIM-Datei** für [Kiwix](https://kiwix.org) (Android, iOS, Windows, macOS, Linux), optional
-zusätzlich als StarDict-Wörterbuch.
+<h1 align="center">Saksasto</h1>
+<p align="center"><b>Finnisch – Deutsch · suomi – saksa</b></p>
 
-Pro finnischem Wort gibt es deutsche Entsprechungen, Bedeutungen mit Stilangaben
-(umgangssprachlich, veraltet, abwertend …), Beispiele, Deklinations- bzw. Konjugationstabellen,
-den Kotus-Beugungstyp mit Stufenwechsel und die Etymologie. **Gebeugte Formen sind direkt
-suchbar**: `talossa` führt zu *talo*, `menin` zu *mennä*; mehrdeutige Formen wie `kuusi` führen
-auf eine Auswahlseite.
+<p align="center">
+<a href="https://vonmitzscha.github.io/saksasto/">Produktseite</a> ·
+<a href="https://github.com/vonMitzscha/saksasto/releases/latest">Herunterladen</a> ·
+<a href="docs/LICENSES.md">Lizenzen</a>
+</p>
 
-Weil die Datei weitergegeben werden soll, stammen alle Daten aus Quellen mit offener Lizenz.
+Ein freies Lernwörterbuch Finnisch–Deutsch, das ohne Internet funktioniert. Zu jedem
+finnischen Wort findet man deutsche Übersetzungen, Bedeutungen mit Stil- und Gebrauchsangaben,
+Beispiele, vollständige Beugungstabellen und die Herkunft.
 
-## Quellen und Lizenz
+**177 921 Stichwörter · 4 283 955 suchbare Wortformen** (Ausgabe v2026.12.1), als ZIM-Datei für
+[Kiwix](https://kiwix.org) auf Android, iOS, Windows, macOS und Linux.
 
-| Quelle | Verwendung |
-|---|---|
-| Englisches Wiktionary über kaikki.org (Wiktextract) | Bedeutungen, Stilangaben, Formen, Beispiele, Etymologie, Übersetzungstabellen |
-| Deutsches Wiktionary (über kaikki.org) | direkte Finnisch-Deutsch-Paare |
-| Finnisches Wiktionary (über DBnary, Gegenprobe mit eigenem Parser auf dem Wikimedia-Dump) | direkte Paare, finnische Erklärungen, Stilangaben |
-| Wikidata-Lexeme (CC0) | direkte Paare, zusätzliche Wortformen |
-| Kotus: *Nykysuomen sanalista* | Beugungstyp und Stufenwechsel |
-| Apertium *apertium-fin-deu* (Tommi/Flammie A. Pirinen) | rund 20 000 handgepflegte Finnisch-Deutsch-Wortpaare |
+<table>
+<tr>
+<td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/talo_dark.png"><img src="site/img/talo_light.png" alt="Eintrag talo"></picture></td>
+<td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/olla_infl_dark.png"><img src="site/img/olla_infl_light.png" alt="Konjugation von olla"></picture></td>
+<td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/kuusi_dark.png"><img src="site/img/kuusi_light.png" alt="Eintrag kuusi"></picture></td>
+<td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/mutsi_dark.png"><img src="site/img/mutsi_light.png" alt="Eintrag mutsi"></picture></td>
+</tr>
+<tr>
+<td>talo – Übersetzung und Bedeutungen</td><td>olla – Konjugation</td>
+<td>kuusi – zwei Wörter, eine Schreibung</td><td>mutsi – umgangssprachlich</td>
+</tr>
+</table>
 
-Namensnennung: Wiktionary-Autor:innen (en, de, fi), kaikki.org/Wiktextract (Tatu Ylönen),
-DBnary (Gilles Sérasset, GETALP), Wikidata-Mitwirkende, Kotus, Tommi A. (Flammie) Pirinen (Apertium).
+## Beispieleinträge
 
-Es entstehen **zwei Ausgaben**:
+| Suche | Ergebnis | |
+|---|---|---|
+| **talo** | Haus | Substantiv mit Deklination |
+| **olla** | sein | Verb mit Konjugation |
+| **kuusi** | sechs · Fichte | zwei Wörter, eine Schreibung |
+| **talossa** | → talo | gebeugte Form |
+| **mutsi** | Mama | umgangssprachlich |
+| **Haus** | talo | Deutsch → Finnisch |
+
+## Was Saksasto kann
+
+- **Gebeugte Formen finden:** *talossa* führt zu *talo*, *menin* zu *mennä*; jede Form ist suchbar.
+- **Übersetzungen mit Herkunft:** Direkt belegte Paare stehen zuerst. Über Englisch erschlossene sind markiert.
+- **Bedeutung und Gebrauch:** Bedeutungen mit Angaben wie umgangssprachlich, veraltet oder abwertend.
+- **Beugung auf einen Blick:** Deklination und Konjugation mit Kotus-Typ und Stufenwechsel.
+- **Mehrdeutiges auflösen:** Formen wie *kuusi* oder *voi* führen auf eine Auswahlseite.
+- **Auch Deutsch → Finnisch:** Deutsche Wörter führen zu ihren finnischen Entsprechungen.
+
+## Herunterladen und aufs Handy bringen
+
+Die Dateien liegen unter [Releases](https://github.com/vonMitzscha/saksasto/releases/latest).
+Beide Ausgaben enthalten dasselbe Wörterbuch und unterscheiden sich nur in Lizenz und einigen Quellen:
 
 | Datei | Quellen | Lizenz |
 |---|---|---|
-| `saksasto_fi-de_gpl_<JJJJ-MM>.zim` | alle, inkl. Apertium | **GPL-3.0** |
-| `saksasto_fi-de_ccbysa_<JJJJ-MM>.zim` | ohne Apertium | **CC BY-SA 4.0** |
+| `saksasto_fi-de_gpl_<JJJJ-MM>.zim` | alle, einschließlich Apertium und Omorfi; für den eigenen Gebrauch die erste Wahl | **GPL-3.0** |
+| `saksasto_fi-de_ccbysa_<JJJJ-MM>.zim` | ohne Apertium und Omorfi; zur Weiterverwendung unter CC BY-SA | **CC BY-SA 4.0** |
+| `saksasto_source_<JJJJ-MM>.tar.zst` | Quellpaket zur GPL-Ausgabe (Code, Konfiguration, Datenbank-Export) | |
 
-Die GPL-Ausgabe ist möglich, weil CC BY-SA 4.0 einseitig mit GPLv3 kompatibel ist. Wer sie
-weitergibt, muss das Quellpaket (`saksasto_source_<JJJJ-MM>.tar.zst`: Build-Code, Konfiguration,
-Datenbank-Export) mitliefern oder zugänglich machen. Die Begründung und die genauen
-Lizenzangaben jeder Quelle stehen in `docs/LICENSES.md`.
-Nicht verwendet werden dict.cc, Kielitoimiston sanakirja, RedFox und andere Wörterbücher ohne
-offene Lizenz.
+1. **Kiwix installieren:** kostenlos für Android, iOS, Windows, macOS und Linux ([kiwix.org](https://kiwix.org)).
+2. **Datei laden:** die ZIM-Datei (rund 320 MB) direkt auf dem Gerät herunterladen oder vom Computer übertragen.
+3. **In Kiwix öffnen:** In der Bibliothek von Kiwix die Datei hinzufügen. Danach funktioniert alles ohne Internet.
+4. **Suchen:** In der Suche des Kiwix-Programms kann man finnische oder deutsche Wörter eingeben, auch gebeugte Formen.
+   **EN** kennzeichnet Übersetzungen, die über Englisch erschlossen sind.
 
-**Herkunft:** Jeder Datensatz speichert, aus welcher Quelle und Version er stammt; jede Seite
-nennt ihre Quellen. Eine Quelle lässt sich daher jederzeit herausfiltern
-(`--exclude-source <id>`), und die Lizenz der Ausgabe wird dabei automatisch angepasst.
-Bei jedem Build zeigt `reports/provenance_*.md`, wie viel jede Quelle beiträgt.
+## Quellen
 
-**Wie die deutschen Übersetzungen entstehen:** Direkte Paare aus Apertium, dem deutschen
-und finnischen Wiktionary sowie Wikidata werden ergänzt durch Paare „über Englisch“. Das sind finnische und deutsche Wörter, die
-im englischen Wiktionary in derselben Übersetzungstabelle für dieselbe Bedeutung stehen. Jedes
-Paar hat einen Konfidenzwert. Paare über Englisch werden in der Anzeige gekennzeichnet; unsichere
-Paare werden nicht angezeigt.
+| Quelle | Rolle | Lizenz |
+|---|---|---|
+| [Wikisanakirja (fi.wiktionary)](https://fi.wiktionary.org/) über [DBnary](https://kaiko.getalp.org/about-dbnary/) | finnische Erklärungen, Gebrauchsangaben, deutsche Übersetzungen | CC BY-SA 4.0 |
+| [English Wiktionary über kaikki.org](https://kaikki.org/dictionary/Finnish/) | Bedeutungen, Beispiele, Beugungstabellen, Herkunft; Brücke über Englisch | CC BY-SA 4.0 |
+| [Deutsches Wiktionary](https://de.wiktionary.org/) (über kaikki.org) | direkte Paare Deutsch–Finnisch | CC BY-SA 4.0 |
+| [Wikidata-Lexeme](https://www.wikidata.org/wiki/Wikidata:Lexicographical_data) | Übersetzungen und Wortformen | CC0 |
+| [Kotus: Nykysuomen sanalista](https://kotus.fi/sanakirjat/kielitoimiston-sanakirja/nykysuomen-sana-aineistot/nykysuomen-sanalista/) | Beugungstyp und Stufenwechsel | CC BY 4.0 |
+| [Apertium fin–deu](https://github.com/apertium/apertium-fin-deu) | handgepflegte Wortpaare Finnisch–Deutsch | GPL-3.0 |
+| [Omorfi](https://github.com/flammie/omorfi) | zusätzliche Wortformen für die Suche | GPL-3.0 |
 
-## Voraussetzungen
+Namensnennung: Wiktionary-Autor:innen (en, de, fi), kaikki.org/Wiktextract (Tatu Ylönen),
+DBnary (Gilles Sérasset, GETALP), Wikidata-Mitwirkende, Kotimaisten kielten keskus (Kotus),
+Tommi A. (Flammie) Pirinen (Apertium, Omorfi). Die Daten wurden extrahiert, zusammengeführt
+und umformatiert.
 
-- **Python 3.11+** und **[uv](https://docs.astral.sh/uv/)**
-- **VS Code** mit der **Claude-Code-Erweiterung** (oder Claude Code im Terminal)
-- **zim-tools** für `zimcheck`: `sudo apt install zim-tools`, `brew install zim-tools` oder Docker
-  (`ghcr.io/openzim/zim-tools`)
-- Etwa **30 GB freier Speicher** für Rohdaten und Zwischenstände, Internet für die Downloads
-- **Windows:** Falls `libzim` sich nicht installieren lässt, das Projekt in **WSL** öffnen
-  (VS Code: „WSL: Ordner öffnen“).
+Alle Daten stammen aus Quellen mit offener Lizenz. Übersetzungen werden weder maschinell
+erzeugt noch erfunden. Nicht verwendet werden dict.cc, Kielitoimiston sanakirja, RedFox und
+andere Wörterbücher ohne offene Lizenz.
 
-### Kotus-Wortliste manuell laden
+**Herkunft:** Jeder Datensatz speichert Quelle und Version, jede Seite nennt ihre Quellen.
+Eine Quelle lässt sich jederzeit herausfiltern (`--exclude-source <id>`), und die Lizenz der
+Ausgabe wird dabei automatisch bestimmt. Die GPL-Ausgabe ist möglich, weil CC BY-SA 4.0
+einseitig mit GPLv3 kompatibel ist; die Begründung steht in [docs/LICENSES.md](docs/LICENSES.md).
 
-Der Kotus-Server verlangt eine Browserprüfung, deshalb diese eine Datei bitte im Browser laden:
-<https://kaino.kotus.fi/lataa/nykysuomensanalista2024.txt>
-(Infoseite: <https://kotus.fi/sanakirjat/kielitoimiston-sanakirja/nykysuomen-sana-aineistot/nykysuomen-sanalista/>)
-und unverändert ablegen als `data/raw/kotus/nykysuomensanalista2024.txt`.
+**Wie die deutschen Übersetzungen entstehen:** Direkte Paare aus Apertium, dem deutschen und
+finnischen Wiktionary sowie Wikidata werden durch Paare „über Englisch“ ergänzt. Das sind
+finnische und deutsche Wörter, die im englischen Wiktionary in derselben Übersetzungstabelle für
+dieselbe Bedeutung stehen. Jedes Paar hat einen Konfidenzwert; unsichere Paare werden nicht angezeigt.
 
-## Start in VS Code
+## Aktualisierung
 
-1. Einen leeren Ordner `saksasto` anlegen und `CLAUDE.md` sowie diese `README.md` hineinlegen.
-2. Den Ordner in VS Code öffnen und Claude Code starten.
-3. Eingeben:
+Saksasto wird **vierteljährlich** aus den neuesten Quellständen neu gebaut (GitHub Actions,
+jeweils am 12. Januar, April, Juli und Oktober):
 
-   > Lies CLAUDE.md und arbeite die Phasen ab. Beginne mit Phase 0.
+1. Die neuesten Dumps werden ermittelt (DBnary, Wikimedia-Dump von fi.wiktionary,
+   Wikidata-Lexeme, Apertium, kaikki.org) und mit Prüfsumme in `data/raw/MANIFEST.json` festgehalten.
+2. Vollbau beider Ausgaben, danach `zimcheck`, rund 190 Tests mit Referenzwörtern, Herkunftsprüfung
+   und harte Grenzen gegen Rückschritte (z. B. Abdeckung der häufigsten 5 000 Wörter).
+3. Das Ergebnis wird als **Entwurf** angelegt. Veröffentlicht wird erst nach Freigabe durch den
+   Projektinhaber (ein Issue mit Prüfbericht und eine Freigabeanfrage per E-Mail).
+4. Nach der Freigabe: Release, Tag, Aktualisierung von `main` und der [Produktseite](https://vonmitzscha.github.io/saksasto/).
 
-Claude Code richtet dann das Projekt ein, prüft die Lizenzen, lädt die Daten, baut eine
-Probeversion und **hält beim Design an**. Dort bekommst du drei Designvorschläge
-(Beispielseiten in `docs/design/`) und entscheidest über Variante, Farben, Schrift, Reihenfolge
-der Abschnitte und die Startseite. Danach läuft der Rest ohne Rückfragen: Vollbau, automatische
-Prüfungen, Nachkontrolle einer Stichprobe durch Claude und Release.
+Ändert sich bei einer Quelle die Lizenz- oder Autorendatei, bricht der Lauf ab und wartet auf
+eine Prüfung von Hand. Ein monatlicher Lauf zeigt in [reports/upstream.md](reports/upstream.md),
+welche neueren Quellstände bereitstehen.
 
-Bei einer Unterbrechung reicht in einer neuen Sitzung:
+## Selbst bauen
 
-> Lies CLAUDE.md, reports/progress.md und docs/DECISIONS.md und mach weiter.
-
-## Befehle (manuell)
+Voraussetzungen: Python 3.11+, [uv](https://docs.astral.sh/uv/), `zim-tools` (für `zimcheck`),
+`zstd`, rund 30 GB freier Speicher. Unter Windows WSL verwenden, falls sich `libzim` nicht
+installieren lässt.
 
 ```bash
-uv sync                                 # Umgebung einrichten
-uv run saksasto all                    # alles: fetch → parse → merge → render → build → check
-uv run saksasto all --sample 3000      # schneller Probelauf
-uv run saksasto fetch | parse | merge | render | build | check   # einzelne Schritte
-uv run saksasto build --stardict       # zusätzlich StarDict ausgeben
-uv run saksasto build --exclude-source apertium   # CC-BY-SA-Ausgabe ohne Apertium
-uv run saksasto review-sample --n 300  # Stichprobe für die Nachkontrolle erzeugen
-uv run pytest                           # Tests inkl. Referenzwörtern (tests/golden.yaml)
+uv sync                                   # Umgebung einrichten
+uv run saksasto all                       # fetch → parse → forms → merge → build (beide) → check → release
+uv run saksasto all --latest              # vorher auf die neuesten Quellstände aktualisieren
+uv run saksasto update-sources --dry-run  # nur anzeigen, was upstream neuer ist
+uv run saksasto build --exclude-source apertium   # CC-BY-SA-Ausgabe
+uv run saksasto site --local              # Produktseite als Vorschau nach dist/site/
+uv run pytest                             # Tests inkl. Referenzwörtern (tests/golden.yaml)
 ```
 
-Einstellungen (Schwellenwerte für Übersetzungen, Umfang der Formen, Quellen) stehen in
-`config.yaml`.
-
-## Qualitätssicherung
-
-- **Automatisch:** `zimcheck`, Prüfung aller Weiterleitungen, Abdeckungszahlen, Referenztests mit
-  rund 100 Wörtern, Vergleich mit dem vorigen Lauf → `reports/check_*.md`
-- **Nachkontrolle durch Claude:** Eine geschichtete Stichprobe von 300 Einträgen (häufige Wörter,
-  Grenzfälle bei den Übersetzungen, mehrdeutige Formen, Zufall) wird nach festem Raster bewertet →
-  `reports/review_*.md`. Fehler werden systematisch im Code behoben, nicht durch erfundene
-  Einträge. Optional ist eine größere Stichprobe über die API möglich
-  (`ANTHROPIC_API_KEY`, in `config.yaml` freischalten).
-
-## Ergebnis aufs Handy bringen
-
-In `dist/` liegen die beiden ZIM-Dateien (GPL und CC BY-SA), das Quellpaket, `SHA256SUMS` und
-`RELEASE_NOTES.md`. Für den eigenen Gebrauch genügt eine der beiden ZIM-Dateien.
-
-- **Android:** Die ZIM-Datei aufs Gerät kopieren und in Kiwix über „Lokale Dateien“ öffnen.
-- **iOS/iPadOS:** Die Datei in der Dateien-App ablegen und in Kiwix importieren.
-- **StarDict (optional):** Das Archiv in einer StarDict-fähigen App oder in KOReader einbinden.
-
-## Versionierung und Ablage
-
-Das Projekt wird mit **Git** versioniert: Code, Konfiguration, Dokumentation und Berichte sind
-im Repository; Rohdaten, Datenbanken und fertige Dateien nicht (sie lassen sich über
-`data/raw/MANIFEST.json` und den Code neu erzeugen). Jede Veröffentlichung bekommt ein Tag
-(`v<JJJJ.MM>`), und der Commit-Hash steht in der ZIM-Datei.
-
-**Alle Projektdateien liegen im Projektordner** – auch Pläne, Notizen, Caches und die
-Python-Umgebung (`.venv/`). Claude Code legt nichts Projektbezogenes in `~/.claude/` oder
-einem `.claude/`-Ordner ab.
-
-## Projektaufbau
+Einstellungen (Quellen, Schwellenwerte, Umfang der Formen, Prüfgrenzen) stehen in
+[config.yaml](config.yaml). Die Kotus-Wortliste liegt im Repository, weil ihr Download hinter einer
+Browserprüfung liegt ([data/raw/kotus/](data/raw/kotus/README.md), CC BY 4.0).
 
 ```
-src/saksasto/   Pipeline (Abrufen, Einlesen, Zusammenführen, Rendern, Bauen, Prüfen)
-templates/ static/   HTML-Vorlagen, CSS, Icon
-tests/           Tests und Referenzwörter
-data/            Rohdaten und SQLite (nicht im Repo)
-dist/            fertige Dateien (nicht im Repo)
-reports/         Fortschritt, Prüf- und Review-Berichte
-docs/            Entscheidungen, Lizenzen, Designvorschläge
+src/saksasto/   Pipeline (Abrufen, Einlesen, Zusammenführen, Rendern, Bauen, Prüfen, Release)
+templates/ static/ site/   HTML-Vorlagen, CSS, Icon, Produktseite
+tests/          Tests und Referenzwörter
+reports/        Prüf-, Herkunfts- und Review-Berichte
+docs/           Entscheidungen, Lizenzen, Designvorschläge
+.github/        Quartals-Aktualisierung, Produktseite, monatliche Quellenprüfung
 ```
 
-## Grenzen und Hinweise
+## Grenzen
 
+- Die Bedeutungserklärungen sind englisch (aus dem englischen Wiktionary). Deutsch sind
+  Übersetzungen, Stilangaben und Oberfläche.
+- Seltene Wörter haben teils keine deutsche Übersetzung, aber Erklärung und Beugung.
+- Die Daten sind so gut wie Wiktionary. Fehler lassen sich dort korrigieren und kommen mit der
+  nächsten Aktualisierung hinein.
 - Die Lizenzbegründung für die GPL-Ausgabe (BY-SA 3.0 → 4.0 → GPLv3 bei älteren
-  Wiktionary-Beiträgen) gilt als vertretbar, ist aber keine Rechtsberatung. Stimmt der
-  Rechteinhaber von Apertium einer Zusatzlizenz CC BY-SA 4.0 zu, kann die Gesamtausgabe
-  über `config.yaml` auf CC BY-SA 4.0 umgestellt werden.
+  Wiktionary-Beiträgen) gilt als vertretbar, ist aber keine Rechtsberatung.
 
-- Die Bedeutungserklärungen sind englisch (aus dem englischen Wiktionary). Deutsch sind die
-  Übersetzungen, die Stilangaben und die Oberfläche.
-- Seltene Wörter haben teils keine deutsche Übersetzung, aber trotzdem Erklärung und Beugung.
-- Die Daten sind so gut wie Wiktionary. Fehler kann man dort korrigieren und beim nächsten Bau
-  übernehmen.
+## Projekt und Lizenz
+
+Idee und Ausführung: [Marc Eric Mitzscherling](https://mitzscherling.digital).
+Der Code steht unter der [GPL-3.0 oder später](LICENSE); die Lizenz der Wörterbuchdateien hängt von der
+Ausgabe ab (siehe oben).

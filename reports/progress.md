@@ -77,3 +77,8 @@
 - Hinweis: v2026.12 ist durch v2026.12.1 ersetzt (die v2026.12-Dateien in dist/ wurden überschrieben).
 - Zwei parallele Sitzungen auf einem Arbeitsverzeichnis haben sich Builds gegenseitig zerstört → künftig nur
   eine Sitzung baut.
+
+## 2026-12-14 – GitHub: Repo, Releases, Produktseite, Quartals-Aktualisierung
+- Neu: `saksasto all` (war Platzhalter), `update-sources`, `fetch --refresh`, `site`; harte
+  Regressionsgrenzen; Workflows `update.yml` (Quartal, Freigabe über Environment `release`),
+  `pages.yml`, `upstream.yml` (monatlich). Siehe DECISIONS.md 2026-12-14.
