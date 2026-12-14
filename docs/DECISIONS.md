@@ -262,3 +262,13 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   (aktuelle Größe/Version). Grund: Jeder Besuch würde die IP-Adresse an GitHub übertragen
   (Datenschutz bei einem eigenen deutschen Server); feste Dateinamen kommen ohne Skript aus.
 - **Kosten:** doppelter Upload je Release (~0,75 GB), kein zusätzlicher Speicher lokal.
+
+## 2026-12-14 – Produktseite: Aufbau nach Nutzerrückmeldung
+
+- **Rückmeldung:** Screenshots abgeschnitten, ohne Handyrahmen, zu dicht; Informationen kamen nicht
+  zur Geltung. Vorbild für den Aufbau (nicht für die Gestaltung): replay.software/sleeve.
+- **Umsetzung:** HIG-Design A beibehalten. Kopf mit Icon, Titel, zweizeiliger Kernaussage, Knöpfen
+  und einem großen Handy; drei Abschnitte je mit Überzeile, kurzer Überschrift, ein bis zwei Sätzen
+  und Handybild, abwechselnd links/rechts; danach Dreierzeile, Download, drei Schritte, Quellen als
+  ruhige Zeile. Handyrahmen und Dynamic Island in CSS; Screenshots mit Statusleisten-Zone,
+  Konjugation von *olla* ausgeklappt ab dem Abschnitt (`scripts/site_shots.py`).

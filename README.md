@@ -19,7 +19,7 @@ Beispiele, vollständige Beugungstabellen und die Herkunft.
 <table>
 <tr>
 <td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/talo_dark.png"><img src="site/img/talo_light.png" alt="Eintrag talo"></picture></td>
-<td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/olla_infl_dark.png"><img src="site/img/olla_infl_light.png" alt="Konjugation von olla"></picture></td>
+<td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/olla_dark.png"><img src="site/img/olla_light.png" alt="Konjugation von olla"></picture></td>
 <td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/kuusi_dark.png"><img src="site/img/kuusi_light.png" alt="Eintrag kuusi"></picture></td>
 <td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/img/mutsi_dark.png"><img src="site/img/mutsi_light.png" alt="Eintrag mutsi"></picture></td>
 </tr>
