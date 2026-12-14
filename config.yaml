@@ -9,7 +9,10 @@ project:
   language: "fin,deu"
   # Where the Corresponding Source (GPL edition) can be obtained.
   # null -> the license page says the source package is distributed together with the file.
-  source_package_url: null
+  source_package_url: https://github.com/vonMitzscha/saksasto/releases
+  # GitHub repository (releases, product page) and the product page address
+  repo: vonMitzscha/saksasto
+  site_url: https://vonmitzscha.github.io/saksasto/
   # Idea and execution of this aggregation (shown on the about/license page)
   author: "Marc Eric Mitzscherling"
   author_url: https://mitzscherling.digital
@@ -156,6 +159,19 @@ sources:
         path: data/raw/apertium/AUTHORS
       - url: https://raw.githubusercontent.com/apertium/apertium-fin-deu/427758377b22eacf59006a872e3be431e79ac593/COPYING
         path: data/raw/apertium/COPYING
+
+# ---------------------------------------------------------------------------
+# Hard regression limits for `saksasto check` against the previous green run
+# (reports/check_history.json). Protects unattended quarterly updates.
+# ---------------------------------------------------------------------------
+checks:
+  regression_fail:
+    max_pct_drop_pp: 1.0
+    pct_keys: [top5000_with_translation_pct, top5000_with_table_pct, inflecting_with_table_pct]
+    max_rel_change:
+      entries: 0.10
+      redirects: 0.15
+      size_mb: 0.20
 
 # ---------------------------------------------------------------------------
 # License rules. The output license is never set by hand: it is the most

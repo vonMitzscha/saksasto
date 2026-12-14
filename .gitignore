@@ -9,6 +9,8 @@ __pycache__/
 # Data (reproducible from data/raw/MANIFEST.json + code)
 data/raw/*
 !data/raw/MANIFEST.json
+# Kotus word list (CC BY 4.0): only obtainable through a browser check, so it is versioned
+!data/raw/kotus/
 data/work/
 data/tmp/
 

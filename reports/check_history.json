@@ -64,5 +64,75 @@
       "inflecting_with_any_type_pct": 77.0,
       "shown_pairs_without_remaining_evidence": 0
     }
+  },
+  "by_edition": {
+    "saksasto_fi-de_gpl_sample3000.zim": {
+      "size_mb": 9.0,
+      "seconds": 8.9,
+      "entries": 3000,
+      "german_pages": 6137,
+      "redirects": 83979,
+      "html_pages": 9417,
+      "headwords": 177921,
+      "with_translation_pct": 20.8,
+      "top5000_with_translation_pct": 98.5,
+      "inflecting_with_table_pct": 98.7,
+      "top5000_with_table_pct": 99.5,
+      "inflecting_with_kotus_type_pct": 24.0,
+      "inflecting_with_any_type_pct": 77.0,
+      "shown_pairs_without_remaining_evidence": 0,
+      "file": "saksasto_fi-de_gpl_2026-12_sample3000.zim"
+    },
+    "saksasto_fi-de_ccbysa_sample3000.zim": {
+      "size_mb": 8.7,
+      "seconds": 8.7,
+      "entries": 3000,
+      "german_pages": 5214,
+      "redirects": 83869,
+      "html_pages": 8493,
+      "headwords": 177921,
+      "with_translation_pct": 19.7,
+      "top5000_with_translation_pct": 98.1,
+      "inflecting_with_table_pct": 98.6,
+      "top5000_with_table_pct": 99.5,
+      "inflecting_with_kotus_type_pct": 24.0,
+      "inflecting_with_any_type_pct": 77.0,
+      "shown_pairs_without_remaining_evidence": 0,
+      "file": "saksasto_fi-de_ccbysa_2026-12_sample3000.zim"
+    },
+    "saksasto_fi-de_ccbysa.zim": {
+      "size_mb": 316.6,
+      "seconds": 269.1,
+      "entries": 177920,
+      "german_pages": 40151,
+      "redirects": 4281458,
+      "html_pages": 250576,
+      "headwords": 177921,
+      "with_translation_pct": 19.7,
+      "top5000_with_translation_pct": 98.1,
+      "inflecting_with_table_pct": 98.6,
+      "top5000_with_table_pct": 99.5,
+      "inflecting_with_kotus_type_pct": 24.0,
+      "inflecting_with_any_type_pct": 77.0,
+      "shown_pairs_without_remaining_evidence": 0,
+      "file": "saksasto_fi-de_ccbysa_2026-12.zim"
+    },
+    "saksasto_fi-de_gpl.zim": {
+      "size_mb": 317.0,
+      "seconds": 281.9,
+      "entries": 177920,
+      "german_pages": 40670,
+      "redirects": 4283955,
+      "html_pages": 251255,
+      "headwords": 177921,
+      "with_translation_pct": 20.0,
+      "top5000_with_translation_pct": 98.2,
+      "inflecting_with_table_pct": 98.7,
+      "top5000_with_table_pct": 99.5,
+      "inflecting_with_kotus_type_pct": 24.0,
+      "inflecting_with_any_type_pct": 77.0,
+      "shown_pairs_without_remaining_evidence": 0,
+      "file": "saksasto_fi-de_gpl_2026-12.zim"
+    }
   }
 }

@@ -102,7 +102,26 @@ def _download(url: str, dest: Path, progress: Progress) -> dict[str, str]:
     return headers
 
 
-def fetch_all(cfg: dict[str, Any], source_ids: list[str], force: bool = False) -> list[FetchResult]:
+LICENSE_FILES = {"COPYING", "LICENSE", "LICENSE.txt", "AUTHORS"}
+
+
+def _unversioned(src: dict[str, Any], spec: dict[str, Any]) -> bool:
+    """URL always points to the newest data (kaikki.org): no version, commit or checksum pinned."""
+    return not (spec.get("manual") or spec.get("sha1") or spec.get("sha256")
+                or src.get("version") or src.get("git_commit"))
+
+
+def prune_manifest(manifest: dict[str, Any], sid: str, keep_keys: set[str]) -> list[str]:
+    """Drop manifest entries of a source whose files are no longer configured (older versions)."""
+    stale = [k for k, f in manifest["files"].items() if f["source_id"] == sid and k not in keep_keys]
+    for k in stale:
+        del manifest["files"][k]
+    return stale
+
+
+def fetch_all(cfg: dict[str, Any], source_ids: list[str], force: bool = False,
+              refresh: bool = False) -> list[FetchResult]:
+    """refresh=True: re-download unversioned files whose Last-Modified/size changed upstream."""
     manifest = load_manifest()
     results: list[FetchResult] = []
     progress = Progress(
@@ -115,17 +134,30 @@ def fetch_all(cfg: dict[str, Any], source_ids: list[str], force: bool = False) -
     with progress:
         for sid in source_ids:
             src = cfg["sources"][sid]
+            keys = {manifest_key(sid, s["path"]) for s in src.get("files", [])}
+            stale = prune_manifest(manifest, sid, keys)
+            if stale:
+                MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+                save_manifest(manifest)
+                results.append(FetchResult(f"{sid}:*", "pruned", ", ".join(stale)))
             for spec in src.get("files", []):
                 key = manifest_key(sid, spec["path"])
                 dest = resolve(spec["path"])
                 entry = manifest["files"].get(key)
                 try:
-                    if dest.exists() and entry and not force:
+                    redo = force
+                    if refresh and entry and dest.exists() and _unversioned(src, spec):
+                        h = _head(spec["url"])
+                        if (h.get("last-modified") != entry.get("last_modified")
+                                or int(h.get("content-length", entry["size"])) != entry["size"]):
+                            dest.unlink()
+                            redo = True
+                    if dest.exists() and entry and not redo:
                         if dest.stat().st_size == entry["size"] and file_hash(dest) == entry["sha256"]:
                             results.append(FetchResult(key, "cached"))
                             continue
                     headers: dict[str, str] = {}
-                    if not dest.exists() or force:
+                    if not dest.exists() or redo:
                         if spec.get("manual"):
                             results.append(
                                 FetchResult(key, "missing_manual", f"place file at {spec['path']} (download: {spec['url']})")
@@ -159,6 +191,11 @@ def fetch_all(cfg: dict[str, Any], source_ids: list[str], force: bool = False) -
                         "manual": bool(spec.get("manual")),
                     }
                     save_manifest(manifest, updated_key=key)
+                    if (entry and dest.name in LICENSE_FILES and entry["sha256"] != sha256):
+                        # H1: upstream licence/rights holders changed -> stop for a human check
+                        results.append(FetchResult(key, "license_changed",
+                                                   "licence/authors file changed upstream – review docs/LICENSES.md"))
+                        continue
                     results.append(FetchResult(key, status))
                 except (urllib.error.URLError, IOError, OSError) as e:
                     results.append(FetchResult(key, "error", str(e)))

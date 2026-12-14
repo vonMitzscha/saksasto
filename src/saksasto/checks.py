@@ -160,6 +160,31 @@ def run_pytest() -> tuple[bool, str]:
     return r.returncode == 0, last
 
 
+def edition_key(zim_name: str) -> str:
+    """'saksasto_fi-de_gpl_2026-12.zim' -> 'saksasto_fi-de_gpl.zim' (compare across months)."""
+    import re
+
+    return re.sub(r"_\d{4}-\d{2}", "", zim_name)
+
+
+def regression_errors(cur: dict[str, Any], prev: dict[str, Any], limits: dict[str, Any]) -> list[str]:
+    """Hard limits against the previous run (config checks.regression_fail); empty if no previous run."""
+    out = []
+    if not prev or not limits:
+        return out
+    max_pp = limits.get("max_pct_drop_pp")
+    for k in limits.get("pct_keys", []):
+        if isinstance(cur.get(k), (int, float)) and isinstance(prev.get(k), (int, float)) and max_pp is not None:
+            if cur[k] < prev[k] - max_pp:
+                out.append(f"{k} {prev[k]} -> {cur[k]} (> {max_pp} pp)")
+    for k, rel in limits.get("max_rel_change", {}).items():
+        a, b = prev.get(k), cur.get(k)
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) and a:
+            if abs(b - a) / a > rel:
+                out.append(f"{k} {a} -> {b} (> {rel:.0%})")
+    return out
+
+
 def run_checks(con: sqlite3.Connection, cfg: dict[str, Any], zims: list[Path], skip_zimcheck: bool = False) -> tuple[bool, Path]:
     today = date.today().isoformat()
     errors: list[str] = []
@@ -197,7 +222,7 @@ def run_checks(con: sqlite3.Connection, cfg: dict[str, Any], zims: list[Path], s
                "german_pages": bs.get("german_pages"), "redirects": s.get("redirects"),
                "html_pages": s.get("html_pages"), **cov}
         current[name] = cur
-        prev = history.get("last", {}).get(name, {})
+        prev = history.get("last", {}).get(name) or history.get("by_edition", {}).get(edition_key(name), {})
         L += ["| Kennzahl | Wert | voriger Lauf |", "|---|---:|---:|"]
         for k, v in cur.items():
             pv = prev.get(k, "–")
@@ -205,6 +230,8 @@ def run_checks(con: sqlite3.Connection, cfg: dict[str, Any], zims: list[Path], s
             if isinstance(v, (int, float)) and isinstance(pv, (int, float)) and k.endswith("pct") and v < pv - 0.5:
                 flag = " ⚠ Regression"
             L.append(f"| {k} | {v} | {pv}{flag} |")
+        for problem in regression_errors(cur, prev, cfg.get("checks", {}).get("regression_fail", {})):
+            errors.append(f"regression {name}: {problem}")
         L += ["", f"- Weiterleitungsketten: {s.get('redirect_chains', 0)}; fehlende Ziele: {s.get('redirect_target_missing', 0)}; "
                   f"leere Seiten: {s.get('empty_pages', 0)}; HTML-Fehler: {s.get('html_errors', 0)}; "
                   f"verbotene Quelle auf Seite: {s.get('forbidden_source_on_page', 0)}", ""]
@@ -215,5 +242,7 @@ def run_checks(con: sqlite3.Connection, cfg: dict[str, Any], zims: list[Path], s
     path.write_text("\n".join(L), encoding="utf-8")
     if not errors:
         history["last"] = {**history.get("last", {}), **current}
+        history["by_edition"] = {**history.get("by_edition", {}),
+                                 **{edition_key(n): {**v, "file": n} for n, v in current.items()}}
         history_f.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return not errors, path

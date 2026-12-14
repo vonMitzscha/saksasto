@@ -38,6 +38,7 @@ def license_info(exclude_source: ExcludeOpt = None) -> None:
 def fetch(
     exclude_source: ExcludeOpt = None,
     force: Annotated[bool, typer.Option("--force", help="Re-download even if cached")] = False,
+    refresh: Annotated[bool, typer.Option("--refresh", help="Re-download unversioned files (kaikki.org) if changed upstream")] = False,
 ) -> None:
     """Download all sources into data/raw/ and update MANIFEST.json."""
     from .fetch import fetch_all
@@ -45,13 +46,13 @@ def fetch(
     from .fetch import fetch_license_texts
 
     cfg = load_config()
-    results = fetch_all(cfg, enabled_sources(cfg, exclude_source), force=force)
+    results = fetch_all(cfg, enabled_sources(cfg, exclude_source), force=force, refresh=refresh)
     results += fetch_license_texts(cfg)
     failed = False
     for r in results:
-        colour = {"downloaded": "green", "cached": "cyan"}.get(r.status, "red")
+        colour = {"downloaded": "green", "cached": "cyan", "pruned": "yellow"}.get(r.status, "red")
         console.print(f"[{colour}]{r.status:15}[/{colour}] {r.key} {r.detail}")
-        failed |= r.status in ("error", "missing_manual")
+        failed |= r.status in ("error", "missing_manual", "license_changed")
     if failed:
         raise typer.Exit(code=1)
 
@@ -386,7 +387,7 @@ def release(tag: Annotated[Optional[str], typer.Option("--tag")] = None) -> None
         console.print(f"[red]ZIM files were built from different/unknown commits: {commits}[/red]")
         raise typer.Exit(1)
     commit = commits.pop()
-    tag = tag or f"v{date.today():%Y.%m}"
+    tag = tag or next_tag(f"v{date.today():%Y.%m}")
     src, counts = source_package(stamp, commit)
     files = zims + [src]
     notes = release_notes(cfg, commit, tag, files, counts)
@@ -395,10 +396,104 @@ def release(tag: Annotated[Optional[str], typer.Option("--tag")] = None) -> None
     console.print(f"release {tag} @ {commit}: {[f.name for f in files]} + {notes.name}, {sums.name}")
 
 
+def next_tag(base: str) -> str:
+    """base if free, else base.1, base.2 … (tags from earlier releases of the same month)."""
+    import subprocess
+
+    from .paths import PROJECT_ROOT
+
+    tags = set(subprocess.run(["git", "tag", "--list", f"{base}*"], cwd=PROJECT_ROOT,
+                              capture_output=True, text=True, check=True).stdout.split())
+    if base not in tags:
+        return base
+    n = 1
+    while f"{base}.{n}" in tags:
+        n += 1
+    return f"{base}.{n}"
+
+
+@app.command()
+def site(
+    tag: Annotated[Optional[str], typer.Option("--tag", help="Published GitHub release (default: latest)")] = None,
+    local: Annotated[bool, typer.Option("--local", help="Preview from dist/ without GitHub")] = False,
+    out: Annotated[str, typer.Option("--out")] = "dist/site",
+) -> None:
+    """Product page for GitHub Pages (dist/site/) from a release and the check figures."""
+    import subprocess
+    from datetime import date
+
+    from .onepage import build_site, release_info
+    from .paths import DIST_DIR, resolve
+
+    cfg = load_config()
+    if local:
+        files = sorted(DIST_DIR.glob("saksasto_*_????-??.*")) + sorted(DIST_DIR.glob("SHA256SUMS"))
+        last = subprocess.run(["git", "describe", "--tags", "--abbrev=0"], capture_output=True, text=True).stdout.strip()
+        rel = {"tagName": tag or last or "lokal", "publishedAt": date.today().isoformat(),
+               "url": f"https://github.com/{cfg['project']['repo']}/releases",
+               "assets": [{"name": f.name, "size": f.stat().st_size} for f in files]}
+    else:
+        rel = release_info(cfg["project"]["repo"], tag or subprocess.run(
+            ["gh", "release", "view", "--repo", cfg["project"]["repo"], "--json", "tagName", "-q", ".tagName"],
+            capture_output=True, text=True, check=True).stdout.strip())
+    console.print(f"site for {rel['tagName']} -> {build_site(cfg, rel, resolve(out))}")
+
+
+@app.command("update-sources")
+def update_sources(
+    dry_run: Annotated[bool, typer.Option("--dry-run", help="Only show newer versions")] = False,
+    out: Annotated[Optional[str], typer.Option("--out", help="Write the change list as Markdown")] = None,
+) -> None:
+    """Find the newest upstream versions (DBnary, Wikimedia dumps, Apertium) and update config.yaml."""
+    from .latest import find_changes, update_config
+    from .paths import resolve
+
+    changes, notes = find_changes(load_config())
+    lines = [f"- `{c.source_id}`: {c.old} → {c.new}" for c in changes] or ["- keine neuen datierten Quellstände"]
+    lines += [f"- Hinweis: {n}" for n in notes]
+    lines.append("- kaikki.org (enwikt, dewikt): Stand wird beim Abruf über Last-Modified geprüft")
+    for line in lines:
+        console.print(line)
+    if out:
+        resolve(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if changes and not dry_run:
+        update_config(changes)
+        console.print("[green]config.yaml updated[/green]")
+
+
 @app.command("all")
-def all_(exclude_source: ExcludeOpt = None, sample: SampleOpt = None) -> None:
-    """fetch -> parse -> merge -> render -> build -> check"""
-    _not_yet("phases 1-6")
+def all_(
+    latest: Annotated[bool, typer.Option("--latest", help="First update sources to the newest upstream versions")] = False,
+    no_release: Annotated[bool, typer.Option("--no-release", help="Skip source package / notes / tag")] = False,
+    tag: Annotated[Optional[str], typer.Option("--tag")] = None,
+) -> None:
+    """Whole pipeline: [update-sources] -> fetch -> parse -> forms -> crosscheck -> merge ->
+    build (GPL + CC BY-SA) -> check -> release. Stops at the first failing step."""
+    import time
+
+    steps = []
+    if latest:
+        steps.append(("update-sources", lambda: update_sources(dry_run=False, out=None)))
+    steps += [
+        ("fetch", lambda: fetch(exclude_source=None, force=False, refresh=latest)),
+        ("parse", lambda: parse(exclude_source=None, sample=None, only=None)),
+        ("forms", lambda: forms(crosscheck_only=False, no_omorfi=False)),
+        ("crosscheck-fiwikt", lambda: crosscheck_fiwikt(n=500)),
+        ("merge", lambda: merge(exclude_source=None, sample=None, skip_pivot_extract=False)),
+        ("build gpl", lambda: build(exclude_source=None, sample=None, design="a", stardict=False, forms_level=None)),
+        ("build ccbysa", lambda: build(exclude_source=["apertium"], sample=None, design="a", stardict=False,
+                                       forms_level=None)),
+        ("check", lambda: check(zim=None, skip_zimcheck=False)),
+    ]
+    if not no_release:
+        steps.append(("release", lambda: release(tag=tag)))
+    t_all = time.time()
+    for name, fn in steps:
+        t0 = time.time()
+        console.rule(f"[bold]{name}")
+        fn()
+        console.print(f"[dim]{name}: {time.time() - t0:.0f} s[/dim]")
+    console.print(f"[green]all done in {(time.time() - t_all) / 60:.1f} min[/green]")
 
 
 if __name__ == "__main__":
