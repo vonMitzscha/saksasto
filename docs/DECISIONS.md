@@ -296,3 +296,10 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   Weiß durchscheinen. Neues Icon: volle Fläche, 13,5 % Radius – Kiwix' eigener Zuschnitt bestimmt
   die Ecken. Kiwix für Android zeigt das Bild ohne Zuschnitt.
 - Wirkt in der ZIM-Datei ab dem nächsten Build (v2026.12.1 trägt noch das alte Icon).
+
+## 2026-12-14 – Texte der Produktseite in `site/content.yaml`
+
+- Alle Texte der Seite stehen in einer YAML-Datei (Nutzerwunsch: Pflege ohne HTML). Platzhalter
+  `{words}`, `{forms}`, `{size_gpl}`, `{size_cc}` werden beim Erzeugen eingesetzt; erlaubt sind nur
+  `[Text](URL)` und Zeilenumbrüche, alles andere wird maskiert. Die Quellenliste bleibt im Code
+  (`HOME_SOURCES`), weil die ZIM-Startseite sie mitbenutzt. Sichtbarer Text vor/nach Umbau identisch.

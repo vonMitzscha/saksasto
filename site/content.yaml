@@ -1,0 +1,113 @@
+# Texte der Produktseite. Nach dem Ändern neu erzeugen:  uv run saksasto site
+#
+# Platzhalter (werden beim Erzeugen eingesetzt, Zahlen gerundet):
+#   {words}     Stichwörter, z. B. „rund 178 000“
+#   {forms}     suchbare Wortformen, z. B. „über 4,2 Millionen“
+#   {size_gpl}  Größe der GPL-Ausgabe, z. B. „ca. 320 MB“
+#   {size_cc}   Größe der CC-BY-SA-Ausgabe
+# Links:            [Linktext](https://…)
+# Zeilenumbruch:    mit „|“ als Block schreiben (siehe hero.tagline)
+# Überschriften (title) erscheinen in der Auszeichnungsschrift, die nur Versalien hat –
+# ẞ und → fehlen dort.
+
+meta:
+  title: "Saksasto – Wörterbuch Finnisch–Deutsch für offline"
+  description: >-
+    Ein freies Lernwörterbuch Finnisch–Deutsch, das ohne Internet funktioniert: Übersetzungen,
+    Bedeutungen mit Stil- und Gebrauchsangaben, Beispiele, vollständige Beugungstabellen und Herkunft.
+
+hero:
+  title: "Saksasto"
+  tagline: |-
+    Das freie Wörterbuch Finnisch–Deutsch.
+    Ganz ohne Internet.
+  lead: >-
+    Übersetzungen, Bedeutungen, Beispiele und vollständige Beugungstabellen
+    für {words} finnische Wörter – in einer Datei für Kiwix.
+  button_download: "Herunterladen"
+  button_source: "Quellcode"
+  fine: "Kostenlos · offene Lizenz · Android, iOS, macOS, Windows, Linux"
+
+# Scroll-Abschnitte. screen = Bild aus site/img/<screen>_light.png / _dark.png
+# (erzeugt mit scripts/site_shots.py); pan = wie weit das Bild im Handy durchscrollt.
+tour:
+  - screen: talo
+    alt: "Eintrag talo: Übersetzung Haus, Bedeutungen"
+    eyebrow: "Übersetzung"
+    title: "Deutsch zuerst."
+    text: >-
+      Oben stehen die deutschen Entsprechungen, darunter Bedeutungen und Beispiele.
+      Über Englisch erschlossene Paare sind gekennzeichnet.
+  - screen: kuusi
+    alt: "Eintrag kuusi: zwei Wörter, sechs und Fichte"
+    eyebrow: "Suche"
+    title: "Jede Form führt zum Wort."
+    text: >-
+      Finnisch beugt fast alles. Saksasto kennt {forms} Formen und führt jede zu ihrem
+      Grundwort; Mehrdeutiges wird aufgelöst.
+    pairs:
+      - ["talossa", "talo"]
+      - ["menin", "mennä"]
+      - ["kuusi", "sechs oder Fichte"]
+  - screen: olla
+    alt: "Konjugation von olla, Indikativ"
+    pan: "48.5%"
+    eyebrow: "Beugung"
+    title: "Alle Formen auf einen Blick."
+    text: >-
+      Deklination und Konjugation vollständig, nach Modus und Zeit geordnet,
+      mit Beugungstyp und Stufenwechsel.
+  - screen: mutsi
+    alt: "Eintrag mutsi, umgangssprachlich für Mama"
+    eyebrow: "Gebrauch"
+    title: "Nicht nur was, auch wie."
+    text: >-
+      Bedeutungen mit Angaben wie umgangssprachlich, veraltet oder abwertend – und mit Beispielsätzen.
+
+features:
+  - title: "Auch Deutsch → Finnisch"
+    text: "Deutsche Wörter führen zu ihren finnischen Entsprechungen."
+  - title: "Herkunft der Wörter"
+    text: "Etymologie, soweit Wiktionary sie kennt, und ein Link zur Quelle."
+  - title: "Bleibt auf dem Gerät"
+    text: "Eine Datei, keine Konten, keine Verbindung nötig."
+
+download:
+  eyebrow: "Herunterladen"
+  title: "Kostenlos und frei."
+  text: "Immer die neueste Ausgabe. Beide Dateien enthalten dasselbe Wörterbuch."
+  gpl:
+    name: "Vollständig"
+    text: "Alle Quellen, einschließlich Apertium und Omorfi. Für den eigenen Gebrauch die erste Wahl."
+    button: "Laden · {size_gpl}"
+    license: "GPL-3.0"
+  cc:
+    name: "Frei kombinierbar"
+    text: "Ohne Apertium und Omorfi. Zur Weiterverwendung unter CC BY-SA."
+    button: "Laden · {size_cc}"
+    license: "CC BY-SA 4.0"
+  link_source: "Quellpaket zur GPL-Ausgabe"
+  link_notes: "Versionshinweise"
+  link_all: "Alle Ausgaben"
+
+steps:
+  title: "In drei Schritten aufs Handy."
+  items:
+    - title: "Kiwix installieren"
+      text: "Kostenlos für alle Systeme auf [kiwix.org](https://kiwix.org/)."
+    - title: "Datei laden"
+      text: "Direkt auf dem Gerät, am besten im WLAN."
+    - title: "In Kiwix öffnen"
+      text: "Datei in der Bibliothek hinzufügen – fertig."
+
+# Die Liste der Quellen selbst kommt aus dem Code (src/saksasto/site.py, HOME_SOURCES),
+# weil die ZIM-Startseite dieselbe Liste zeigt.
+sources:
+  eyebrow: "Quellen"
+  title: "Aus offenen Quellen."
+  text: "Übersetzungen werden weder maschinell erzeugt noch erfunden. Jede nennt ihre Herkunft."
+  link_licenses: "Lizenzen und Namensnennung"
+
+footer:
+  project: "Ein Projekt von"
+  font_credit: "Schrift: Hovden Stitch von Rasmus Andersson ([SIL Open Font License](fonts/HovdenStitch-OFL.txt))"

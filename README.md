@@ -133,7 +133,7 @@ uv run saksasto all                       # fetch → parse → forms → merge 
 uv run saksasto all --latest              # vorher auf die neuesten Quellstände aktualisieren
 uv run saksasto update-sources --dry-run  # nur anzeigen, was upstream neuer ist
 uv run saksasto build --exclude-source apertium   # CC-BY-SA-Ausgabe
-uv run saksasto site                      # Produktseite nach dist/site/ (statisch, beliebiges Unterverzeichnis)
+uv run saksasto site                      # Produktseite nach dist/site/ (Texte: site/content.yaml)
 uv run pytest                             # Tests inkl. Referenzwörtern (tests/golden.yaml)
 ```
 
