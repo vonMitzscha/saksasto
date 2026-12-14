@@ -13,7 +13,7 @@ project:
   # GitHub repository (releases, product page) and the product page address.
   # site_url must be the final public address: sharing cards (og:image) need absolute URLs.
   repo: vonMitzscha/saksasto
-  site_url: https://vonmitzscha.github.io/saksasto/
+  site_url: https://saksasto.netzgewoelbe.com/   # self-hosted (static files from dist/site/)
   # Idea and execution of this aggregation (shown on the about/license page)
   author: "Marc Eric Mitzscherling"
   author_url: https://mitzscherling.digital

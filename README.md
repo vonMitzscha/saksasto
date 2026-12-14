@@ -4,7 +4,7 @@
 <p align="center"><b>Finnisch – Deutsch · suomi – saksa</b></p>
 
 <p align="center">
-<a href="https://vonmitzscha.github.io/saksasto/">Produktseite</a> ·
+<a href="https://saksasto.netzgewoelbe.com/">Produktseite</a> ·
 <a href="https://github.com/vonMitzscha/saksasto/releases/latest">Herunterladen</a> ·
 <a href="docs/LICENSES.md">Lizenzen</a>
 </p>
@@ -115,7 +115,8 @@ jeweils am 12. Januar, April, Juli und Oktober):
    und harte Grenzen gegen Rückschritte (z. B. Abdeckung der häufigsten 5 000 Wörter).
 3. Das Ergebnis wird als **Entwurf** angelegt. Veröffentlicht wird erst nach Freigabe durch den
    Projektinhaber (ein Issue mit Prüfbericht und eine Freigabeanfrage per E-Mail).
-4. Nach der Freigabe: Release, Tag, Aktualisierung von `main` und der [Produktseite](https://vonmitzscha.github.io/saksasto/).
+4. Nach der Freigabe: Release, Tag und Aktualisierung von `main`. Die [Produktseite](https://saksasto.netzgewoelbe.com/)
+   verlinkt immer die neueste Ausgabe und muss dafür nicht neu erzeugt werden.
 
 Ändert sich bei einer Quelle die Lizenz- oder Autorendatei, bricht der Lauf ab und wartet auf
 eine Prüfung von Hand. Ein monatlicher Lauf zeigt in [reports/upstream.md](reports/upstream.md),
@@ -147,7 +148,7 @@ templates/ static/ site/   HTML-Vorlagen, CSS, Icon, Produktseite
 tests/          Tests und Referenzwörter
 reports/        Prüf-, Herkunfts- und Review-Berichte
 docs/           Entscheidungen, Lizenzen, Designvorschläge
-.github/        Quartals-Aktualisierung, Produktseite, monatliche Quellenprüfung
+.github/        Quartals-Aktualisierung, monatliche Quellenprüfung
 ```
 
 ## Grenzen

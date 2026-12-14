@@ -115,7 +115,7 @@ jobs:
             echo "Die Quartalsaktualisierung **$tag** ist gebaut und automatisch geprüft."
             echo
             echo "**Freigeben:** [Workflow-Lauf öffnen]($run) → *Review deployments* → *release* → *Approve*."
-            echo "Danach wird das Release veröffentlicht, \`main\` aktualisiert und die Produktseite neu gebaut."
+            echo "Danach wird das Release veröffentlicht und \`main\` aktualisiert."
             echo "Ablehnen: *Reject* – der Entwurf bleibt unveröffentlicht und kann gelöscht werden."
             echo
             echo "### Neue Quellstände"
@@ -154,10 +154,3 @@ jobs:
           git push -q origin --delete "$branch"
           gh issue close "${{ needs.build.outputs.issue }}" --comment "Freigegeben und veröffentlicht: ${{ needs.build.outputs.tag }}"
 
-  pages:
-    needs: [build, publish]
-    uses: ./.github/workflows/pages.yml
-    permissions:
-      contents: read
-      pages: write
-      id-token: write

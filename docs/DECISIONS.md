@@ -312,3 +312,11 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   iMessage, Slack, LinkedIn, X, Facebook) laden keine SVG-Vorschaubilder.
 - `og:image` und `og:url` brauchen eine absolute Adresse → `project.site_url` in `config.yaml`
   muss auf die endgültige Adresse der Seite zeigen.
+
+## 2026-12-14 – Produktseite unter saksasto.netzgewoelbe.com, selbst gehostet
+
+- **Entscheidung (Nutzer):** eigene Subdomain `saksasto.netzgewoelbe.com`, statische Dateien aus
+  `dist/site/` auf dem eigenen Server (kein DNS-Eintrag zu GitHub). GitHub Pages abgeschaltet,
+  `pages.yml` und der Pages-Schritt im Quartals-Workflow entfernt; Repo-Startseite zeigt auf die
+  neue Adresse. Nach einem Release muss die Seite nicht neu hochgeladen werden (generische Links),
+  nur nach Änderungen an Texten, Bildern oder Gestaltung.
