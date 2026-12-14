@@ -303,3 +303,12 @@ Format: Datum – Entscheidung – Begründung – Alternativen.
   `{words}`, `{forms}`, `{size_gpl}`, `{size_cc}` werden beim Erzeugen eingesetzt; erlaubt sind nur
   `[Text](URL)` und Zeilenumbrüche, alles andere wird maskiert. Die Quellenliste bleibt im Code
   (`HOME_SOURCES`), weil die ZIM-Startseite sie mitbenutzt. Sichtbarer Text vor/nach Umbau identisch.
+
+## 2026-12-14 – Sharing-Karte
+
+- `scripts/sharing_card.py` erzeugt `site/img/share.svg` (Quelle: Icon, Name in Hovden Stitch als
+  Umrisse, Untertitel aus `content.yaml`, Handy mit eingebettetem Screenshot) und `share.png`
+  (1200×630). Ausgeliefert und in `og:image` verwendet wird das PNG: Plattformen (WhatsApp,
+  iMessage, Slack, LinkedIn, X, Facebook) laden keine SVG-Vorschaubilder.
+- `og:image` und `og:url` brauchen eine absolute Adresse → `project.site_url` in `config.yaml`
+  muss auf die endgültige Adresse der Seite zeigen.

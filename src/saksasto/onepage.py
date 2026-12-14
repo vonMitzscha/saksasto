@@ -77,6 +77,8 @@ def page_context(cfg: dict[str, Any], history: dict[str, Any]) -> dict[str, Any]
     content = load_content({**stats, "size_gpl": size["gpl"], "size_cc": size["cc"]})
     return {
         "c": content,
+        # absolute address of the page: social platforms need an absolute og:image URL
+        "site_url": (cfg["project"].get("site_url") or "").rstrip("/") + "/" if cfg["project"].get("site_url") else "",
         "repo_url": f"https://github.com/{repo}", "releases_url": f"https://github.com/{repo}/releases",
         "latest_url": latest,
         "dl": {k: f"{latest}/download/{name}" for k, name in STABLE.items()},

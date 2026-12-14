@@ -14,9 +14,18 @@
 <meta name="color-scheme" content="light dark">
 <title>{{ c.meta.title }}</title>
 <meta name="description" content="{{ c.meta.description }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Saksasto">
 <meta property="og:title" content="{{ c.meta.title }}">
 <meta property="og:description" content="{{ c.meta.description }}">
-<meta property="og:image" content="img/talo_light.png">
+{% if site_url %}<meta property="og:url" content="{{ site_url }}">
+<link rel="canonical" href="{{ site_url }}">{% endif %}
+<meta property="og:image" content="{{ site_url }}img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ c.meta.share_alt }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/HovdenStitch-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">

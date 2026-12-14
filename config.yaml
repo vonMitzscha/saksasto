@@ -10,7 +10,8 @@ project:
   # Where the Corresponding Source (GPL edition) can be obtained.
   # null -> the license page says the source package is distributed together with the file.
   source_package_url: https://github.com/vonMitzscha/saksasto/releases
-  # GitHub repository (releases, product page) and the product page address
+  # GitHub repository (releases, product page) and the product page address.
+  # site_url must be the final public address: sharing cards (og:image) need absolute URLs.
   repo: vonMitzscha/saksasto
   site_url: https://vonmitzscha.github.io/saksasto/
   # Idea and execution of this aggregation (shown on the about/license page)
