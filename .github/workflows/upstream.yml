@@ -1,0 +1,40 @@
+# Monthly look at the upstream sources (no build). Writes reports/upstream.md and commits it
+# when something changed – this also keeps the repository active, so GitHub does not disable
+# the quarterly schedule (scheduled workflows stop after 60 days without repository activity).
+name: Upstream check
+
+on:
+  schedule:
+    - cron: "0 5 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --no-dev
+      - name: Newest upstream versions
+        run: |
+          uv run saksasto update-sources --dry-run --out reports/upstream_changes.tmp
+          {
+            echo "# Quellstände upstream"
+            echo
+            echo "Monatliche Prüfung ($(date -u +%Y-%m-%d)): neuere Versionen gegenüber \`config.yaml\`."
+            echo "Sie werden bei der nächsten Quartalsaktualisierung übernommen."
+            echo
+            cat reports/upstream_changes.tmp
+          } > reports/upstream.md
+          rm reports/upstream_changes.tmp
+      - name: Commit
+        run: |
+          git config user.name "saksasto-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/upstream.md
+          git diff --cached --quiet || { git commit -q -m "chore(upstream): monthly source check"; git push -q; }

@@ -1,0 +1,165 @@
+# Quarterly update: newest sources -> full build -> checks -> draft release -> approval -> publish.
+# Nothing becomes public before the owner approves the "release" environment (required reviewer).
+name: Quarterly update
+
+on:
+  schedule:
+    - cron: "0 4 12 1,4,7,10 *"   # 12 Jan/Apr/Jul/Oct, after the monthly Wikimedia/DBnary dumps
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only build and check (no branch, draft release or approval request)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: quarterly-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      branch: ${{ steps.commit.outputs.branch }}
+      issue: ${{ steps.issue.outputs.number }}
+    steps:
+      - name: Free disk space (build needs ~15 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+                      /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY"
+          sudo docker image prune --all --force >/dev/null || true
+          df -h /
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: System tools (zimcheck, zstd)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq zim-tools zstd
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: uv sync --frozen
+
+      - name: Newest source versions
+        run: |
+          mkdir -p data/tmp
+          uv run saksasto update-sources --out data/tmp/changes.md
+          uv run saksasto fetch --refresh
+
+      - name: Commit source versions (build commit)
+        id: commit
+        run: |
+          git config user.name "saksasto-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="update/$(date +%Y-%m)-run${{ github.run_number }}"
+          git switch -c "$branch"
+          git add config.yaml data/raw/MANIFEST.json
+          git diff --cached --quiet || git commit -q -m "chore(sources): update to newest upstream versions"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Build and check (parse, merge, both editions, zimcheck, tests, regression limits)
+        run: uv run saksasto all --no-release
+
+      - name: Release files (source package, notes, checksums, tag)
+        id: release
+        run: |
+          uv run saksasto release
+          echo "tag=$(git describe --tags --abbrev=0)" >> "$GITHUB_OUTPUT"
+          df -h /
+
+      - name: Commit reports
+        run: |
+          git add reports/*.md reports/*.json
+          git diff --cached --quiet || git commit -q -m "docs(reports): quarterly build ${{ steps.release.outputs.tag }}"
+
+      - name: Keep reports of a dry run
+        if: inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            reports/
+            dist/RELEASE_NOTES.md
+            data/tmp/changes.md
+
+      - name: Push branch and create draft release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.release.outputs.tag }}"
+          git push -q origin "${{ steps.commit.outputs.branch }}"
+          gh release create "$tag" --draft --target "$(git rev-list -n1 "$tag")" \
+            --title "Saksasto $tag" --notes-file dist/RELEASE_NOTES.md \
+            dist/saksasto_fi-de_*.zim dist/saksasto_source_*.tar.zst dist/SHA256SUMS dist/RELEASE_NOTES.md
+
+      - name: Ask for approval (issue)
+        id: issue
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.release.outputs.tag }}"
+          run="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          {
+            echo "Die Quartalsaktualisierung **$tag** ist gebaut und automatisch geprüft."
+            echo
+            echo "**Freigeben:** [Workflow-Lauf öffnen]($run) → *Review deployments* → *release* → *Approve*."
+            echo "Danach wird das Release veröffentlicht, \`main\` aktualisiert und die Produktseite neu gebaut."
+            echo "Ablehnen: *Reject* – der Entwurf bleibt unveröffentlicht und kann gelöscht werden."
+            echo
+            echo "### Neue Quellstände"
+            cat data/tmp/changes.md
+            echo
+            echo "### Prüfbericht"
+            cat "$(ls reports/check_*.md | sort | tail -1)"
+            echo
+            echo "### Release Notes (Entwurf)"
+            cat dist/RELEASE_NOTES.md
+          } > data/tmp/issue.md
+          url=$(gh issue create --title "Freigabe: Saksasto $tag" --body-file data/tmp/issue.md \
+                 --assignee "${{ github.repository_owner }}")
+          echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: build
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    environment: release            # required reviewer = owner -> approval request by e-mail
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish release, update main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "saksasto-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="${{ needs.build.outputs.branch }}"
+          gh release edit "${{ needs.build.outputs.tag }}" --draft=false --latest
+          git fetch -q origin "$branch"
+          git merge --no-edit "origin/$branch"
+          git push -q origin HEAD:main
+          git push -q origin --delete "$branch"
+          gh issue close "${{ needs.build.outputs.issue }}" --comment "Freigegeben und veröffentlicht: ${{ needs.build.outputs.tag }}"
+
+  pages:
+    needs: [build, publish]
+    uses: ./.github/workflows/pages.yml
+    with:
+      tag: ${{ needs.build.outputs.tag }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
