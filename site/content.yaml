@@ -38,12 +38,12 @@ tour:
     eyebrow: "Übersetzung"
     title: "Priorisiert Deutsch."
     text: >-
-      Deutsche Entsprechungen werden bilden die Gliederung; darunter Bedeutungen und Beispiele.
+      Deutsche Entsprechungen bilden die Gliederung; darunter Bedeutungen und Beispiele.
       Über Englisch erschlossene Paare sind gekennzeichnet.
   - screen: kuusi
     alt: "Eintrag kuusi: zwei Wörter, sechs und Fichte"
     eyebrow: "Suche"
-    title: "Alle Wege führn zum Wort."
+    title: "Alle Wege führen zum Wort."
     text: >-
       Finnisch beugt fast alles. Saksasto kennt {forms} Formen und führt jede zu ihrem
       Grundwort; Mehrdeutiges wird aufgelöst.
