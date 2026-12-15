@@ -82,3 +82,12 @@
 - Neu: `saksasto all` (war Platzhalter), `update-sources`, `fetch --refresh`, `site`; harte
   Regressionsgrenzen; Workflows `update.yml` (Quartal, Freigabe über Environment `release`),
   `pages.yml`, `upstream.yml` (monatlich). Siehe DECISIONS.md 2026-12-14.
+
+## 2026-12-15 – Probelauf Quartals-Workflow (GitHub Actions, dry_run): erfolgreich
+- Lauf https://github.com/vonMitzscha/saksasto/actions/runs/49360653695, Standard-Runner ubuntu-latest.
+- Dauer gesamt 52 Min.: Einrichten 1,5 Min., Quellen ermitteln + laden 3 Min., Vollbau + Prüfungen 40 Min.,
+  Release-Dateien 7 Min. (Grenze 6 h – reichlich Reserve). Speicher reicht nach dem Freiräumen.
+- Keine neueren datierten Quellstände; Ergebnis identisch mit v2026.12.1 (177 921 Stichwörter,
+  4 283 955 / 4 281 458 Weiterleitungen, 317,0 / 316,6 MB, Top-5000 mit Übersetzung 98,2 / 98,1 %),
+  zimcheck Pass, alle Prüfungen bestanden → Build reproduzierbar.
+- Nächster automatischer Lauf: 12. 1. 2027 (mit Freigabe-Issue und E-Mail).
