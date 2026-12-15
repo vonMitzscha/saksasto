@@ -11,17 +11,17 @@
 # ẞ und → fehlen dort.
 
 meta:
-  title: "Saksasto – Wörterbuch Finnisch–Deutsch für offline"
+  title: "Saksasto – Wörterbuch Finnisch–Deutsch offline"
   description: >-
-    Ein freies Lernwörterbuch Finnisch–Deutsch, das ohne Internet funktioniert: Übersetzungen,
-    Bedeutungen mit Stil- und Gebrauchsangaben, Beispiele, vollständige Beugungstabellen und Herkunft.
+    Ein freies Lernwörterbuch Finnisch–Deutsch, das ohne Internet auskommt: Übersetzungen,
+    Bedeutungen mit Stil- und Gebrauchsangaben, Beispiele, vollständige Beugungstabellen und Etymologien.
   # Vorschaubild beim Teilen: site/img/share.png (erzeugt mit scripts/sharing_card.py)
-  share_alt: "Saksasto – Das freie Wörterbuch Finnisch–Deutsch. Ganz ohne Internet."
+  share_alt: "Saksasto – Ein freies Wörterbuch Finnisch–Deutsch. Ganz ohne Internet."
 
 hero:
   title: "Saksasto"
   tagline: |-
-    Das freie Wörterbuch Finnisch–Deutsch.
+    Ein freies Wörterbuch Finnisch–Deutsch.
     Ganz ohne Internet.
   lead: >-
     Übersetzungen, Bedeutungen, Beispiele und vollständige Beugungstabellen
@@ -36,14 +36,14 @@ tour:
   - screen: talo
     alt: "Eintrag talo: Übersetzung Haus, Bedeutungen"
     eyebrow: "Übersetzung"
-    title: "Deutsch zuerst."
+    title: "Priorisiert Deutsch."
     text: >-
-      Oben stehen die deutschen Entsprechungen, darunter Bedeutungen und Beispiele.
+      Deutsche Entsprechungen werden bilden die Gliederung; darunter Bedeutungen und Beispiele.
       Über Englisch erschlossene Paare sind gekennzeichnet.
   - screen: kuusi
     alt: "Eintrag kuusi: zwei Wörter, sechs und Fichte"
     eyebrow: "Suche"
-    title: "Jede Form führt zum Wort."
+    title: "Alle Wege führn zum Wort."
     text: >-
       Finnisch beugt fast alles. Saksasto kennt {forms} Formen und führt jede zu ihrem
       Grundwort; Mehrdeutiges wird aufgelöst.
@@ -55,13 +55,13 @@ tour:
     alt: "Konjugation von olla, Indikativ"
     pan: "48.5%"
     eyebrow: "Beugung"
-    title: "Alle Formen auf einen Blick."
+    title: "Deklination und Konjugation auf einen Blick."
     text: >-
       Deklination und Konjugation vollständig, nach Modus und Zeit geordnet,
       mit Beugungstyp und Stufenwechsel.
   - screen: mutsi
     alt: "Eintrag mutsi, umgangssprachlich für Mama"
-    eyebrow: "Gebrauch"
+    eyebrow: "Sprachpraxis"
     title: "Nicht nur was, auch wie."
     text: >-
       Bedeutungen mit Angaben wie umgangssprachlich, veraltet oder abwertend – und mit Beispielsätzen.
@@ -93,7 +93,7 @@ download:
   link_all: "Alle Ausgaben"
 
 steps:
-  title: "In drei Schritten aufs Handy."
+  title: "In drei Schritten loslegen."
   items:
     - title: "Kiwix installieren"
       text: "Kostenlos für alle Systeme auf [kiwix.org](https://kiwix.org/)."
